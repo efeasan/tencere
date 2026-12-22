@@ -1,6 +1,6 @@
 /* ------------------------------------------------------------------
    ORTAK FONKSİYONLAR
-   Bütün sayfaların kullandığı işler: favoriler, fotoğraflı liste satırı, süre.
+   Bütün sayfaların kullandığı işler: favoriler, tarif kartı, süre.
 ------------------------------------------------------------------- */
 
 /* ---------- Favoriler (localStorage) ---------- */
@@ -57,33 +57,39 @@ function sureYaz(dakika) {
 const KALP_SVG =
   '<svg class="kalp-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.3 2.5 8.6 2.5 5.8 4.7 3.7 7.4 3.7c1.8 0 3.5 1 4.6 2.6 1.1-1.6 2.8-2.6 4.6-2.6 2.7 0 4.9 2.1 4.9 4.9 0 3.7-3 7-9.5 11.9z"/></svg>';
 
-/* ---------- Fotoğraflı liste satırı ---------- */
-// data-foto: tarife geçerken hangi fotoğrafın büyüyeceğini animasyon.js buradan bulur
-function satirHTML(tarif, baslik = "h2") {
-  const favoride = favorileriOku().includes(tarif.id);
+// Yuvarlak tabak içinde fotoğraf
+function tabakHTML(tarif) {
   return `
-    <li class="tarif-satiri" data-id="${tarif.id}">
-      <a href="tarif.html?id=${tarif.id}">
-        <img src="img/orta/${tarif.id}.jpg" srcset="img/kucuk/${tarif.id}.jpg 320w, img/orta/${tarif.id}.jpg 1120w"
-          sizes="(max-width: 699px) 36vw, 27vw" alt="" width="1120" height="840" loading="lazy" data-foto="${tarif.id}">
-        <span class="tarif-satiri-yazi">
-          <${baslik}>${tarif.ad}</${baslik}>
-          <span class="tarif-satiri-ozet">${tarif.ozet}</span>
-          <span class="tarif-satiri-bilgi">${sureYaz(tarif.hazirlik + tarif.pisirme)}, ${tarif.zorluk.toLocaleLowerCase("tr")}</span>
-        </span>
-      </a>
-      <button class="kalp" type="button" aria-pressed="${favoride}" aria-label="${tarif.ad}, favorilere ekle">${KALP_SVG}</button>
-    </li>`;
+    <span class="tabak" style="--odak:${tarif.odak};--yakin:${tarif.yakin}">
+      <span class="tabak-ic"><img src="img/${tarif.id}.jpg" alt="" width="960" height="720" loading="lazy"></span>
+    </span>`;
 }
 
-// Kalp düğmeleri: tek dinleyici bütün satırlara yeter
+/* ---------- Tarif kartı ---------- */
+function kartHTML(tarif) {
+  const favoride = favorileriOku().includes(tarif.id);
+  return `
+    <article class="kart altlik-${tarif.kategori}" data-id="${tarif.id}">
+      <div class="kart-ic">
+        <a class="kart-bag" href="tarif.html?id=${tarif.id}">
+          ${tabakHTML(tarif)}
+          <h3>${tarif.ad}</h3>
+          <p class="kart-bilgi">${sureYaz(tarif.hazirlik + tarif.pisirme)}, ${tarif.zorluk.toLocaleLowerCase("tr")}</p>
+        </a>
+        <button class="kalp" type="button" aria-pressed="${favoride}" aria-label="${tarif.ad}, favorilere ekle">${KALP_SVG}</button>
+      </div>
+    </article>`;
+}
+
+// Kalp düğmeleri: tek dinleyici bütün kartlara yeter
 document.addEventListener("click", (olay) => {
   const kalp = olay.target.closest(".kalp");
   if (!kalp) return;
-  const id = kalp.closest(".tarif-satiri").dataset.id;
+  const id = kalp.closest(".kart").dataset.id;
   const favoride = favoriDegistir(id);
   kalp.setAttribute("aria-pressed", favoride);
-  // Favoriler sayfası bu haberi dinleyip satırı listeden kaldırır
+  kalbiCanlandir(kalp, favoride);
+  // Favoriler sayfası bu haberi dinleyip kartı listeden kaldırır
   document.dispatchEvent(new CustomEvent("favori-degisti"));
 });
 

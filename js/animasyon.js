@@ -1,76 +1,86 @@
 /* ------------------------------------------------------------------
-   ANİMASYONLAR
-   Sitede yalnızca üç hareket var:
-   1. Menüde fotoğraf değişirken perde (GSAP)
-   2. Porsiyon değişince rakamların kayması (GSAP)
-   3. Listeden tarife geçerken fotoğrafın büyümesi (View Transitions)
-   İçerik her zaman önce yerine konur, hareket sonra oynar. Animasyon
-   çalışmasa da hiçbir şey görünmez kalmaz.
+   ANİMASYONLAR (GSAP + ScrollTrigger)
+   Kullanıcı "hareketi azalt" ayarını açtıysa ya da internet olmadığı
+   için GSAP yüklenmediyse HAREKET false olur ve site animasyonsuz çalışır.
 ------------------------------------------------------------------- */
-
-// GSAP yüklendiyse ve kullanıcı "hareketi azalt" ayarını açmadıysa true
 const HAREKET =
   typeof gsap !== "undefined" &&
-  !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  typeof ScrollTrigger !== "undefined" &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* 1. Perde: yeni fotoğraf eskisinin üstüne yukarıdan aşağı açılır */
-function perdeAc(alan, yeniFoto) {
-  const eskiler = [...alan.children];
-  const eskileriSil = () => eskiler.forEach((e) => e.remove());
-  alan.append(yeniFoto);
-  if (!HAREKET) return eskileriSil();
+if (HAREKET) gsap.registerPlugin(ScrollTrigger);
 
-  gsap.fromTo(yeniFoto,
-    { clipPath: "inset(0% 0% 100% 0%)" },
-    { clipPath: "inset(0% 0% 0% 0%)", duration: 0.35, ease: "power3.inOut", onComplete: eskileriSil });
-}
+/* Ana sayfa açılışı: sini gelir, tabaklar sırayla konur, başlık belirir */
+function girisiOynat() {
+  if (!HAREKET) return;
 
-/* 2. Rakam: yenisi kayarak girerken eskisi aynı yöne kayıp çıkar */
-function rakamDegistir(kutu, yeni, yon) {
-  const eski = kutu.dataset.deger;
-  if (eski === yeni) return;
-  kutu.dataset.deger = yeni;
-  kutu.innerHTML = `<span>${yeni}</span>`;
-  if (!HAREKET || !yon) return;
+  gsap.timeline({ defaults: { ease: "power3.out" } })
+    .from(".sini-tepsi", { scale: 0.8, rotation: -50, opacity: 0, duration: 1 })
+    .from(".satir > span", { yPercent: 110, duration: 0.8, stagger: 0.12 }, 0.15)
+    .from(".giris-yazi p, .giris-yazi .dugme", { y: 18, opacity: 0, duration: 0.6, stagger: 0.1, clearProps: "all" }, 0.6)
+    .from(".sini-tabak .tabak", {
+      scale: 1.5, opacity: 0, duration: 0.55, stagger: 0.12, ease: "back.out(1.5)", clearProps: "all"
+    }, 0.45);
 
-  const giden = document.createElement("span");
-  giden.className = "giden";
-  giden.setAttribute("aria-hidden", "true");
-  giden.textContent = eski;
-  kutu.append(giden);
-  const hiz = { duration: 0.32, ease: "power3.out" };
-  gsap.fromTo(kutu.firstChild, { yPercent: 100 * yon }, { yPercent: 0, ...hiz });
-  gsap.to(giden, { yPercent: -100 * yon, ...hiz, onComplete: () => giden.remove() });
-}
-
-/* 3. Sayfa geçişi: iki sayfadaki fotoğrafa aynı ad verilir, tarayıcı
-   birini öbürüne büyütür. Desteklemeyen tarayıcı bu olayları hiç
-   çalıştırmaz ve tarif sayfası normal şekilde açılır. */
-const GECIS_ADI = "yemek-foto";
-
-// Eski sayfadan çıkarken: tıklanan yemeğin ekranda görünen fotoğrafını işaretle
-addEventListener("pageswap", (olay) => {
-  if (!olay.viewTransition) return;
-  const hedef = new URL(olay.activation.entry.url);
-  const id = hedef.pathname.endsWith("tarif.html") && hedef.searchParams.get("id");
-  const foto = [...document.querySelectorAll("[data-foto]")].find((f) => {
-    const yer = f.getBoundingClientRect();
-    return f.dataset.foto === id && yer.width > 0 && yer.bottom > 0 && yer.top < innerHeight;
+  // Hafif parallax: her tabak data-hiz kadar farklı kayar
+  const kaydirma = { trigger: ".giris", start: "top top", end: "bottom top", scrub: 0.6 };
+  gsap.utils.toArray(".sini-tabak").forEach((tabak) => {
+    gsap.to(tabak, { yPercent: Number(tabak.dataset.hiz), ease: "none", scrollTrigger: kaydirma });
   });
-  if (foto) foto.style.viewTransitionName = GECIS_ADI;
-  else olay.viewTransition.skipTransition(); // Başka sayfaya gidiliyorsa geçiş olmasın
-});
+  gsap.to(".sini", { rotation: 7, ease: "none", scrollTrigger: kaydirma });
+}
 
-// Tarif sayfası açılırken: üstteki geniş fotoğrafı işaretle
-addEventListener("pagereveal", async (olay) => {
-  const foto = document.querySelector("#foto");
-  if (!olay.viewTransition || !foto) return;
-  foto.style.viewTransitionName = GECIS_ADI;
-  try { await olay.viewTransition.finished; } catch { /* Geçiş yarıda kesilebilir */ }
-  foto.style.viewTransitionName = "";
-});
+/* Kaydırdıkça ekrana giren öğeler yumuşakça belirir */
+function kaydirincaBelir(secici) {
+  if (!HAREKET) return;
+  const ogeler = gsap.utils.toArray(secici);
+  if (!ogeler.length) return;
+  gsap.set(ogeler, { opacity: 0, y: 44 });
+  ScrollTrigger.batch(ogeler, {
+    start: "top 92%",
+    once: true,
+    onEnter: (grup) =>
+      gsap.to(grup, { opacity: 1, y: 0, duration: 0.7, stagger: 0.09, ease: "power3.out", overwrite: true, clearProps: "opacity,transform" })
+  });
+}
 
-// Geri tuşuyla dönülen sayfada eski işaret kalmasın
-addEventListener("pageshow", () => {
-  document.querySelectorAll("[data-foto]").forEach((f) => { f.style.viewTransitionName = ""; });
-});
+/* Kalp: küçülüp zıplar, eklenince bir kez halka yayılır */
+function kalbiCanlandir(dugme, eklendi) {
+  if (!HAREKET) return;
+  const ikon = dugme.querySelector(".kalp-ikon");
+  gsap.killTweensOf([ikon, dugme]);
+  gsap.fromTo(ikon, { scale: 0.4 }, { scale: 1, duration: 0.7, ease: eklendi ? "elastic.out(1.1, 0.4)" : "power2.out", transformOrigin: "50% 50%" });
+  if (eklendi) {
+    gsap.fromTo(dugme,
+      { boxShadow: "0 0 0 0px rgba(192, 48, 28, 0.55)" },
+      { boxShadow: "0 0 0 18px rgba(192, 48, 28, 0)", duration: 0.6, ease: "power2.out", clearProps: "boxShadow" });
+  }
+}
+
+/* Kart listesini yumuşak geçişle değiştirir: eskiler solar, liste
+   değişir, yeniler sırayla belirir. degistir(): listeyi güncelleyen fonksiyon */
+let suankiGecis = null;
+function yumusakDegistir(kartlar, degistir) {
+  if (!HAREKET) return degistir();
+
+  if (suankiGecis) suankiGecis.kill();               // Art arda tıklanırsa öncekini bırak
+  ScrollTrigger.getAll().forEach((t) => t.kill());   // Kaydırma animasyonuyla çakışmasın
+  gsap.killTweensOf(kartlar);
+
+  suankiGecis = gsap.timeline()
+    .to(kartlar, { opacity: 0, y: 8, duration: 0.18, ease: "power1.in" })
+    .add(() => {
+      degistir();
+      const gorunenler = kartlar.filter((k) => !k.hidden);
+      if (!gorunenler.length) return;
+      gsap.fromTo(gorunenler,
+        { opacity: 0, y: 26 },
+        { opacity: 1, y: 0, duration: 0.45, stagger: { amount: 0.2 }, ease: "power3.out", clearProps: "opacity,transform" });
+    });
+}
+
+/* Porsiyon değişince miktarlar kısa bir zıplamayla yenilenir */
+function miktarlariCanlandir() {
+  if (!HAREKET) return;
+  gsap.fromTo(".miktar", { y: -5, color: "#C0301C" }, { y: 0, color: "#3A2118", duration: 0.35, stagger: 0.015, ease: "power2.out", overwrite: true, clearProps: "all" });
+}

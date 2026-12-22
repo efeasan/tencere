@@ -9,11 +9,9 @@ else sec("bulunamadi").hidden = false;
 function tarifiGoster() {
   const kategori = kategoriBul(tarif.kategori);
   document.title = `${tarif.ad} | Sofra`;
+  sec("tarif").classList.add(`altlik-${tarif.kategori}`);
 
-  // Büyük fotoğraf inene kadar listedeki orta boy hâli arkada görünür, alan boş kalmaz
-  sec("foto").style.background = `url("img/orta/${tarif.id}.jpg") ${tarif.odak} / cover`;
-  sec("foto").style.objectPosition = tarif.odak;
-  sec("foto").src = `img/buyuk/${tarif.id}.jpg`;
+  sec("foto").src = `img/${tarif.id}.jpg`;
   sec("foto").alt = tarif.alt;
   sec("foto-kaynak").innerHTML =
     `Fotoğraf: <a href="${tarif.foto.sayfa}">${tarif.foto.kisi}</a>, <a href="${tarif.foto.lisansAdresi}">${tarif.foto.lisans}</a>`;
@@ -39,36 +37,33 @@ function tarifiGoster() {
   const oneriler = KATEGORILER
     .filter((k) => k.id !== tarif.kategori)
     .map((k) => digerleri.find((t) => t.kategori === k.id));
-  sec("benzerler").innerHTML = oneriler.map((t) => satirHTML(t, "h3")).join("");
+  sec("benzerler").innerHTML = oneriler.map(kartHTML).join("");
 
   porsiyonuKur();
   favoriyiKur();
   sec("tarif").hidden = false;
+  kaydirincaBelir("#benzerler .kart");
 }
 
 /* ---------- Porsiyon hesabı ---------- */
 function porsiyonuKur() {
   let kisi = tarif.kisi;
 
-  sec("malzeme-listesi").innerHTML = tarif.malzemeler.map((m) =>
-    `<li><span class="rakam"></span> <span>${m.miktar ? m.birim + " " : ""}${m.ad}</span></li>`).join("");
-  const rakamlar = sec("malzeme-listesi").querySelectorAll(".rakam");
-
-  // yon: 1 artınca rakamlar yukarı, -1 azalınca aşağı kayar
-  function yaz(yon) {
-    rakamDegistir(sec("kisi-sayisi"), String(kisi), yon);
+  function yaz() {
+    sec("kisi").textContent = `${kisi} kişilik`;
     sec("azalt").disabled = kisi === 1;
     sec("artir").disabled = kisi === 20;
-    tarif.malzemeler.forEach((m, i) => {
-      if (!m.miktar) return;
+    sec("malzeme-listesi").innerHTML = tarif.malzemeler.map((m) => {
+      if (!m.miktar) return `<li>${m.ad}</li>`;
       // Yeni miktar = tarifteki miktar × (istenen kişi / tarifin kişi sayısı)
-      rakamDegistir(rakamlar[i], miktarYaz(m.miktar * kisi / tarif.kisi, m.birim), yon);
-    });
+      const yeni = m.miktar * kisi / tarif.kisi;
+      return `<li><span class="miktar">${miktarYaz(yeni, m.birim)}</span> ${m.birim} ${m.ad}</li>`;
+    }).join("");
   }
 
-  sec("azalt").addEventListener("click", () => { kisi--; yaz(-1); });
-  sec("artir").addEventListener("click", () => { kisi++; yaz(1); });
-  yaz(0);
+  sec("azalt").addEventListener("click", () => { kisi--; yaz(); miktarlariCanlandir(); });
+  sec("artir").addEventListener("click", () => { kisi++; yaz(); miktarlariCanlandir(); });
+  yaz();
 }
 
 // Sayıyı mutfakta ölçülebilecek hâle getirir: 1.5 -> "1½", 187 gram -> "185"
@@ -95,6 +90,7 @@ function favoriyiKur() {
   dugme.addEventListener("click", () => {
     const favoride = favoriDegistir(tarif.id);
     yaz(favoride);
+    kalbiCanlandir(dugme, favoride);
   });
   yaz(favorileriOku().includes(tarif.id));
 }

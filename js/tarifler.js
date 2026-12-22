@@ -11,12 +11,12 @@ const adres = new URLSearchParams(location.search);
 let secilenKategori = kategoriBul(adres.get("kategori")) ? adres.get("kategori") : "hepsi";
 arama.value = adres.get("ara") || "";
 
-liste.innerHTML = TARIFLER.map((t) => satirHTML(t)).join("");
-const satirlar = [...liste.children];
+liste.innerHTML = TARIFLER.map(kartHTML).join("");
+const kartlar = [...liste.children];
 
 filtreler.innerHTML =
   '<button class="filtre" type="button" data-kategori="hepsi">Hepsi</button>' +
-  KATEGORILER.map((k) => `<button class="filtre" type="button" data-kategori="${k.id}">${k.ad}</button>`).join("");
+  KATEGORILER.map((k) => `<button class="filtre altlik-${k.id}" type="button" data-kategori="${k.id}">${k.ad}</button>`).join("");
 
 // "Köfte" ile "kofte" aynı sayılsın diye Türkçe harfleri sadeleştir
 function sadelestir(yazi) {
@@ -32,20 +32,19 @@ function uyuyorMu(tarif) {
 
 function filtrele() {
   const uyanlar = TARIFLER.filter(uyuyorMu).map((t) => t.id);
-  satirlar.forEach((satir) => { satir.hidden = !uyanlar.includes(satir.dataset.id); });
+  kartlar.forEach((kart) => { kart.hidden = !uyanlar.includes(kart.dataset.id); });
   sonuc.textContent = uyanlar.length ? `${uyanlar.length} tarif` : "";
-  liste.hidden = uyanlar.length === 0;
   bos.hidden = uyanlar.length > 0;
 }
 
-// Seçili kategoriyi kırmızı göster
+// Seçili kategori düğmesini koyu göster
 function dugmeleriBoya() {
   filtreler.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.kategori === secilenKategori));
 }
 
 function yenile() {
   dugmeleriBoya();
-  filtrele();
+  yumusakDegistir(kartlar, filtrele);
   // Seçimi adrese yaz: tarife girip geri dönünce filtre korunur
   const yeni = new URLSearchParams();
   if (secilenKategori !== "hepsi") yeni.set("kategori", secilenKategori);
@@ -62,7 +61,12 @@ filtreler.addEventListener("click", (olay) => {
   yenile();
 });
 
-arama.addEventListener("input", yenile);
+// Her harfte değil, yazmaya kısa bir ara verince ara
+let bekleme;
+arama.addEventListener("input", () => {
+  clearTimeout(bekleme);
+  bekleme = setTimeout(yenile, 180);
+});
 
 document.querySelector("#temizle").addEventListener("click", () => {
   arama.value = "";
@@ -73,3 +77,4 @@ document.querySelector("#temizle").addEventListener("click", () => {
 
 dugmeleriBoya();
 filtrele();
+kaydirincaBelir("#liste .kart:not([hidden])");
