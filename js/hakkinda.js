@@ -1,10 +1,10 @@
-/* Hakkında sayfası: fotoğraf kaynaklarını veri.js dosyasından listeler */
+/* HAKKINDA: fotoğraf kaynaklarını tarif verisinden listeler */
 
-document.getElementById("kaynak-listesi").innerHTML = Object.values(FOTOGRAFLAR)
-  .map((foto) => `
-    <li>
-      <strong>${foto.yemek}</strong>:
-      <a href="${foto.sayfa}">${foto.kisi}</a>,
-      ${foto.lisansAdresi ? `<a href="${foto.lisansAdresi}">${foto.lisans}</a>` : foto.lisans}
-    </li>`)
-  .join("");
+document.querySelector("#kaynak-listesi").innerHTML = TARIFLER.map((t) => `
+  <li>
+    ${tabakHTML(t)}
+    <span>
+      <strong>${t.ad}</strong>
+      <a href="${t.foto.sayfa}">${t.foto.kisi}</a>, <a href="${t.foto.lisansAdresi}">${t.foto.lisans}</a>
+    </span>
+  </li>`).join("");

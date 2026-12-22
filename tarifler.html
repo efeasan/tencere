@@ -1,128 +1,61 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bütün tarifler | Tencere</title>
-  <meta name="description" content="Türk ev yemekleri tariflerini kategoriye, süreye ve malzemeye göre süz.">
-  <link rel="icon" href="img/ikon.svg" type="image/svg+xml">
-
-  <!-- Yazı tipleri -->
-  <link rel="stylesheet" href="kutuphane/yazi-tipleri/yazi-tipleri.css">
-
-  <!-- Bootstrap 5 ve ikonları -->
-  <link rel="stylesheet" href="kutuphane/bootstrap/bootstrap.min.css">
-  <link rel="stylesheet" href="kutuphane/bootstrap-icons/bootstrap-icons.min.css">
-
-  <!-- Kendi stillerimiz (Bootstrap'ten sonra gelmeli) -->
+  <title>Tarifler | Sofra</title>
+  <meta name="description" content="Çorba, ana yemek, kahvaltı ve tatlı tarifleri. Ada ya da malzemeye göre ara.">
+  <link rel="icon" href="img/sini.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Animasyon kütüphanesi (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
 </head>
 <body>
-  <a class="icerige-gec" href="#icerik">İçeriğe geç</a>
+  <a class="atla" href="#icerik">İçeriğe geç</a>
 
-  <header class="ust-menu navbar navbar-expand-lg sticky-top">
-    <div class="container">
-      <a class="marka text-decoration-none" href="index.html">
-        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6 14h20v9a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path d="M3 17h3M26 17h3M5 10h22M14 10V7h4v3"/>
-        </svg>
-        Tencere
-      </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç veya kapat">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <nav class="collapse navbar-collapse" id="menu" aria-label="Ana menü">
-        <ul class="navbar-nav ms-auto gap-1 pt-3 pt-lg-0">
-          <li class="nav-item"><a class="nav-link" href="index.html">Ana sayfa</a></li>
-          <li class="nav-item"><a class="nav-link active" aria-current="page" href="tarifler.html">Tarifler</a></li>
-          <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
-          <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
-        </ul>
+  <header class="ust">
+    <div class="kap ust-ic">
+      <a class="logo" href="index.html"><img src="img/sini.svg" alt="" width="30" height="30">Sofra</a>
+      <nav class="menu" aria-label="Ana menü">
+        <a href="tarifler.html" aria-current="page">Tarifler</a>
+        <a href="favoriler.html">Favoriler<span class="sayac" data-favori-sayisi hidden></span></a>
+        <a href="hakkinda.html">Hakkında</a>
       </nav>
     </div>
   </header>
 
   <main id="icerik">
-    <section class="sayfa-basi">
-      <div class="container">
-        <h1>Bütün tarifler</h1>
-        <p>Adına veya malzemesine göre ara, kategoriye ve süreye göre süz.</p>
-      </div>
-    </section>
-
-    <section class="bolum pt-5">
-      <div class="container">
-
-        <!-- Filtreler -->
-        <form id="filtre-formu" class="mb-5">
-          <div class="row g-3 mb-4">
-            <div class="col-lg-6">
-              <label class="form-label" for="arama">Yemek veya malzeme</label>
-              <input class="form-control" type="search" id="arama" placeholder="Örneğin nohut veya köfte" autocomplete="off">
-            </div>
-            <div class="col-sm-6 col-lg-3">
-              <label class="form-label" for="sure">Toplam süre</label>
-              <select class="form-select" id="sure">
-                <option value="0">Fark etmez</option>
-                <option value="30">En fazla 30 dakika</option>
-                <option value="60">En fazla 1 saat</option>
-                <option value="90">En fazla 1 saat 30 dakika</option>
-              </select>
-            </div>
-            <div class="col-sm-6 col-lg-3">
-              <label class="form-label" for="siralama">Sıralama</label>
-              <select class="form-select" id="siralama">
-                <option value="ad">Ada göre (A-Z)</option>
-                <option value="sure">En kısa süren önce</option>
-              </select>
-            </div>
-          </div>
-          <div class="d-flex flex-wrap gap-3 justify-content-between">
-            <div class="secim-grubu" id="kategori-butonlari" role="group" aria-label="Kategori"></div>
-            <button type="button" class="secim" id="favori-filtresi" aria-pressed="false"><i class="bi bi-heart" aria-hidden="true"></i>Favorilerim</button>
-          </div>
-        </form>
-
-        <!-- Sonuçlar (js/tarifler.js doldurur) -->
-        <h2 class="visually-hidden">Sonuçlar</h2>
-        <p class="soluk" id="sonuc-sayisi" role="status"></p>
-        <div class="row g-4 gy-5" id="tarif-listesi"></div>
-
-        <div class="bos-durum" id="bos-sonuc" hidden>
-          <h3>Bu filtrelere uyan tarif yok</h3>
-          <p>Aramayı kısaltmayı ya da başka bir kategori seçmeyi dene. Favorilere eklemek için tarif kartındaki kalbe dokunman yeterli.</p>
-          <button class="btn btn-biber" id="temizle" type="button">Filtreleri temizle</button>
+    <section class="kap sayfa">
+      <h1>Tarifler</h1>
+      <div class="arac">
+        <div class="arama">
+          <label for="arama">Yemek ya da malzeme ara</label>
+          <input id="arama" type="search" placeholder="patlıcan" autocomplete="off">
         </div>
+        <div class="filtreler" id="filtreler" role="group" aria-label="Kategori"></div>
+      </div>
+      <p class="sonuc" id="sonuc" role="status"></p>
+      <div class="kartlar" id="liste"></div>
+      <div class="bos" id="bos" hidden>
+        <div class="bos-tabak" aria-hidden="true"></div>
+        <h2>Bu aramaya uyan tarif yok</h2>
+        <p>Daha kısa bir kelime dene ya da kategori seçimini kaldır.</p>
+        <button class="dugme" type="button" id="temizle">Aramayı temizle</button>
       </div>
     </section>
   </main>
 
-  <footer class="alt-bilgi">
-    <div class="container">
-      <div class="row gy-4">
-        <div class="col-md-6">
-          <p class="marka mb-2">Tencere</p>
-          <p class="mb-0">Türk ev yemekleri için sade tarifler.<br>Web tasarımı dersi ödevi olarak hazırlandı.</p>
-        </div>
-        <div class="col-6 col-md-3">
-          <ul class="list-unstyled mb-0">
-            <li><a href="tarifler.html">Bütün tarifler</a></li>
-            <li><a href="tarifler.html?favori=1">Favorilerim</a></li>
-          </ul>
-        </div>
-        <div class="col-6 col-md-3">
-          <ul class="list-unstyled mb-0">
-            <li><a href="hakkinda.html#kaynaklar">Fotoğraf kaynakları</a></li>
-            <li><a href="iletisim.html">İletişim</a></li>
-          </ul>
-        </div>
-      </div>
+  <footer class="alt">
+    <div class="kap alt-ic">
+      <p class="alt-soz">Afiyet olsun.</p>
+      <p>Sofra, web tasarımı dersi ödevi olarak hazırlandı. Fotoğraflar özgür lisanslıdır, <a href="hakkinda.html#kaynaklar">kaynakları burada</a>.</p>
     </div>
   </footer>
 
-  <script src="kutuphane/bootstrap/bootstrap.bundle.min.js"></script>
-  <script src="js/veri.js"></script>
+  <script src="js/tarifler-veri.js"></script>
   <script src="js/ortak.js"></script>
+  <script src="js/animasyon.js"></script>
   <script src="js/tarifler.js"></script>
 </body>
 </html>

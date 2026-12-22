@@ -1,137 +1,96 @@
-/* Bütün sayfalarda kullanılan ortak fonksiyonlar.
-   Tarif bilgileri "veri.js" dosyasındaki TARIFLER dizisinden gelir. */
+/* ------------------------------------------------------------------
+   ORTAK FONKSİYONLAR
+   Bütün sayfaların kullandığı işler: favoriler, tarif kartı, süre.
+------------------------------------------------------------------- */
 
-const FAVORI_ANAHTARI = "tencere-favoriler";
+/* ---------- Favoriler (localStorage) ---------- */
+const FAVORI_ANAHTARI = "sofra-favoriler";
+
+function favorileriOku() {
+  try {
+    const liste = JSON.parse(localStorage.getItem(FAVORI_ANAHTARI));
+    return Array.isArray(liste) ? liste.filter(tarifBul) : [];
+  } catch {
+    return []; // Kayıt yoksa ya da bozuksa boş listeyle başla
+  }
+}
+
+// Tarif favorideyse çıkarır, değilse ekler. Yeni durumu (true/false) döndürür.
+function favoriDegistir(id) {
+  const liste = favorileriOku();
+  const vardi = liste.includes(id);
+  const yeniListe = vardi ? liste.filter((x) => x !== id) : [...liste, id];
+  try {
+    localStorage.setItem(FAVORI_ANAHTARI, JSON.stringify(yeniListe));
+  } catch {
+    return vardi; // Tarayıcı saklamaya izin vermiyorsa durum değişmez
+  }
+  sayaciGuncelle();
+  return !vardi;
+}
+
+// Menüdeki "Favoriler" yazısının yanındaki sayı
+function sayaciGuncelle() {
+  const sayi = favorileriOku().length;
+  document.querySelectorAll("[data-favori-sayisi]").forEach((el) => {
+    el.textContent = sayi;
+    el.hidden = sayi === 0;
+  });
+}
 
 /* ---------- Yardımcılar ---------- */
-
-// Aramada büyük/küçük harf ve Türkçe karakter farkını kaldırır.
-// Örnek: "KÖFTE", "köfte" ve "kofte" aynı sonucu verir.
-function sadelestir(metin) {
-  return metin
-    .toLocaleLowerCase("tr")
-    .replace(/ı/g, "i")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
+function tarifBul(id) {
+  return TARIFLER.find((t) => t.id === id);
 }
 
-function toplamSure(tarif) {
-  return tarif.hazirlik + tarif.pisirme;
+function kategoriBul(id) {
+  return KATEGORILER.find((k) => k.id === id);
 }
 
-// 95 -> "1 sa 35 dk"
+// 80 -> "1 sa 20 dk"
 function sureYaz(dakika) {
-  if (dakika < 60) return dakika + " dk";
   const saat = Math.floor(dakika / 60);
   const kalan = dakika % 60;
-  return saat + " sa" + (kalan ? " " + kalan + " dk" : "");
+  return [saat && `${saat} sa`, kalan && `${kalan} dk`].filter(Boolean).join(" ");
 }
 
-/* ---------- Favoriler (tarayıcının localStorage alanında saklanır) ---------- */
+const KALP_SVG =
+  '<svg class="kalp-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.3 2.5 8.6 2.5 5.8 4.7 3.7 7.4 3.7c1.8 0 3.5 1 4.6 2.6 1.1-1.6 2.8-2.6 4.6-2.6 2.7 0 4.9 2.1 4.9 4.9 0 3.7-3 7-9.5 11.9z"/></svg>';
 
-function favorileriGetir() {
-  try {
-    return JSON.parse(localStorage.getItem(FAVORI_ANAHTARI)) || [];
-  } catch (hata) {
-    return [];
-  }
-}
-
-function favoriMi(id) {
-  return favorileriGetir().includes(id);
-}
-
-// Favorideyse çıkarır, değilse ekler. Yeni durumu (true/false) döndürür.
-function favoriDegistir(id) {
-  let favoriler = favorileriGetir();
-  const eklenecek = !favoriler.includes(id);
-
-  if (eklenecek) {
-    favoriler.push(id);
-  } else {
-    favoriler = favoriler.filter((favori) => favori !== id);
-  }
-
-  try {
-    localStorage.setItem(FAVORI_ANAHTARI, JSON.stringify(favoriler));
-  } catch (hata) {
-    bildirimGoster("Tarayıcın kayda izin vermediği için favori saklanamadı.");
-    return !eklenecek;
-  }
-  return eklenecek;
-}
-
-// Butonun ikonunu ve ekran okuyucu metnini duruma göre günceller.
-function favoriButonunuGuncelle(buton, favoride) {
-  buton.setAttribute("aria-pressed", favoride);
-  buton.querySelector("i").className = favoride ? "bi bi-heart-fill" : "bi bi-heart";
-
-  const yazi = buton.querySelector("[data-favori-yazi]");
-  if (yazi) yazi.textContent = favoride ? "Favorilerimde" : "Favorilere ekle";
-}
-
-/* ---------- Bildirim (Bootstrap Toast) ---------- */
-
-function bildirimGoster(mesaj) {
-  let kutu = document.getElementById("bildirim");
-
-  if (!kutu) {
-    document.body.insertAdjacentHTML("beforeend", `
-      <div class="toast-container position-fixed bottom-0 end-0 p-3">
-        <div id="bildirim" class="toast" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="3500">
-          <div class="toast-body"></div>
-        </div>
-      </div>`);
-    kutu = document.getElementById("bildirim");
-  }
-
-  kutu.querySelector(".toast-body").textContent = mesaj;
-  // Bootstrap dosyası bulunamazsa site yine de çalışmaya devam etsin.
-  if (window.bootstrap) bootstrap.Toast.getOrCreateInstance(kutu).show();
+// Yuvarlak tabak içinde fotoğraf
+function tabakHTML(tarif) {
+  return `
+    <span class="tabak" style="--odak:${tarif.odak};--yakin:${tarif.yakin}">
+      <span class="tabak-ic"><img src="img/${tarif.id}.jpg" alt="" width="960" height="720" loading="lazy"></span>
+    </span>`;
 }
 
 /* ---------- Tarif kartı ---------- */
-
-// Ana sayfa, tarifler ve detay sayfasındaki kartların HTML'ini üretir.
-function kartOlustur(tarif) {
-  const favoride = favoriMi(tarif.id);
-
+function kartHTML(tarif) {
+  const favoride = favorileriOku().includes(tarif.id);
   return `
-    <div class="col-sm-6 col-lg-4">
-      <article class="tarif-karti">
-        <div class="foto">
-          <img src="img/${tarif.id}.jpg" alt="${tarif.alt}" width="960" height="720" loading="lazy">
-        </div>
-        <button type="button" class="favori-buton" data-favori="${tarif.id}"
-                aria-pressed="${favoride}" aria-label="${tarif.ad} favorilerimde">
-          <i class="bi ${favoride ? "bi-heart-fill" : "bi-heart"}" aria-hidden="true"></i>
-        </button>
-        <h3 class="baslik">
-          <a class="stretched-link" href="tarif.html?id=${tarif.id}">${tarif.ad}</a>
-        </h3>
-        <p class="kart-bilgi">
-          <span><i class="bi bi-clock" aria-hidden="true"></i>${sureYaz(toplamSure(tarif))}</span>
-          <span><i class="bi bi-people" aria-hidden="true"></i>${tarif.kisi} kişilik</span>
-          <span>${tarif.zorluk}</span>
-        </p>
-      </article>
-    </div>`;
+    <article class="kart altlik-${tarif.kategori}" data-id="${tarif.id}">
+      <div class="kart-ic">
+        <a class="kart-bag" href="tarif.html?id=${tarif.id}">
+          ${tabakHTML(tarif)}
+          <h3>${tarif.ad}</h3>
+          <p class="kart-bilgi">${sureYaz(tarif.hazirlik + tarif.pisirme)}, ${tarif.zorluk.toLocaleLowerCase("tr")}</p>
+        </a>
+        <button class="kalp" type="button" aria-pressed="${favoride}" aria-label="${tarif.ad}, favorilere ekle">${KALP_SVG}</button>
+      </div>
+    </article>`;
 }
 
-/* ---------- Kalp butonları ---------- */
-
-// Kartlar sonradan eklendiği için tıklamayı tek yerden, document üzerinden dinliyoruz.
+// Kalp düğmeleri: tek dinleyici bütün kartlara yeter
 document.addEventListener("click", (olay) => {
-  const buton = olay.target.closest("[data-favori]");
-  if (!buton) return;
-
-  const id = buton.dataset.favori;
-  const tarif = TARIFLER.find((t) => t.id === id);
+  const kalp = olay.target.closest(".kalp");
+  if (!kalp) return;
+  const id = kalp.closest(".kart").dataset.id;
   const favoride = favoriDegistir(id);
-
-  favoriButonunuGuncelle(buton, favoride);
-  bildirimGoster(tarif.ad + (favoride ? " favorilerine eklendi." : " favorilerinden çıkarıldı."));
-
-  // Tarifler sayfası bu olayı dinleyip listesini yeniler.
+  kalp.setAttribute("aria-pressed", favoride);
+  kalbiCanlandir(kalp, favoride);
+  // Favoriler sayfası bu haberi dinleyip kartı listeden kaldırır
   document.dispatchEvent(new CustomEvent("favori-degisti"));
 });
+
+sayaciGuncelle();
