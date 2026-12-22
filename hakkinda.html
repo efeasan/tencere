@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hakkında | Tencere</title>
+  <meta name="description" content="Tencere sitesinin nasıl hazırlandığı ve kullanılan fotoğrafların kaynakları.">
+  <link rel="icon" href="img/ikon.svg" type="image/svg+xml">
+
+  <!-- Yazı tipleri -->
+  <link rel="stylesheet" href="kutuphane/yazi-tipleri/yazi-tipleri.css">
+
+  <!-- Bootstrap 5 ve ikonları -->
+  <link rel="stylesheet" href="kutuphane/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="kutuphane/bootstrap-icons/bootstrap-icons.min.css">
+
+  <!-- Kendi stillerimiz (Bootstrap'ten sonra gelmeli) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="icerige-gec" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust-menu navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="marka text-decoration-none" href="index.html">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 14h20v9a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path d="M3 17h3M26 17h3M5 10h22M14 10V7h4v3"/>
+        </svg>
+        Tencere
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç veya kapat">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <nav class="collapse navbar-collapse" id="menu" aria-label="Ana menü">
+        <ul class="navbar-nav ms-auto gap-1 pt-3 pt-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Ana sayfa</a></li>
+          <li class="nav-item"><a class="nav-link" href="tarifler.html">Tarifler</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="hakkinda.html">Hakkında</a></li>
+          <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="sayfa-basi">
+      <div class="container">
+        <h1>Hakkında</h1>
+        <p>Tencere, web tasarımı dersi için hazırlanmış bir tarif sitesidir.</p>
+      </div>
+    </section>
+
+    <section class="bolum">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-6">
+            <h2>Neden bu site?</h2>
+            <p>Ev yemeği tariflerinin çoğu uzun yazıların arasında kayboluyor. Burada malzeme listesi ve yapılış yan yana durur, ölçüler kaç kişiye pişireceğine göre değişir.</p>
+            <p>Favorilerin yalnızca kendi tarayıcında saklanır. Üyelik yoktur.</p>
+          </div>
+          <div class="col-lg-6">
+            <h2>Nasıl yapıldı?</h2>
+            <!-- Bootstrap accordion bileşeni -->
+            <div class="accordion" id="teknoloji">
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#t-html" aria-expanded="true" aria-controls="t-html">HTML</button></h3>
+                <div class="accordion-collapse collapse show" id="t-html" data-bs-parent="#teknoloji"><div class="accordion-body">Beş sayfa var: ana sayfa, tarifler, tarif detayı, hakkında ve iletişim. Bölümler anlamına uygun etiketlerle yazıldı.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#t-css" aria-expanded="false" aria-controls="t-css">CSS ve Bootstrap</button></h3>
+                <div class="accordion-collapse collapse" id="t-css" data-bs-parent="#teknoloji"><div class="accordion-body">Izgara, menü, form ve bildirimler Bootstrap 5 ile kuruldu. Renkler, yazı tipleri ve kartlar style.css dosyasında özelleştirildi.</div></div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#t-js" aria-expanded="false" aria-controls="t-js">JavaScript</button></h3>
+                <div class="accordion-collapse collapse" id="t-js" data-bs-parent="#teknoloji"><div class="accordion-body">Arama ve filtreler, porsiyon hesabı, adım takibi, malzemeye göre öneri, favoriler ve form kontrolü ek kütüphane olmadan yazıldı.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bolum pt-0" id="kaynaklar">
+      <div class="container">
+        <h2>Fotoğraf kaynakları</h2>
+        <p>Fotoğraflar Wikimedia Commons ve Flickr sitelerinden alındı ve özgür lisanslarla paylaşılıyor. Sitede boyutları küçültüldü, kartlarda kenarları kırpılarak gösteriliyor.</p>
+        <ul class="kaynak-listesi" id="kaynak-listesi"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-md-6">
+          <p class="marka mb-2">Tencere</p>
+          <p class="mb-0">Türk ev yemekleri için sade tarifler.<br>Web tasarımı dersi ödevi olarak hazırlandı.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <ul class="list-unstyled mb-0">
+            <li><a href="tarifler.html">Bütün tarifler</a></li>
+            <li><a href="tarifler.html?favori=1">Favorilerim</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3">
+          <ul class="list-unstyled mb-0">
+            <li><a href="hakkinda.html#kaynaklar">Fotoğraf kaynakları</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="kutuphane/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/veri.js"></script>
+  <script src="js/hakkinda.js"></script>
+</body>
+</html>

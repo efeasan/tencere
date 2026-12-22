@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarif | Tencere</title>
+  <meta name="description" content="Malzemeleri, ölçüleri ve adım adım yapılışıyla Türk ev yemeği tarifi.">
+  <link rel="icon" href="img/ikon.svg" type="image/svg+xml">
+
+  <!-- Yazı tipleri -->
+  <link rel="stylesheet" href="kutuphane/yazi-tipleri/yazi-tipleri.css">
+
+  <!-- Bootstrap 5 ve ikonları -->
+  <link rel="stylesheet" href="kutuphane/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="kutuphane/bootstrap-icons/bootstrap-icons.min.css">
+
+  <!-- Kendi stillerimiz (Bootstrap'ten sonra gelmeli) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="icerige-gec" href="#icerik">İçeriğe geç</a>
+
+  <header class="ust-menu navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="marka text-decoration-none" href="index.html">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 14h20v9a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><path d="M3 17h3M26 17h3M5 10h22M14 10V7h4v3"/>
+        </svg>
+        Tencere
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Menüyü aç veya kapat">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <nav class="collapse navbar-collapse" id="menu" aria-label="Ana menü">
+        <ul class="navbar-nav ms-auto gap-1 pt-3 pt-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Ana sayfa</a></li>
+          <li class="nav-item"><a class="nav-link active" href="tarifler.html">Tarifler</a></li>
+          <li class="nav-item"><a class="nav-link" href="hakkinda.html">Hakkında</a></li>
+          <li class="nav-item"><a class="nav-link" href="iletisim.html">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <!-- Tarif bulunamazsa gösterilir -->
+    <section class="bolum" id="bulunamadi" hidden>
+      <div class="container">
+        <h1>Bu tarifi bulamadık</h1>
+        <p>Bağlantı eksik ya da yanlış olabilir. Tarifler sayfasından aradığın yemeğe ulaşabilirsin.</p>
+        <a class="btn btn-biber" href="tarifler.html">Bütün tarifler</a>
+      </div>
+    </section>
+
+    <!-- İçerik js/tarif.js tarafından doldurulur -->
+    <article id="tarif" hidden>
+      <div class="container pt-4">
+        <nav aria-label="Sayfa yolu">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="tarifler.html">Tarifler</a></li>
+            <li class="breadcrumb-item"><a id="kategori-linki" href="tarifler.html"></a></li>
+            <li class="breadcrumb-item active" id="yol-ad" aria-current="page"></li>
+          </ol>
+        </nav>
+
+        <div class="row g-4 g-lg-5 align-items-center mt-0">
+          <div class="col-lg-6 order-lg-2">
+            <figure class="detay-foto">
+              <img id="foto" src="img/karsilama.jpg" alt="" width="960" height="720">
+              <figcaption id="foto-kaynak"></figcaption>
+            </figure>
+          </div>
+          <div class="col-lg-6">
+            <h1 id="ad"></h1>
+            <p class="fs-5" id="ozet"></p>
+            <dl class="detay-bilgi">
+              <div><dt>Hazırlık</dt><dd id="hazirlik"></dd></div>
+              <div><dt>Pişirme</dt><dd id="pisirme"></dd></div>
+              <div><dt>Zorluk</dt><dd id="zorluk"></dd></div>
+              <div><dt>Yöre</dt><dd id="yore"></dd></div>
+            </dl>
+            <div class="d-flex flex-wrap gap-3 yazdirma">
+              <button class="btn btn-biber" id="favori" type="button" aria-pressed="false"><i class="bi bi-heart" aria-hidden="true"></i><span data-favori-yazi>Favorilere ekle</span></button>
+              <button class="btn btn-cizgili" id="yazdir" type="button"><i class="bi bi-printer" aria-hidden="true"></i>Yazdır</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container bolum">
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-5">
+            <section class="malzeme-kutusu" aria-labelledby="malzeme-baslik">
+              <h2 id="malzeme-baslik">Malzemeler</h2>
+              <div class="porsiyon" role="group" aria-label="Kişi sayısı">
+                <button type="button" id="azalt" aria-label="Kişi sayısını azalt"><i class="bi bi-dash-lg" aria-hidden="true"></i></button>
+                <output id="kisi"></output>
+                <button type="button" id="artir" aria-label="Kişi sayısını artır"><i class="bi bi-plus-lg" aria-hidden="true"></i></button>
+              </div>
+              <ul class="malzemeler" id="malzemeler"></ul>
+            </section>
+          </div>
+
+          <section class="col-lg-7" aria-labelledby="yapilis-baslik">
+            <h2 id="yapilis-baslik">Yapılışı</h2>
+            <p class="soluk mb-2" id="ilerleme-yazisi" role="status"></p>
+            <div class="progress ilerleme" role="progressbar" aria-label="Tamamlanan adımlar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar" id="ilerleme-cubugu"></div>
+            </div>
+            <ol class="adimlar" id="adimlar"></ol>
+            <div class="puf">
+              <i class="bi bi-lightbulb" aria-hidden="true"></i>
+              <div>
+                <h3>Püf noktası</h3>
+                <p id="puf"></p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="container pb-5 mb-4 yazdirma" aria-labelledby="benzer-baslik">
+        <h2 class="mb-4" id="benzer-baslik">Bunları da dene</h2>
+        <div class="row g-4 gy-5" id="benzerler"></div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="alt-bilgi">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-md-6">
+          <p class="marka mb-2">Tencere</p>
+          <p class="mb-0">Türk ev yemekleri için sade tarifler.<br>Web tasarımı dersi ödevi olarak hazırlandı.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <ul class="list-unstyled mb-0">
+            <li><a href="tarifler.html">Bütün tarifler</a></li>
+            <li><a href="tarifler.html?favori=1">Favorilerim</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3">
+          <ul class="list-unstyled mb-0">
+            <li><a href="hakkinda.html#kaynaklar">Fotoğraf kaynakları</a></li>
+            <li><a href="iletisim.html">İletişim</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="kutuphane/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/veri.js"></script>
+  <script src="js/ortak.js"></script>
+  <script src="js/tarif.js"></script>
+</body>
+</html>
