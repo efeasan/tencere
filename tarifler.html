@@ -5,57 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tarifler | Sofra</title>
   <meta name="description" content="Çorba, ana yemek, kahvaltı ve tatlı tarifleri. Ada ya da malzemeye göre ara.">
-  <link rel="icon" href="img/sini.svg" type="image/svg+xml">
+  <link rel="icon" href="img/tabela.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
-  <!-- Animasyon kütüphanesi (CDN) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+  <!-- Sayfa geçişi, içerik hazır olduktan sonra başlasın -->
+  <link rel="expect" href="#sayfa-sonu" blocking="render">
 </head>
 <body>
   <a class="atla" href="#icerik">İçeriğe geç</a>
 
-  <header class="ust">
-    <div class="kap ust-ic">
-      <a class="logo" href="index.html"><img src="img/sini.svg" alt="" width="30" height="30">Sofra</a>
-      <nav class="menu" aria-label="Ana menü">
-        <a href="tarifler.html" aria-current="page">Tarifler</a>
-        <a href="favoriler.html">Favoriler<span class="sayac" data-favori-sayisi hidden></span></a>
-        <a href="hakkinda.html">Hakkında</a>
-      </nav>
-    </div>
+  <header class="tabela">
+    <a class="tabela-ad" href="index.html">Sofra</a>
+    <nav aria-label="Ana menü">
+      <a href="tarifler.html" aria-current="page">Tarifler</a>
+      <a href="favoriler.html">Favoriler<span class="sayac" data-favori-sayisi hidden></span></a>
+      <a href="hakkinda.html">Hakkında</a>
+    </nav>
   </header>
 
   <main id="icerik">
-    <section class="kap sayfa">
-      <h1>Tarifler</h1>
-      <div class="arac">
-        <div class="arama">
-          <label for="arama">Yemek ya da malzeme ara</label>
-          <input id="arama" type="search" placeholder="patlıcan" autocomplete="off">
-        </div>
-        <div class="filtreler" id="filtreler" role="group" aria-label="Kategori"></div>
+    <h1 class="sayfa-baslik">Tarifler</h1>
+
+    <div class="arac">
+      <div class="arama">
+        <label for="arama">Yemek ya da malzeme ara</label>
+        <input id="arama" type="search" placeholder="patlıcan" autocomplete="off">
       </div>
-      <p class="sonuc" id="sonuc" role="status"></p>
-      <div class="kartlar" id="liste"></div>
-      <div class="bos" id="bos" hidden>
-        <div class="bos-tabak" aria-hidden="true"></div>
-        <h2>Bu aramaya uyan tarif yok</h2>
-        <p>Daha kısa bir kelime dene ya da kategori seçimini kaldır.</p>
-        <button class="dugme" type="button" id="temizle">Aramayı temizle</button>
-      </div>
-    </section>
+      <div class="filtreler" id="filtreler" role="group" aria-label="Kategori"></div>
+    </div>
+    <p class="sonuc" id="sonuc" role="status"></p>
+
+    <ul class="liste" id="liste"></ul>
+    <div class="bos" id="bos" hidden>
+      <h2>Bu aramaya uyan tarif yok</h2>
+      <p>Daha kısa bir kelime dene ya da kategori seçimini kaldır.</p>
+      <button class="dugme" type="button" id="temizle">Aramayı temizle</button>
+    </div>
   </main>
 
   <footer class="alt">
-    <div class="kap alt-ic">
-      <p class="alt-soz">Afiyet olsun.</p>
-      <p>Sofra, web tasarımı dersi ödevi olarak hazırlandı. Fotoğraflar özgür lisanslıdır, <a href="hakkinda.html#kaynaklar">kaynakları burada</a>.</p>
-    </div>
+    <p class="alt-soz">Afiyet olsun.</p>
+    <p>Sofra, web tasarımı dersi ödevi olarak hazırlandı. Fotoğraflar özgür lisanslıdır, <a href="hakkinda.html#kaynaklar">kaynakları burada</a>.</p>
   </footer>
 
   <script src="js/tarifler-veri.js"></script>
   <script src="js/ortak.js"></script>
   <script src="js/animasyon.js"></script>
   <script src="js/tarifler.js"></script>
+  <div id="sayfa-sonu"></div>
 </body>
 </html>
