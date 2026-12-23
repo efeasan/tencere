@@ -1,4 +1,4 @@
-/* ANA SAYFA: öne çıkanlar, kategoriler ve günün tarifi */
+/* ANA SAYFA: öne çıkanlar, kategoriler ve günün sofrası */
 
 document.querySelector("#one-cikanlar").innerHTML =
   TARIFLER.filter((t) => t.oneCikan).map(kartHTML).join("");
@@ -12,18 +12,36 @@ const kategoriHTML = (k) => `
 document.querySelector("#kategoriler").innerHTML = [KATEGORILER.slice(0, 5), KATEGORILER.slice(5)]
   .map((sira) => `<div class="kategori-sira">${sira.map(kategoriHTML).join("")}</div>`).join("");
 
-// Yılın kaçıncı günündeysek sıradaki tarifi seç: gün boyu aynı kalır, ertesi gün değişir
-const bugun = new Date();
-const yilinGunu = Math.round((new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate()) - new Date(bugun.getFullYear(), 0, 1)) / 86400000);
-// Yukarıda görünenler (öne çıkanlar ve sininin ilk tabağı) tekrar etmesin
-const adaylar = TARIFLER.filter((t) => !t.oneCikan && t.id !== SINIDEKILER[0].id);
-const gununTarifi = adaylar[yilinGunu % adaylar.length];
+/* ---------- Günün sofrası ---------- */
+const gununSofraAlani = document.querySelector("#gunun-sofra");
+let sofra = gununSofrasi();
 
-document.querySelector("#gunun-tarifi").innerHTML = `
-  <img class="gunun-foto" src="img/orta/${gununTarifi.id}.jpg" alt="" width="1120" height="840" loading="lazy">
-  <div class="gunun-yazi">
-    <p class="gunun-giris">Bugün ne pişirsem diyorsan</p>
-    <h2>${gununTarifi.ad}</h2>
-    <p>${gununTarifi.ozet}</p>
-    <a class="dugme" href="tarif.html?id=${gununTarifi.id}">Tarifi aç</a>
-  </div>`;
+function sofrayiYaz() {
+  // İlk sırada büyük fotoğrafıyla ana yemek, yanında ötekiler
+  const [corba, ana, yan, tatli] = sofra;
+  gununSofraAlani.innerHTML = [ana, corba, yan, tatli].map((t) => `
+    <a class="ogun" href="tarif.html?id=${t.id}">
+      <span class="ogun-foto"><img src="img/orta/${t.id}.jpg" alt="" width="1120" height="840" loading="lazy"></span>
+      <div class="ogun-yazi">
+        <p>${kategoriBul(t.kategori).tekil}</p>
+        <h3>${t.ad}</h3>
+        <p class="ogun-ozet">${t.ozet}</p>
+        <p>${sureYaz(t.hazirlik + t.pisirme)}, ${t.zorluk.toLocaleLowerCase("tr")}</p>
+      </div>
+    </a>`).join("");
+}
+
+document.querySelector("#gunun-tarih").textContent =
+  new Date().toLocaleDateString("tr", { day: "numeric", month: "long", weekday: "long" });
+sofrayiYaz();
+
+// Beğenmeyene rastgele yeni bir sofra: her yemek öncekinden farklı olur
+document.querySelector("#baska-sofra").addEventListener("click", () => {
+  sofra = sofra.map((eski, i) => {
+    const adaylar = SOFRA_DUZENI[i].flatMap(sofraAdaylari).filter((t) => t !== eski);
+    return adaylar[Math.floor(Math.random() * adaylar.length)];
+  });
+  sofrayiYaz();
+  document.querySelector("#gunun-durum").textContent = `Yeni öneri: ${sofra.map((t) => t.ad).join(", ")}`;
+  if (HAREKET) gsap.from(".ogun", { y: 18, duration: 0.45, stagger: 0.05, ease: "power2.out", clearProps: "transform" });
+});

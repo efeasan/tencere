@@ -21,6 +21,7 @@
         <a href="favoriler.html">Favoriler<span class="sayac" data-favori-sayisi hidden></span></a>
         <a href="hakkinda.html">Hakkında</a>
       </nav>
+      <button class="ara-ac" id="ara-ac" type="button" aria-label="Yemek ara" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Yemek ara</span></button>
     </div>
   </header>
 
@@ -58,23 +59,34 @@
       <div class="kategoriler" id="kategoriler"></div>
     </section>
 
-    <!-- Günün tarifi: tarihe göre her gün değişir -->
+    <!-- Günün sofrası: dört yemeklik öneri, tarihe göre her gün değişir -->
     <section class="gunun">
       <img class="sus-sabit sus-sabit--gunun" src="img/sus/sarimsak.webp" alt="" width="682" height="720" loading="lazy">
-      <div class="kap gunun-ic" id="gunun-tarifi"></div>
+      <div class="kap">
+        <div class="gunun-bas">
+          <div>
+            <p class="gunun-tarih" id="gunun-tarih"></p>
+            <h2>Bugün ne pişirsem?</h2>
+          </div>
+          <button class="dugme" type="button" id="baska-sofra">Başka öner</button>
+        </div>
+        <div class="gunun-sofra" id="gunun-sofra"></div>
+        <p class="gizli" id="gunun-durum" role="status"></p>
+      </div>
     </section>
   </main>
 
   <footer class="alt">
     <div class="kap alt-ic">
       <p class="alt-soz">Afiyet olsun.</p>
-      <p>Sofra, web tasarımı dersi ödevi olarak hazırlandı. Fotoğraflar özgür lisanslıdır, <a href="hakkinda.html#kaynaklar">kaynakları burada</a>.</p>
+      <p>Sofra, web tasarımı dersi ödevi olarak hazırlandı. Fotoğraflar özgür lisanslıdır, <a href="hakkinda.html#kaynaklar">kaynakları burada</a>. <a href="hakkinda.html">Site hakkında</a></p>
     </div>
   </footer>
 
   <script src="js/tarifler-veri.js"></script>
   <script src="js/ortak.js"></script>
   <script src="js/animasyon.js"></script>
+  <script src="js/arama.js"></script>
   <script src="js/sini.js"></script>
   <script src="js/anasayfa.js"></script>
 </body>

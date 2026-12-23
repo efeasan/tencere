@@ -18,20 +18,10 @@ filtreler.innerHTML =
   '<button class="filtre" type="button" data-kategori="hepsi">Hepsi</button>' +
   KATEGORILER.map((k) => `<button class="filtre altlik-${k.id}" type="button" data-kategori="${k.id}">${k.ad}</button>`).join("");
 
-// "Köfte" ile "kofte" aynı sayılsın diye Türkçe harfleri sadeleştir
-function sadelestir(yazi) {
-  return yazi.toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
-}
-
-function uyuyorMu(tarif) {
-  const kategoriUygun = secilenKategori === "hepsi" || tarif.kategori === secilenKategori;
-  const metin = sadelestir(tarif.ad + " " + tarif.malzemeler.map((m) => m.ad).join(" "));
-  const kelimeler = sadelestir(arama.value).split(/\s+/);
-  return kategoriUygun && kelimeler.every((k) => metin.includes(k));
-}
-
 function filtrele() {
-  const uyanlar = TARIFLER.filter(uyuyorMu).map((t) => t.id);
+  const uyanlar = tarifAra(arama.value)
+    .filter(({ tarif }) => secilenKategori === "hepsi" || tarif.kategori === secilenKategori)
+    .map(({ tarif }) => tarif.id);
   kartlar.forEach((kart) => { kart.hidden = !uyanlar.includes(kart.dataset.id); });
   sonuc.textContent = uyanlar.length ? `${uyanlar.length} tarif` : "";
   bos.hidden = uyanlar.length > 0;
