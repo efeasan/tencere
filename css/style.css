@@ -232,8 +232,9 @@ button { cursor: pointer; }
   --yay: circle(252.5vw at 50% calc(100% - 252.5vw));
   --zemin: #B92D1A; --zemin-yazi: #FFF6E3; --zemin-baslik: #FFD778;
   --zemin-dugme: #F2B01E; --zemin-dugme-yazi: #3A2118; --zemin-dugme-ustu: #FFF6E3;
-  transition: --zemin .7s, --zemin-yazi .7s, --zemin-baslik .7s, --zemin-dugme .7s, --zemin-dugme-yazi .7s;
 }
+/* gecisli: sayfa ilk rengiyle açıldıktan sonra eklenir, açılışta renk kaymaz */
+.ana.gecisli { transition: --zemin .7s, --zemin-yazi .7s, --zemin-baslik .7s, --zemin-dugme .7s, --zemin-dugme-yazi .7s; }
 .ana.zemin-acik {
   --zemin-yazi: #2E170F; --zemin-baslik: #2E170F;
   --zemin-dugme: #3A2118; --zemin-dugme-yazi: #FFF6E3; --zemin-dugme-ustu: #5B3527;
@@ -347,6 +348,7 @@ button { cursor: pointer; }
 @keyframes yazi-gel { from { opacity: .3; transform: translateX(14px); } }
 .sini-yazi h2 { font-size: clamp(2.75rem, 5.6vw, 4.75rem); line-height: 1.02; }
 .sini-yazi p { margin: 18px 0 0; max-width: 34ch; font-size: 1.1875rem; }
+.sini-yazi .sini-gun { margin: 0 0 6px; font-weight: 600; }
 .sini-yazi .sini-sure { margin-top: 12px; font-weight: 600; }
 .sini-yazi .dugme { margin-top: 26px; }
 
@@ -579,6 +581,7 @@ html:has(.ara-ekran[open]) { overflow: hidden; }  /* Arkadaki sayfa kaymasın */
   .sini-yazi { text-align: center; }
   .sini-yazi h2 { font-size: clamp(2.125rem, 9.6vw, 3.5rem); }
   .sini-yazi p { margin: 10px auto 0; font-size: 1.0625rem; line-height: 1.45; }
+  .sini-yazi .sini-gun { margin: 0 auto 2px; }
   .sini-yazi .sini-sure { margin-top: 6px; }
   .sini-yazi .dugme { margin-top: 16px; }
   .gunun-sofra, .tarif-bas, .tarif-govde, .iki-sutun { grid-template-columns: minmax(0, 1fr); }

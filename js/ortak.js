@@ -83,24 +83,63 @@ function tarifAra(yazi) {
   return sonuclar.sort((a, b) => b.addaGecen - a.addaGecen);
 }
 
-/* ---------- Günün sofrası ---------- */
-// Dört yemek: çorba, ana yemek, yanına pilav ya da meze, tatlı.
-// Güne göre seçilir: gün boyu aynı kalır, ertesi gün hepsi değişir.
-function gununSofrasi() {
+/* ---------- Günlük öneriler ---------- */
+// Öneriler yalnızca bu listeden çıkar: evde kolayca yapılan, gündelik yemekler.
+// Yemek eklemek için tarifin id'sini ve sinideki zemin rengini yaz (renkler js/sini.js içinde).
+// Sinide art arda gelen iki yemek aynı renkte olmasın diye her sıranın renkleri komşularından farklıdır.
+const EV_YEMEKLERI = {
+  ana: {
+    "kuru-fasulye": "domates", "izgara-kofte": "kahve", "kapuska": "domates", "tavuk-haslama": "kahve",
+    "etli-nohut": "domates", "hamsi-tava": "kahve", "tas-kebabi": "kahve"
+  },
+  corba: {
+    "mercimek-corbasi": "turuncu", "sehriye-corbasi": "safran", "tarhana-corbasi": "turuncu", "tavuk-corbasi": "safran",
+    "domates-corbasi": "turuncu", "ayran-corbasi": "safran", "ezogelin": "turuncu"
+  },
+  sebze: {
+    "taze-fasulye": "yesil", "saksuka": "mor", "mucver": "zeytin", "bezelye": "yesil", "turlu": "mor", "pirasa": "zeytin",
+    "nohutlu-ispanak": "yesil", "karisik-kizartma": "mor", "kereviz": "zeytin", "pazi-kavurma": "yesil", "barbunya": "mor"
+  },
+  kahvalti: {
+    "menemen": "domates", "kaygana": "safran", "sucuklu-yumurta": "domates", "pisi": "safran", "kavurmali-yumurta": "domates"
+  },
+  yan: {
+    "bulgur-pilavi": "zeytin", "cacik": "yesil", "eriste": "mor", "coban-salata": "yesil", "sehriyeli-pilav": "mor",
+    "kisir": "yesil", "patlican-salatasi": "mor", "piyaz": "zeytin", "haydari": "yesil", "mercimek-koftesi": "zeytin"
+  },
+  hamur: {
+    "tepsi-boregi": "turuncu", "bazlama": "kahve", "sigara-boregi": "turuncu", "misir-ekmegi": "kahve", "pacanga": "turuncu"
+  },
+  tatli: {
+    "muhallebi": "mor", "sutlac": "safran", "supangle": "mor", "revani": "safran", "keskul": "mor", "kabak-tatlisi": "safran"
+  }
+};
+
+const evYemekleri = (grup) => Object.keys(EV_YEMEKLERI[grup]).map(tarifBul);
+
+// Her güne bir sayı: gün boyu aynı kalır, gece yarısı bir artar
+function gunNo() {
   const simdi = new Date();
-  const gun = Math.floor(Date.UTC(simdi.getFullYear(), simdi.getMonth(), simdi.getDate()) / 86400000);
-  return SOFRA_DUZENI.map((turler) => {
-    const adaylar = sofraAdaylari(turler[gun % turler.length]);
-    return adaylar[Math.floor(gun / turler.length) % adaylar.length];
+  return Math.floor(Date.UTC(simdi.getFullYear(), simdi.getMonth(), simdi.getDate()) / 86400000);
+}
+
+// Ana sayfadaki sini: her gruptan günün bir yemeği. Her gün hepsi değişir.
+function gununSinisi() {
+  return Object.keys(EV_YEMEKLERI).map((grup) => {
+    const adaylar = evYemekleri(grup);
+    return { grup, tarif: adaylar[gunNo() % adaylar.length], renk: Object.values(EV_YEMEKLERI[grup])[gunNo() % adaylar.length] };
   });
 }
 
-// Her sıra bir yemek. Birden çok kategori varsa günler arasında dönüşümlü gelir
-const SOFRA_DUZENI = [["corba"], ["ana-yemek", "kebap", "sebze"], ["pilav", "meze"], ["tatli"]];
+// Dört yemeklik sofra: çorba, ana yemek (bir gün etli, bir gün sebze), yanına pilav ya da meze, tatlı
+const SOFRA_DUZENI = [["corba"], ["ana", "sebze"], ["yan"], ["tatli"]];
 
-// Öne çıkanlar ana sayfada zaten göründüğü için öneriye girmez
-function sofraAdaylari(kategori) {
-  return TARIFLER.filter((t) => t.kategori === kategori && !t.oneCikan);
+// Listenin yarısı kadar ileriden seçer, böylece o gün sinide duran yemek burada çıkmaz
+function gununSofrasi() {
+  return SOFRA_DUZENI.map((gruplar) => {
+    const adaylar = evYemekleri(gruplar[gunNo() % gruplar.length]);
+    return adaylar[(gunNo() + Math.floor(adaylar.length / 2)) % adaylar.length];
+  });
 }
 
 const KALP_SVG =

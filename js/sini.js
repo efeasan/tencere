@@ -3,21 +3,43 @@
    Tabaklar sininin kenarına eşit açılarla dizilir. "konum" sininin ne
    kadar döndüğünü tabak sayısıyla tutar: 0 = ilk tabak seçili,
    1 = ikinci tabak, 1.5 = ikinci ile üçüncünün tam ortası.
-   Yemek eklemek için bu listeye id, zemin rengi ve malzemelerini yaz.
-   acik: zemin açık renkse true yaz, üstündeki yazı ve düğmeler koyulaşır.
-   sus: sininin çevresindeki süs fotoğrafları, [malzeme, yer, eğim].
-   Yerler css/style.css içinde (.sus--...). En fazla 5 tane yaz;
-   telefonda yalnızca ilk ikisi görünür.
+   Sinideki yedi yemek her gün değişir. Hangileri olacağını ve zemin
+   renklerini js/ortak.js içindeki EV_YEMEKLERI listesi belirler.
 ------------------------------------------------------------------- */
-const SINIDEKILER = [
-  { id: "lahmacun",      zemin: "#B92D1A", sus: [["domates", "sag-kenar", -12], ["maydanoz", "sol-alt", -38], ["limon", "sag-ust", 10], ["pul-biber", "sol-ust", 0], ["sogan", "sol-kenar", 14]] },
-  { id: "yaprak-sarma",  zemin: "#5E6B25", sus: [["asma-yapragi", "sag-kenar", -24], ["limon", "sol-alt", 0], ["asma-yapragi", "sol-kenar", 58], ["sogan", "sag-ust", 20]] },
-  { id: "baklava",       zemin: "#F8C944", acik: true, sus: [["limon", "sag-kenar", 0], ["limon", "sol-alt", 40]] },
-  { id: "ezogelin",      zemin: "#EA8636", acik: true, sus: [["sogan", "sag-kenar", -8], ["pul-biber", "sol-alt", 20], ["sarimsak", "sag-ust", 0], ["limon", "sol-kenar", 0]] },
-  { id: "biber-dolmasi", zemin: "#35683A", sus: [["yesil-biber", "sag-kenar", -62], ["domates", "sol-alt", 0], ["maydanoz", "sag-ust", 32], ["yesil-biber", "sol-kenar", 34], ["sogan", "sol-ust", -10]] },
-  { id: "sigara-boregi", zemin: "#8F4E1F", sus: [["maydanoz", "sag-kenar", -28], ["maydanoz", "sol-alt", 52]] },
-  { id: "imam-bayildi",  zemin: "#6E2A4A", sus: [["domates", "sag-kenar", 30], ["sarimsak", "sol-alt", 12], ["sogan", "sag-ust", 24], ["maydanoz", "sol-kenar", 24]] }
+// acik: zemin açık renkse üstündeki yazı ve düğmeler koyulaşır
+const ZEMINLER = {
+  domates: { renk: "#B92D1A" },
+  kahve:   { renk: "#8F4E1F" },
+  zeytin:  { renk: "#5E6B25" },
+  yesil:   { renk: "#35683A" },
+  mor:     { renk: "#6E2A4A" },
+  safran:  { renk: "#F8C944", acik: true },
+  turuncu: { renk: "#EA8636", acik: true }
+};
+
+// Yazının üstündeki "Bugünün çorbası" satırı
+const GUNUN = {
+  ana: "ana yemeği", corba: "çorbası", sebze: "sebze yemeği", kahvalti: "kahvaltısı",
+  yan: "yan yemeği", hamur: "hamur işi", tatli: "tatlısı"
+};
+
+// Sininin çevresindeki süsler: yemeğin malzemelerinde hangileri geçiyorsa onlar, en çok 5 tane.
+// Sırayla şu yerlere konur (css/style.css, .sus--...). Telefonda yalnızca ilk ikisi görünür.
+const SUSLER = [
+  ["domates", /domates(?! salçası)/], ["yesil-biber", /yeşil biber/], ["limon", /limon/], ["sogan", /(kuru|kırmızı) soğan/],
+  ["maydanoz", /maydanoz/], ["sarimsak", /sarımsak/], ["pul-biber", /pul biber/]
 ];
+const SUS_YERLERI = [["sag-kenar", -12], ["sol-alt", 24], ["sag-ust", 10], ["sol-kenar", 14], ["sol-ust", 0]]; // [yer, eğim]
+
+function suslerHTML(tarif) {
+  const malzemeler = tarif.malzemeler.map((m) => m.ad.toLocaleLowerCase("tr"));
+  return SUSLER.filter(([, desen]) => malzemeler.some((ad) => desen.test(ad))).slice(0, SUS_YERLERI.length).map(([ad], i) => {
+    const [yer, egim] = SUS_YERLERI[i];
+    return `<img class="sus sus--${yer}" src="img/sus/${ad}.webp" alt="" width="720" height="720" draggable="false" data-egim="${egim}">`;
+  }).join("");
+}
+
+const SINIDEKILER = gununSinisi(); // [{ grup, tarif, renk }, ...]
 
 const ADET = SINIDEKILER.length;
 const ADIM = 360 / ADET;       // İki tabak arasındaki açı
@@ -37,31 +59,25 @@ const donus = { konum: 0 };    // GSAP bu sayıyı yumuşakça değiştirir
 let hedef = 0;                 // Sininin duracağı tabak. Sınırsız artar, tur atınca başa dönmez
 
 /* ---------- İçeriği yaz ---------- */
-document.querySelector("#sini-tabaklar").innerHTML = SINIDEKILER.map(({ id }) => {
-  const t = tarifBul(id);
-  return `
-    <a class="tabak sini-tabak" href="tarif.html?id=${id}" aria-label="${t.ad} tarifi" draggable="false" style="--odak:${t.odak};--yakin:${t.yakin}">
-      <span class="tabak-ic"><img src="img/${id}.jpg" alt="" width="960" height="720" draggable="false"></span>
-    </a>`;
-}).join("");
+document.querySelector("#sini-tabaklar").innerHTML = SINIDEKILER.map(({ tarif: t }) => `
+    <a class="tabak sini-tabak" href="tarif.html?id=${t.id}" aria-label="${t.ad} tarifi" draggable="false" style="--odak:${t.odak};--yakin:${t.yakin}">
+      <span class="tabak-ic"><img src="img/${t.id}.jpg" alt="" width="960" height="720" draggable="false"></span>
+    </a>`).join("");
 
 // Bütün yazılar aynı yerde üst üste durur, yalnızca seçilen görünür.
 // Böylece alan en uzun yazıya göre açılır ve sayfa hiç zıplamaz.
-bilgi.innerHTML = SINIDEKILER.map(({ id }) => {
-  const t = tarifBul(id);
-  return `
+bilgi.innerHTML = SINIDEKILER.map(({ grup, tarif: t }) => `
     <div class="sini-yazi">
+      <p class="sini-gun">Bugünün ${GUNUN[grup]}</p>
       <h2>${t.ad}</h2>
       <p>${t.ozet}</p>
       <p class="sini-sure">${sureYaz(t.hazirlik + t.pisirme)}, ${t.zorluk.toLocaleLowerCase("tr")}</p>
-      <a class="dugme" href="tarif.html?id=${id}">Tarife git</a>
-    </div>`;
-}).join("");
+      <a class="dugme" href="tarif.html?id=${t.id}">Tarife git</a>
+    </div>`).join("");
 
 // Her yemeğin malzemeleri ayrı bir katmandadır, yalnızca seçilen yemeğinki görünür
-document.querySelector("#sini-suslar").innerHTML = SINIDEKILER.map(({ sus }) => `
-  <div class="sus-katman">${sus.map(([malzeme, yer, egim]) =>
-    `<img class="sus sus--${yer}" src="img/sus/${malzeme}.webp" alt="" width="720" height="720" draggable="false" data-egim="${egim}">`).join("")}</div>`).join("");
+document.querySelector("#sini-suslar").innerHTML = SINIDEKILER.map(({ tarif }) =>
+  `<div class="sus-katman">${suslerHTML(tarif)}</div>`).join("");
 
 const katmanlar = [...sini.querySelectorAll(".sus-katman")];
 const tabaklar = [...sini.querySelectorAll(".sini-tabak")];
@@ -113,14 +129,15 @@ function sec(yeniHedef) {
   const secili = sira(hedef);
   tabaklar.forEach((tabak, i) => { tabak.tabIndex = i === secili ? 0 : -1; });
   yazilar.forEach((yazi, i) => yazi.classList.toggle("secili", i === secili));
-  document.body.style.setProperty("--zemin", SINIDEKILER[secili].zemin);
-  document.body.classList.toggle("zemin-acik", !!SINIDEKILER[secili].acik);
+  const zemin = ZEMINLER[SINIDEKILER[secili].renk];
+  document.body.style.setProperty("--zemin", zemin.renk);
+  document.body.classList.toggle("zemin-acik", !!zemin.acik);
 }
 
 // Siniyi istenen tabağa götürür
 function git(yeniHedef, sure = 0.7) {
   sec(yeniHedef);
-  durumYazisi.textContent = `${tarifBul(SINIDEKILER[sira(hedef)].id).ad} seçildi`; // Ekran okuyucu için
+  durumYazisi.textContent = `${SINIDEKILER[sira(hedef)].tarif.ad} seçildi`; // Ekran okuyucu için
   if (HAREKET) {
     gsap.to(donus, { konum: hedef, duration: sure, ease: "power3.out", overwrite: true, onUpdate: ciz });
   } else {
@@ -215,3 +232,5 @@ sini.addEventListener("pointercancel", birak);
 darEkran.addEventListener("change", ciz);
 sec(0);
 ciz();
+// Günün ilk rengi çizildikten sonra renkler yumuşak değişmeye başlar
+requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("gecisli")));

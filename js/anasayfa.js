@@ -35,10 +35,16 @@ document.querySelector("#gunun-tarih").textContent =
   new Date().toLocaleDateString("tr", { day: "numeric", month: "long", weekday: "long" });
 sofrayiYaz();
 
+// Sayfa açık kaldıysa ertesi gün dönüldüğünde yeni günün yemekleri gelsin
+const acilisGunu = gunNo();
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && gunNo() !== acilisGunu) location.reload();
+});
+
 // Beğenmeyene rastgele yeni bir sofra: her yemek öncekinden farklı olur
 document.querySelector("#baska-sofra").addEventListener("click", () => {
   sofra = sofra.map((eski, i) => {
-    const adaylar = SOFRA_DUZENI[i].flatMap(sofraAdaylari).filter((t) => t !== eski);
+    const adaylar = SOFRA_DUZENI[i].flatMap(evYemekleri).filter((t) => t !== eski);
     return adaylar[Math.floor(Math.random() * adaylar.length)];
   });
   sofrayiYaz();
