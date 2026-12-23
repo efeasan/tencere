@@ -28,8 +28,8 @@ const TARIFLER = [
     ad: "Ezogelin çorbası",
     kategori: "corba",
     ozet: "Mercimek, bulgur ve pirinç aynı tencerede; nanesi en sonda, tereyağında.",
-    alt: "Beyaz kâsede turuncu renkli ezogelin çorbası",
-    odak: "41% 0%", yakin: 1.3,
+    alt: "Beyaz kâsede, üzerine maydanoz yaprakları konmuş turuncu ezogelin çorbası",
+    odak: "50% 50%", yakin: 1,
     hazirlik: 10, pisirme: 35, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1, birim: "su bardağı", ad: "kırmızı mercimek" },
@@ -52,7 +52,7 @@ const TARIFLER = [
       "Kalan tereyağını erit, ocağı kapat, nane ile pul biberi içine at. Çorbaya gezdirip limonla servis et."
     ],
     ipucu: "Nane ve pul biber çabuk yanar, yanınca acılaşır. Tereyağı köpürdüğünde ocağı kapat, baharatı ondan sonra ekle.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Ezo_gelin_soup.jpg" }
+    foto: { kisi: "Karyna Panchenko", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-bowl-of-carrot-soup-with-parsley-on-top-2beCqCd8mAc" }
   },
   {
     id: "toyga",
@@ -60,7 +60,7 @@ const TARIFLER = [
     kategori: "corba",
     ozet: "Yarma ve nohutla koyulaşan, naneli yoğurt çorbası. Tek başına öğün olur.",
     alt: "Nohutlu ve naneli, yoğurtlu toyga çorbası, içinde kaşık",
-    odak: "27% 0%", yakin: 1.15,
+    odak: "50% 50%", yakin: 1,
     hazirlik: 15, pisirme: 50, kisi: 6, zorluk: "Orta",
     malzemeler: [
       { miktar: 1, birim: "su bardağı", ad: "yarma (aşurelik buğday), geceden ıslatılmış" },
@@ -89,8 +89,8 @@ const TARIFLER = [
     ad: "Mercimek çorbası",
     kategori: "corba",
     ozet: "Kırmızı mercimek, havuç ve patates. Süzülmüş kadar pürüzsüz, üzerinde kırmızı biberli tereyağı.",
-    alt: "Bakır kapta, üstüne biberli tereyağı damlatılmış mercimek çorbası",
-    odak: "50% 50%", yakin: 1,
+    alt: "Beyaz kâsede mercimek çorbası, tabağın kenarında bir dilim limon",
+    odak: "50% 20%", yakin: 1.3,
     hazirlik: 10, pisirme: 30, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1.5, birim: "su bardağı", ad: "kırmızı mercimek" },
@@ -112,14 +112,14 @@ const TARIFLER = [
       "Kalan tereyağını erit, kırmızı biberi içine at, çorbaya gezdir. Limonla servis et."
     ],
     ipucu: "Kaynarken üstte biriken köpüğü al, çorbanın rengi daha parlak olur.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Mercimek_in_%C3%A7anak.jpg" }
+    foto: { kisi: "Abdul Raheem Kannath", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-cup-of-tea-and-a-muffin-on-a-table-91DlxqZY4Jo" }
   },
   {
     id: "yayla-corbasi",
     ad: "Yayla çorbası",
     kategori: "corba",
     ozet: "Pirinçli, naneli yoğurt çorbası. Kesilmemesinin sırrı ılıştırmada.",
-    alt: "Kiremit rengi kenarlı kâsede, naneli beyaz yayla çorbası",
+    alt: "Beyaz kulplu kâsede, üzerine nane ve kızdırılmış yağ gezdirilmiş yoğurtlu çorba",
     odak: "50% 50%", yakin: 1,
     hazirlik: 10, pisirme: 30, kisi: 6, zorluk: "Orta",
     malzemeler: [
@@ -140,15 +140,15 @@ const TARIFLER = [
       "Ocağı kapatınca tuzunu ekle. Tereyağını erit, naneyi içinde köpürt ve çorbaya gezdir."
     ],
     ipucu: "Tuzu en sonda at. Baştan atılan tuz yoğurdun kesilmesini kolaylaştırır.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Yayla_%C3%A7orbas%C4%B1.jpg" }
+    foto: { kisi: "Igor Rand", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/cup-of-dessert-eYIsYAg2Oww" }
   },
   {
     id: "tarhana-corbasi",
     ad: "Tarhana çorbası",
     kategori: "corba",
     ozet: "Yazdan kurutulan yoğurtlu, domatesli hamurun kış çorbası. On beş dakikada koyulaşır.",
-    alt: "Üstten görünen beyaz tabakta kiremit renkli tarhana çorbası",
-    odak: "50% 50%", yakin: 1,
+    alt: "Geniş kenarlı beyaz tabakta, ortasına maydanoz konmuş turuncu çorba",
+    odak: "50% 45%", yakin: 1.35,
     hazirlik: 5, pisirme: 20, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 5, birim: "yemek kaşığı", ad: "toz tarhana" },
@@ -168,7 +168,7 @@ const TARIFLER = [
       "Kalan tereyağında nane ile pul biberi köpürt, kâselere paylaştırdığın çorbaya gezdir."
     ],
     ipucu: "Tarhana kaynar suya doğrudan atılırsa topaklanır. Önce mutlaka soğuk suda aç. Tuzunu tattıktan sonra ayarla.",
-    foto: { kisi: "Reinhard Kraasch", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:RK_1905_1680846_Tarhana-Suppe.jpg" }
+    foto: { kisi: "Jezebel Rose", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/soup-in-white-ceramic-bowl-KGw62KtHzxA" }
   },
   {
     id: "dugun-corbasi",
@@ -329,7 +329,7 @@ const TARIFLER = [
     ad: "Domates çorbası",
     kategori: "corba",
     ozet: "Yazlık domatesten, üstünde eriyen kaşarla. Çocukların itiraz etmediği çorba.",
-    alt: "Beyaz kâsede domates çorbası, arkada rendelenmiş kaşar",
+    alt: "Desenli kâsede, ortasına fesleğen konmuş domates çorbası",
     odak: "50% 50%", yakin: 1,
     hazirlik: 10, pisirme: 25, kisi: 4, zorluk: "Kolay",
     malzemeler: [
@@ -351,7 +351,7 @@ const TARIFLER = [
       "Kâselere paylaştır, kaşarı serp."
     ],
     ipucu: "Domatesin ekşiyse yarım tatlı kaşığı şeker tadını dengeler.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Domates_soup_-_cheese.jpg" }
+    foto: { kisi: "Julia Kicova", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/brown-soup-on-white-and-blue-ceramic-bowl-Qct8v6wdyRs" }
   },
   {
     id: "sehriye-corbasi",
@@ -537,7 +537,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Kızarmış patlıcanın içi domatesli kıymayla dolar, fırında kendi sosunu bulur.",
     alt: "Tepside kıymalı, üzeri kırmızı biberli karnıyarıklar",
-    odak: "35% 100%", yakin: 1.5, oneCikan: true,
+    odak: "50% 50%", yakin: 1, oneCikan: true,
     hazirlik: 30, pisirme: 50, kisi: 6, zorluk: "Orta",
     malzemeler: [
       { miktar: 6, birim: "adet", ad: "orta boy patlıcan" },
@@ -568,8 +568,8 @@ const TARIFLER = [
     ad: "Etli kuru fasulye",
     kategori: "ana-yemek",
     ozet: "Ağır ateşte helmelenen fasulye. Yanına pilav ve turşu ister.",
-    alt: "Koyu renkli güveçte salçalı kuru fasulye",
-    odak: "19% 0%", yakin: 1.35, oneCikan: true,
+    alt: "Domates soslu kuru fasulyenin yakından görünüşü, üzerinde kıyılmış yeşillik",
+    odak: "50% 50%", yakin: 1, oneCikan: true,
     hazirlik: 15, pisirme: 90, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 500, birim: "gram", ad: "kuru fasulye, geceden ıslatılmış" },
@@ -591,7 +591,7 @@ const TARIFLER = [
       "Ocağı kapat, 15 dakika dinlendir. Suyu bu sırada koyulaşır."
     ],
     ipucu: "Tuzu baştan koyarsan fasulyenin kabuğu sertleşir. Suyu eksilirse mutlaka sıcak su ekle.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Kuru_fasulye_(etli).jpg" }
+    foto: { kisi: "Markus Sandhofer", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/green-and-orange-vegetable-dish-5KdRIy3g9Pk" }
   },
   {
     id: "izmir-kofte",
@@ -599,7 +599,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Parmak köfte ve patates, domates sosunda birlikte fırınlanır.",
     alt: "Beyaz tabakta domates soslu köfte ve küp patates",
-    odak: "0% 0%", yakin: 1.15,
+    odak: "50% 50%", yakin: 1,
     hazirlik: 30, pisirme: 45, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 500, birim: "gram", ad: "dana kıyma" },
@@ -630,7 +630,7 @@ const TARIFLER = [
     ad: "Tas kebabı",
     kategori: "ana-yemek",
     ozet: "Kendi suyunda ağır ağır pişen kuşbaşı et. Yanında tereyağlı pilav ister.",
-    alt: "Beyaz tabakta salçalı tas kebabı",
+    alt: "Beyaz kâsede, koyu salçalı suyunda kuşbaşı etli tas kebabı",
     odak: "50% 50%", yakin: 1,
     hazirlik: 15, pisirme: 90, kisi: 4, zorluk: "Kolay",
     malzemeler: [
@@ -651,7 +651,7 @@ const TARIFLER = [
       "Et çatalla ayrılınca tuzunu at, 5 dakika daha pişirip servis et."
     ],
     ipucu: "Suyu soğuk eklersen et büzülür ve geç pişer.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Tas_kebap_(veal).jpg" }
+    foto: { kisi: "Nathan Dumlao", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/cooked-food-in-white-ceramic-bowl-1lAIRAsv3C4" }
   },
   {
     id: "hunkar-begendi",
@@ -688,7 +688,7 @@ const TARIFLER = [
     ad: "Kuzu tandır",
     kategori: "ana-yemek",
     ozet: "Dört saat kısık fırın, neredeyse sıfır emek. Et kemikten kendiliğinden ayrılır.",
-    alt: "Metal tabakta kuzu tandır ve iç pilav, dereotlu",
+    alt: "Kâsede sebzelerin üzerine konmuş, sosu gezdirilmiş kuzu incik",
     odak: "50% 50%", yakin: 1,
     hazirlik: 15, pisirme: 240, kisi: 6, zorluk: "Kolay",
     malzemeler: [
@@ -710,7 +710,7 @@ const TARIFLER = [
       "Folyoyu aç, 220 derecede 20 dakika üstünü kızart."
     ],
     ipucu: "Kapta biriken suyu süzüp pilavını onunla pişir.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Kuzu_tand%C4%B1r.jpg" }
+    foto: { kisi: "Neil Marshall", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/lamb-shank-with-mashed-potatoes-and-vegetables-2nJ7fYeuXVI" }
   },
   {
     id: "et-kavurma",
@@ -742,7 +742,7 @@ const TARIFLER = [
     ad: "Etli sebze güveci",
     kategori: "ana-yemek",
     ozet: "Patlıcan, kabak, biber ve et toprak kapta. Hepsi bir kerede girer, fırın halleder.",
-    alt: "Toprak kapta etli sebze güveci, üstünde domates dilimi",
+    alt: "Toprak güveç kaplarında biberli, domatesli etli güveç",
     odak: "50% 50%", yakin: 1,
     hazirlik: 25, pisirme: 120, kisi: 6, zorluk: "Kolay",
     malzemeler: [
@@ -768,7 +768,7 @@ const TARIFLER = [
       "Kapağını kapatıp 180 derecede 105 dakika, kapaksız 15 dakika pişir."
     ],
     ipucu: "Toprak güveci soğuk fırına koy. Ani ısı kabı çatlatır.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Guvec.jpg" }
+    foto: { kisi: "Hakan Çınar", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/clay-pots-filled-with-stewed-meat-and-vegetables-QFGOSN99_lU" }
   },
   {
     id: "kadinbudu-kofte",
@@ -804,7 +804,7 @@ const TARIFLER = [
     ad: "Ekşili köfte",
     kategori: "ana-yemek",
     ozet: "Pirinçli minik köfteler, havuç ve patatesle limonlu terbiyede.",
-    alt: "Patatesli, havuçlu ekşili köfte, terbiyeli suyunda",
+    alt: "Beyaz kulplu kapta, suyunun içinde köfteler",
     odak: "50% 50%", yakin: 1,
     hazirlik: 30, pisirme: 35, kisi: 4, zorluk: "Orta",
     malzemeler: [
@@ -830,7 +830,7 @@ const TARIFLER = [
       "Kaynatmadan 2 dakika ısıt, naneli tereyağıyla servis et."
     ],
     ipucu: "Köfteyi attıktan sonra ilk 5 dakika karıştırma, tencereyi hafifçe salla.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Eksili_kofte.jpg" }
+    foto: { kisi: "Yana Gorbunova", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-bowl-of-soup-on-a-table-with-a-spoon-3ilHThxsymM" }
   },
   {
     id: "dalyan-kofte",
@@ -1071,7 +1071,7 @@ const TARIFLER = [
     ad: "Etli nohut",
     kategori: "ana-yemek",
     ozet: "Geceden ıslanan nohut, kuşbaşı et, salçalı suyu. Pilavla turşu bekler.",
-    alt: "Beyaz tabakta salçalı etli nohut",
+    alt: "Beyaz tabakta salçalı nohut yemeği, içinde bir çatal",
     odak: "50% 50%", yakin: 1,
     hazirlik: 15, pisirme: 100, kisi: 6, zorluk: "Kolay",
     malzemeler: [
@@ -1092,7 +1092,7 @@ const TARIFLER = [
       "Nohut yumuşayınca tuzunu at, 10 dakika daha pişir."
     ],
     ipucu: "Tuzu baştan atarsan nohudun kabuğu sertleşir.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Nohut_yahni.jpg" }
+    foto: { kisi: "Hermes Rivera", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/orange-dish-on-plate-e8xPIrLL56E" }
   },
   {
     id: "musakka",
@@ -1130,7 +1130,7 @@ const TARIFLER = [
     ad: "Hamsi tava",
     kategori: "ana-yemek",
     ozet: "Mısır ununa bulanıp tavaya çiçek gibi dizilen Karadeniz hamsisi.",
-    alt: "Tabağa dizilmiş kızarmış hamsiler, roka, soğan ve limon",
+    alt: "Koyu renkli tabakta üst üste konmuş kızarmış küçük balıklar",
     odak: "50% 50%", yakin: 1,
     hazirlik: 25, pisirme: 10, kisi: 4, zorluk: "Kolay",
     malzemeler: [
@@ -1151,7 +1151,7 @@ const TARIFLER = [
       "Soğan, roka ve limonla hemen servis et."
     ],
     ipucu: "Çevirmeden önce tavayı salla. Hamsiler tek parça hâlinde kayıyorsa hazırdır.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Hamsi_tava_-_roka.jpg" }
+    foto: { kisi: "Charles Chen", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-plate-of-food-uOSdGbNU738" }
   },
   {
     id: "midye-tava",
@@ -1190,7 +1190,7 @@ const TARIFLER = [
     ad: "Midye dolma",
     kategori: "ana-yemek",
     ozet: "Kuş üzümlü, fıstıklı, tarçınlı pilav midyenin kabuğunda. Limon sıkılıp tek lokmada yenir.",
-    alt: "Cam tabakta midye dolmalar ve limon dilimleri",
+    alt: "Mavi tabakta halka halka dizilmiş midyeler",
     odak: "50% 50%", yakin: 1,
     hazirlik: 60, pisirme: 40, kisi: 6, zorluk: "Zor",
     malzemeler: [
@@ -1215,7 +1215,7 @@ const TARIFLER = [
       "Tencereye sıkıca diz, üstüne tabak koy, kalan suyu ekle. Kısık ateşte 25 dakika buharda pişir. Soğuyunca limonla servis et."
     ],
     ipucu: "Pişirdiğin gün ye, buzdolabında bir günden fazla tutma.",
-    foto: { kisi: "Fenerli1978", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Midye_dolma_(1).JPG" }
+    foto: { kisi: "Alfonso Betancourt", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-plate-of-cooked-mussels-arranged-in-a-circular-pattern-fbmZU0yTq10" }
   },
   {
     id: "balik-ekmek",
@@ -1314,7 +1314,7 @@ const TARIFLER = [
     ad: "Adana kebap",
     kategori: "kebap",
     ozet: "Zırhla çekilmiş kuzu eti, kuyruk yağı ve kapya biber. Yassı şişte, kömürde.",
-    alt: "Lavaş üstünde iki Adana kebap, yanında közlenmiş kırmızı biber",
+    alt: "Beyaz tabakta lavaş üstünde kıyma kebabı, yanında közlenmiş biber ve bulgur",
     odak: "50% 50%", yakin: 1,
     hazirlik: 40, pisirme: 12, kisi: 4, zorluk: "Orta",
     malzemeler: [
@@ -1337,7 +1337,7 @@ const TARIFLER = [
       "Lavaşı etin üstüne bastırıp yağını emdir, sumaklı soğanla servis et."
     ],
     ipucu: "Et şişten düşüyorsa ya biberin suyu kalmıştır ya da et ısınmıştır. Dolaba geri koyup tekrar dene.",
-    foto: { kisi: "MikaelF", lisans: "CC BY-SA 3.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/3.0", sayfa: "https://commons.wikimedia.org/wiki/File:Kebab_Amed_2010.JPG" }
+    foto: { kisi: "engin akyurt", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/cooked-meat-with-sliced-lemon-on-white-ceramic-plate-Giu791_4pqE" }
   },
   {
     id: "iskender",
@@ -1374,7 +1374,7 @@ const TARIFLER = [
     ad: "Ev usulü döner",
     kategori: "kebap",
     ozet: "Şiş yok, dönen ocak yok. Marine edilip dondurulan et, incecik kesilip tavada pişer.",
-    alt: "Yaprak döner, şehriyeli pilav, domates ve sumaklı soğan",
+    alt: "Tabakta ince kesilmiş döner eti, yanında soğan ve maydanoz",
     odak: "50% 50%", yakin: 1,
     hazirlik: 30, pisirme: 15, kisi: 6, zorluk: "Orta",
     malzemeler: [
@@ -1396,7 +1396,7 @@ const TARIFLER = [
       "Kızgın tavada, tek sıra halinde ve kalabalık etmeden 3-4 dakika kızart. Tuzunu sonda at."
     ],
     ipucu: "Tavaya çok et koyarsan suyunu salıp haşlanır. Küçük partiler hâlinde pişir.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:D%C3%B6ner_and_pilav.jpg" }
+    foto: { kisi: "Or Hakim", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-plate-of-food-1yEHEeR_x-w" }
   },
   {
     id: "beyti",
@@ -1464,7 +1464,7 @@ const TARIFLER = [
     ad: "Ciğer şiş",
     kategori: "kebap",
     ozet: "Kuşbaşından küçük kuzu ciğeri, arada kuyruk yağı. Urfa'da sabah kahvaltısıdır.",
-    alt: "Tabakta ince şişlerde ciğer, üstünde közlenmiş biber, yanında mezeler",
+    alt: "Yeşil yaprakların üzerinde ahşap şişlere dizilmiş ızgara küçük et parçaları",
     odak: "50% 50%", yakin: 1,
     hazirlik: 30, pisirme: 8, kisi: 4, zorluk: "Orta",
     malzemeler: [
@@ -1487,14 +1487,14 @@ const TARIFLER = [
       "Soğanı ince doğrayıp sumak ve maydanozla ov, lavaşla servis et."
     ],
     ipucu: "Tuzu pişmeden önce atarsan ciğer sertleşir.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Ci%C4%9Fer_kebab.jpg" }
+    foto: { kisi: "Sam Loyd", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/cooked-food-on-green-ceramic-plate-somKa7kuAmQ" }
   },
   {
     id: "sis-kebap",
     ad: "Kuzu şiş",
     kategori: "kebap",
     ozet: "Soğan suyunda dinlenmiş kuşbaşı et, aralarında biber ve domates.",
-    alt: "Kuzu şiş parçaları, maydanoz, bulgur pilavı ve sumaklı soğan",
+    alt: "Lavaş üstünde şişe dizilmiş etler ve közlenmiş domatesler",
     odak: "50% 50%", yakin: 1,
     hazirlik: 20, pisirme: 12, kisi: 4, zorluk: "Kolay",
     malzemeler: [
@@ -1516,14 +1516,14 @@ const TARIFLER = [
       "Tuzunu ateşten alırken at, 3 dakika dinlendir."
     ],
     ipucu: "Tahta şiş kullanıyorsan yarım saat suda beklet, ucu yanmaz.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Kuzu_%C5%9Fi%C5%9F_(%C5%9Ei%C5%9F_kebap).jpg" }
+    foto: { kisi: "maryam jahanmehr", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/fried-food-on-blue-and-white-ceramic-plate-JLfRLo-33CQ" }
   },
   {
     id: "patlican-kebabi",
     ad: "Patlıcan kebabı",
     kategori: "kebap",
     ozet: "Bir dilim patlıcan, bir köfte. Şişte ya da tepside, közlenmiş domatesle.",
-    alt: "İki sıra patlıcan kebabı, yanında közlenmiş biber, domates ve lavaş",
+    alt: "Tabakta közlenmiş patlıcan, domates, biber ve soğan dizili şiş",
     odak: "50% 50%", yakin: 1,
     hazirlik: 30, pisirme: 40, kisi: 4, zorluk: "Orta",
     malzemeler: [
@@ -1547,7 +1547,7 @@ const TARIFLER = [
       "Lavaş ve sumaklı soğanla servis et."
     ],
     ipucu: "Patlıcanı kabuğuyla bırak, pişerken dağılmaz.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Patl%C4%B1can_kebap_and_company.jpg" }
+    foto: { kisi: "Hakan Çınar", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/grilled-eggplant-and-meat-kebab-platter-TV-Ulxiwvu4" }
   },
   {
     id: "ali-nazik",
@@ -1736,7 +1736,7 @@ const TARIFLER = [
     ad: "Tantuni",
     kategori: "kebap",
     ozet: "Mersin'in dürümü. Kuşbaşından küçük et, pamuk yağı ve toz biberle sacda.",
-    alt: "Dilimlenmiş, yoğurtlu tantuni dürüm, yanında patates kızartması ve limon",
+    alt: "Ahşap tahtada ikiye kesilmiş, içi etli lavaş dürüm",
     odak: "50% 50%", yakin: 1,
     hazirlik: 15, pisirme: 50, kisi: 4, zorluk: "Orta",
     malzemeler: [
@@ -1759,14 +1759,14 @@ const TARIFLER = [
       "Limon ve biber turşusuyla servis et."
     ],
     ipucu: "Suyu serperken geri çekil, kızgın yağ sıçrar.",
-    foto: { kisi: "Fay Freak", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Tantuni_Rindfleisch_Teller.jpg" }
+    foto: { kisi: "Bayuaji Abiyu", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-cut-in-half-sandwich-sitting-on-top-of-a-cutting-board-xq04aTV-LVk" }
   },
   {
     id: "izgara-kofte",
     ad: "Izgara köfte",
     kategori: "kebap",
     ozet: "Kıyma, soğan, bayat ekmek. Gerisi yoğurmak ve dinlendirmek.",
-    alt: "Izgara köfteler, közlenmiş domates ve yeşil biber",
+    alt: "Patates kızartmasının üzerinde ızgara köfteler, yanında közlenmiş domates ve pilav",
     odak: "50% 50%", yakin: 1,
     hazirlik: 45, pisirme: 12, kisi: 4, zorluk: "Kolay",
     malzemeler: [
@@ -1788,7 +1788,7 @@ const TARIFLER = [
       "Közlenmiş biber, domates ve piyazla servis et."
     ],
     ipucu: "Pişerken üstüne spatulayla bastırma, suyu akar ve kurur.",
-    foto: { kisi: "Aziz Akbiyik", lisans: "CC BY-SA 3.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/3.0", sayfa: "https://commons.wikimedia.org/wiki/File:Dost_Evi_Nuri%C5%9F_K%C3%B6fte_-_panoramio_(1).jpg" }
+    foto: { kisi: "Towfiqu barbhuiya", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-white-plate-topped-with-meat-and-french-fries-3zJKyCKsOIQ" }
   },
   {
     id: "cig-kofte",
@@ -1829,7 +1829,7 @@ const TARIFLER = [
     ad: "İçli köfte",
     kategori: "kebap",
     ozet: "İncecik bulgur kabuğun içinde cevizli kıyma. Sabır isteyen, karşılığını veren köfte.",
-    alt: "İki içli köfte, birinin içindeki kıymalı harç görünüyor",
+    alt: "Marul yaprakları üzerinde içli köfteler, yanında domates ve limon dilimleri",
     odak: "50% 50%", yakin: 1,
     hazirlik: 75, pisirme: 25, kisi: 6, zorluk: "Zor",
     malzemeler: [
@@ -1855,7 +1855,7 @@ const TARIFLER = [
       "Kızgın yağda altın rengi olana kadar kızart, limonla servis et."
     ],
     ipucu: "İç harç soğuk olursa yağı donar, köfteyi kapatırken dışarı sızmaz.",
-    foto: { kisi: "Garrett Ziegler", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:%C4%B0%C3%A7li_k%C3%B6fte_(Oruk).jpg" }
+    foto: { kisi: "Chez Le Libanais", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/kibbeh-appetizer-with-tomato-and-lemon-Go_BsrnVId4" }
   },
 
   /* ---------- SEBZE VE DOLMA ---------- */
@@ -1928,7 +1928,7 @@ const TARIFLER = [
     kategori: "sebze",
     ozet: "Kuş üzümlü, dolmalık fıstıklı iç harç. Limonla, soğuk servis edilir.",
     alt: "Limon dilimleriyle servis edilen zeytinyağlı yaprak sarmalar",
-    odak: "50% 100%", yakin: 1.2,
+    odak: "50% 50%", yakin: 1,
     hazirlik: 60, pisirme: 50, kisi: 6, zorluk: "Zor",
     malzemeler: [
       { miktar: 400, birim: "gram", ad: "salamura asma yaprağı" },
@@ -2080,7 +2080,7 @@ const TARIFLER = [
     ad: "Şakşuka",
     kategori: "sebze",
     ozet: "Kızarmış patlıcan, biber ve patates; üstünde sarımsaklı domates sosu.",
-    alt: "Küp patlıcanlı, domates soslu şakşuka",
+    alt: "Koyu renkli kapta domatesli, biberli patlıcan, ortasında yeşil yapraklar",
     odak: "50% 50%", yakin: 1,
     hazirlik: 20, pisirme: 25, kisi: 4, zorluk: "Kolay",
     malzemeler: [
@@ -2102,14 +2102,14 @@ const TARIFLER = [
       "Sebzeleri servis tabağına al, sosu üstüne dök. Ilık ya da soğuk servis et."
     ],
     ipucu: "Sosu sebzelere sıcakken dök, tadını daha iyi çekerler.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Turkish_shakshuka_(%C5%9Eak%C5%9Fuka).jpg" }
+    foto: { kisi: "Farhad Ibrahimzade", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/vegetable-dish-on-blue-ceramic-bowl-TvMWBS6TIsg" }
   },
   {
     id: "mucver",
     ad: "Kabak mücveri",
     kategori: "sebze",
     ozet: "Rendelenmiş kabak, dereotu ve beyaz peynir. Sarımsaklı yoğurtla tabakta durmaz.",
-    alt: "Beyaz tabakta kızarmış kabak mücverleri",
+    alt: "Üst üste konmuş kabak mücverleri, yanında maydanoz",
     odak: "50% 50%", yakin: 1,
     hazirlik: 20, pisirme: 20, kisi: 4, zorluk: "Kolay",
     malzemeler: [
@@ -2132,7 +2132,7 @@ const TARIFLER = [
       "Sarımsaklı yoğurtla servis et."
     ],
     ipucu: "Harcı bekletme, kabak su salmaya devam eder. Karıştırınca hemen pişir.",
-    foto: { kisi: "William Neuheisel", lisans: "CC BY 2.0", lisansAdresi: "https://creativecommons.org/licenses/by/2.0", sayfa: "https://commons.wikimedia.org/wiki/File:Zucchini_Fritters_-_Lunch_at_Yanyali_Fehmi_Lokantasi_(6421047753).jpg" }
+    foto: { kisi: "Max Griss", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/brown-bread-on-black-ceramic-plate-qbjkVIixPCY" }
   },
   {
     id: "kereviz",
@@ -2170,8 +2170,8 @@ const TARIFLER = [
     ad: "Barbunya pilaki",
     kategori: "sebze",
     ozet: "Taze barbunya, havuç ve domates. Zeytinyağlıların en doyurucusu.",
-    alt: "Beyaz tabakta barbunya pilaki",
-    odak: "50% 50%", yakin: 1,
+    alt: "Tencerede salçalı suyunda pişen fasulyeler",
+    odak: "50% 30%", yakin: 1.2,
     hazirlik: 15, pisirme: 60, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1000, birim: "gram", ad: "taze barbunya (kabuklu)" },
@@ -2195,14 +2195,14 @@ const TARIFLER = [
       "Maydanoz ve limonla servis et."
     ],
     ipucu: "Kuru barbunya kullanacaksan bir gece ıslat ve önceden iyice haşla.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Barbunya_pilaki_from_Turkey.jpg" }
+    foto: { kisi: "P.O.sitive Negative", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/cooked-food-in-black-cooking-pot-6mCyvI55hTY" }
   },
   {
     id: "lahana-sarma",
     ad: "Etli lahana sarma",
     kategori: "sebze",
     ozet: "Parmak kalınlığında, kıymalı pirinçli kış sarması.",
-    alt: "Marul üstünde dört lahana sarması, aralarında limon dilimleri",
+    alt: "Domates soslu suyunda, cam kapta dizili lahana sarmaları",
     odak: "50% 50%", yakin: 1,
     hazirlik: 60, pisirme: 60, kisi: 6, zorluk: "Zor",
     malzemeler: [
@@ -2225,7 +2225,7 @@ const TARIFLER = [
       "Tabakla bastırıp kısık ateşte 55 dakika pişir."
     ],
     ipucu: "Lahananın kokusu için haşlama suyuna bir dilim limon at.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Lahana_sarma.jpg" }
+    foto: { kisi: "Karolina Kołodziejczak", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/cooked-food-on-stainless-steel-tray-pgOIplh_jcg" }
   },
   {
     id: "kabak-dolmasi",
@@ -2263,7 +2263,7 @@ const TARIFLER = [
     ad: "Türlü",
     kategori: "sebze",
     ozet: "Yazın pazardan ne geldiyse. Patlıcan, kabak, fasulye, biber ve domates aynı tencerede.",
-    alt: "Beyaz tabakta patatesli, patlıcanlı türlü",
+    alt: "Beyaz tabakta kabak, patlıcan ve domatesle pişmiş sebze yemeği",
     odak: "50% 50%", yakin: 1,
     hazirlik: 25, pisirme: 60, kisi: 6, zorluk: "Kolay",
     malzemeler: [
@@ -2289,7 +2289,7 @@ const TARIFLER = [
       "Karıştırmadan, on dakika dinlendirip servis et."
     ],
     ipucu: "Geç pişeni alta, çabuk pişeni üste koyarsan hiçbiri dağılmaz.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:T%C3%BCrl%C3%BC.jpg" }
+    foto: { kisi: "Gina's Auckland", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-plate-of-food-on-a-wooden-table-RvJAJK_PU-4" }
   },
   {
     id: "pazi-kavurma",
@@ -2351,7 +2351,7 @@ const TARIFLER = [
     ad: "Zeytinyağlı bezelye",
     kategori: "sebze",
     ozet: "Havuçlu, patatesli bezelye. Yanına pilav ve cacık koy, sofra tamam.",
-    alt: "Havuçlu, patatesli bezelye yemeği, arkada cacık ve pilav",
+    alt: "Toprak kâsede havuçlu bezelye yemeği",
     odak: "50% 50%", yakin: 1,
     hazirlik: 15, pisirme: 35, kisi: 4, zorluk: "Kolay",
     malzemeler: [
@@ -2374,7 +2374,7 @@ const TARIFLER = [
       "Dereotu serp, ılık servis et."
     ],
     ipucu: "Dondurulmuş bezelye kullanıyorsan çözme, son 12 dakikada ekle.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Bezelye.jpg" }
+    foto: { kisi: "Ryan Concepcion", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/brown-ceramic-bowl-on-brown-wooden-table-G4chUNq6OKw" }
   },
   {
     id: "nohutlu-ispanak",
@@ -2466,7 +2466,7 @@ const TARIFLER = [
     ad: "Midyeli pilav",
     kategori: "pilav",
     ozet: "Midye dolmanın tencere hâli. Kuş üzümü, fıstık, tarçın ve deniz kokusu.",
-    alt: "Kabuklu midyelerle çevrili pilav",
+    alt: "Siyah tabakta, ortasına midyeler dizilmiş sarı pilav",
     odak: "50% 50%", yakin: 1,
     hazirlik: 30, pisirme: 30, kisi: 4, zorluk: "Orta",
     malzemeler: [
@@ -2491,7 +2491,7 @@ const TARIFLER = [
       "On dakika demlendir, dereotuyla karıştır."
     ],
     ipucu: "Midyeyi baştan koyarsan lastik gibi olur, sona bırak.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Rice_with_mussels.jpg" }
+    foto: { kisi: "martin becker", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/yellow-flowers-on-black-round-plate-Of6BddUs1C8" }
   },
   {
     id: "hamsili-pilav",
@@ -2622,7 +2622,7 @@ const TARIFLER = [
     kategori: "hamur-isi",
     ozet: "Elde kapatılmış küçük hamurlar; sarımsaklı yoğurt, salçalı tereyağı ve cevizle.",
     alt: "Salçalı sos, yoğurt, ceviz ve nane ile servis edilen mantı",
-    odak: "38% 2%", yakin: 1.2, oneCikan: true,
+    odak: "50% 50%", yakin: 1, oneCikan: true,
     hazirlik: 75, pisirme: 15, kisi: 4, zorluk: "Zor",
     malzemeler: [
       { miktar: 3, birim: "su bardağı", ad: "un" },
@@ -2653,8 +2653,8 @@ const TARIFLER = [
     ad: "Lahmacun",
     kategori: "hamur-isi",
     ozet: "İncecik hamur, bol yeşillikli kıymalı harç. Ev fırınında en yüksek ısı.",
-    alt: "Üzeri maydanoz, marul ve soğanla kaplı ince lahmacun",
-    odak: "50% 50%", yakin: 1.05,
+    alt: "Yakından lahmacun, yanında soğan, maydanoz ve limon",
+    odak: "50% 50%", yakin: 1,
     hazirlik: 60, pisirme: 20, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 4, birim: "su bardağı", ad: "un" },
@@ -2678,7 +2678,7 @@ const TARIFLER = [
       "Kızgın tepside 6 ile 8 dakika pişir. Yeşillik ve limonla dürüp ye."
     ],
     ipucu: "Tepsinin kızgın olması şart. Soğuk tepside hamur kurur, altı çıtır olmaz.",
-    foto: { kisi: "Garrett Ziegler", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Ac%C4%B1l%C4%B1_Lahmacun.jpg" }
+    foto: { kisi: "engin akyurt", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/pasta-with-green-vegetable-on-white-ceramic-plate-iKlu-KxoihI" }
   },
   {
     id: "sigara-boregi",
@@ -2740,7 +2740,7 @@ const TARIFLER = [
     ad: "Su böreği",
     kategori: "hamur-isi",
     ozet: "Haşlanan yufkalar, bol tereyağı, peynir ve maydanoz. Böreklerin en zahmetlisi.",
-    alt: "Üç dilim su böreği, domates, salatalık ve çay",
+    alt: "Beyaz tabakta, ince yufka katları görünen bir dilim peynirli börek",
     odak: "50% 50%", yakin: 1,
     hazirlik: 90, pisirme: 50, kisi: 8, zorluk: "Zor",
     malzemeler: [
@@ -2761,14 +2761,14 @@ const TARIFLER = [
       "En üste haşlanmamış yufkayı kapat, yağla. 200 derecede 45 dakika, altı üstü kızarana kadar pişir."
     ],
     ipucu: "Haşlanan yufkanın suyunu iyi süz, tepside su kalırsa börek hamurlaşır.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Su_b%C3%B6re%C4%9Fi_and_tea.jpg" }
+    foto: { kisi: "Ömer Haktan Bulut", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/white-cream-on-white-ceramic-plate-MRmFd9YSOUU" }
   },
   {
     id: "kol-boregi",
     ad: "Ispanaklı kol böreği",
     kategori: "hamur-isi",
     ozet: "Uzun rulolar tepside yan yana dizilir, dilim dilim kesilir. İçi ıspanaklı, üstü çıtır.",
-    alt: "Beyaz tabakta iki dilim kol böreği",
+    alt: "Siyah tepside uzun rulo sarılmış, susamlı börekler",
     odak: "50% 50%", yakin: 1,
     hazirlik: 40, pisirme: 40, kisi: 6, zorluk: "Orta",
     malzemeler: [
@@ -2790,7 +2790,7 @@ const TARIFLER = [
       "Kalan yumurtayı sür. 190 derecede 35-40 dakika kızart, dilimleyip servis et."
     ],
     ipucu: "Ispanağın suyu kalırsa yufkanın altı hamur olur. Harcı süzgeçte beklet.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Kol_b%C3%B6re%C4%9Fi.jpg" }
+    foto: { kisi: "P.O.sitive Negative", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/brown-and-white-food-on-black-round-plate-oc7cNwAdc2U" }
   },
   {
     id: "pacanga",
@@ -2825,7 +2825,7 @@ const TARIFLER = [
     ad: "Çiğ börek",
     kategori: "hamur-isi",
     ozet: "Eskişehir'in Tatar böreği. İncecik hamur, içinde sulu kıyma. İlk ısırıkta dikkat.",
-    alt: "Tabağı kaplayan iki çiğ börek",
+    alt: "Tabakta kabarmış, kenarları kıvrılmış kızarmış çiğ börekler",
     odak: "50% 50%", yakin: 1,
     hazirlik: 40, pisirme: 15, kisi: 6, zorluk: "Orta",
     malzemeler: [
@@ -2847,14 +2847,14 @@ const TARIFLER = [
       "Kâğıt havluya al, hemen servis et."
     ],
     ipucu: "Harç ince yayılmazsa hamur kızarır ama et çiğ kalır.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:%C3%87iberek.jpg" }
+    foto: { kisi: "Büşra Salkım", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-plate-of-food-on-a-wooden-table-ib1xly7sxwI" }
   },
   {
     id: "gozleme",
     ad: "Gözleme",
     kategori: "hamur-isi",
     ozet: "Sacda pişen ince hamur, içinde ıspanak ve peynir. Üstüne tereyağı sürülür.",
-    alt: "Unlu ahşap tezgâhta iki katlanmış gözleme",
+    alt: "Beyaz tabakta üçgen katlanmış, üzerine sumak serpilmiş gözlemeler",
     odak: "50% 50%", yakin: 1,
     hazirlik: 45, pisirme: 20, kisi: 4, zorluk: "Orta",
     malzemeler: [
@@ -2876,14 +2876,14 @@ const TARIFLER = [
       "Sıcakken tereyağı sür."
     ],
     ipucu: "Ispanağın suyunu sıkmazsan hamur delinir.",
-    foto: { kisi: "Maderibeyza", lisans: "CC BY-SA 3.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/3.0/", sayfa: "https://commons.wikimedia.org/wiki/File:G%C3%B6zleme.JPG" }
+    foto: { kisi: "Farhad Ibrahimzade", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/sliced-bread-with-sliced-tomato-and-green-vegetable-on-white-ceramic-plate-c0P2r55UOxw" }
   },
   {
     id: "pide",
     ad: "Kuşbaşılı pide",
     kategori: "hamur-isi",
     ozet: "Kayık gibi kapatılan mayalı hamur, küçük doğranmış et ve biber. En yüksek ısıda, çabucak.",
-    alt: "Uzun tabakta kuşbaşılı, kaşarlı pide",
+    alt: "Beyaz tabakta dilimlenmiş kuşbaşılı, biberli pideler",
     odak: "50% 50%", yakin: 1,
     hazirlik: 80, pisirme: 25, kisi: 4, zorluk: "Orta",
     malzemeler: [
@@ -2908,14 +2908,14 @@ const TARIFLER = [
       "Fırın 250 dereceye gelince, kızgın tepside 12-15 dakika pişir. Dilimleyip servis et."
     ],
     ipucu: "Etin suyu çekilmeden hamura koyarsan ortası çiğ kalır.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Pide_(ku%C5%9Fba%C5%9F%C4%B1_etli).jpg" }
+    foto: { kisi: "engin akyurt", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/pizza-on-white-ceramic-plate-SA1Ni6jSImk" }
   },
   {
     id: "simit",
     ad: "Simit",
     kategori: "hamur-isi",
     ozet: "Pekmezli suya batırılıp susama bulanan halka. Dışı çıtır, içi yumuşak.",
-    alt: "Üst üste dizilmiş susamlı simitler",
+    alt: "Üst üste yığılmış susamlı simitler",
     odak: "50% 50%", yakin: 1,
     hazirlik: 90, pisirme: 18, kisi: 6, zorluk: "Orta",
     malzemeler: [
@@ -2938,14 +2938,14 @@ const TARIFLER = [
       "220 derecede 15-18 dakika, koyu renk alana kadar pişir."
     ],
     ipucu: "Fırının tabanına bir kap su koyarsan kabuğu daha çıtır olur.",
-    foto: { kisi: "Andrey Filippov 安德烈", lisans: "CC BY 2.0", lisansAdresi: "https://creativecommons.org/licenses/by/2.0", sayfa: "https://commons.wikimedia.org/wiki/File:Simit,_Istanbul,_Turkey_(49579014147).jpg" }
+    foto: { kisi: "Zeki Okur", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-pile-of-pretzels-sitting-on-top-of-a-basket-8PV0DwdS4nU" }
   },
   {
     id: "pogaca",
     ad: "Peynirli poğaça",
     kategori: "hamur-isi",
     ozet: "Yumuşacık mayalı hamur, içinde peynir ve maydanoz. Çayın yanına.",
-    alt: "Ahşap masada kızarmış bir poğaça",
+    alt: "Tabakta çörek otlu poğaçalar, ikiye kesilenin içi görünüyor",
     odak: "50% 50%", yakin: 1,
     hazirlik: 75, pisirme: 25, kisi: 8, zorluk: "Kolay",
     malzemeler: [
@@ -2970,7 +2970,7 @@ const TARIFLER = [
       "180 derecede 22-25 dakika pişir."
     ],
     ipucu: "Fırından çıkınca üstünü temiz bezle ört, kabuğu yumuşak kalır.",
-    foto: { kisi: "Benoît Prieur", lisans: "CC0", lisansAdresi: "https://creativecommons.org/publicdomain/zero/1.0/deed.en", sayfa: "https://commons.wikimedia.org/wiki/File:Po%C4%9Fa%C3%A7a_(boradja)_en_France_en_f%C3%A9vrier_2020_(1).jpg" }
+    foto: { kisi: "Karina Kungla", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-plate-with-a-sandwich-cut-in-half-AS5XrhIzUPY" }
   },
   {
     id: "acma",
@@ -3063,7 +3063,7 @@ const TARIFLER = [
     ad: "Mısır ekmeği",
     kategori: "hamur-isi",
     ozet: "Karadeniz'in sarı ekmeği. Kara lahanayla, hamsiyle, ayranla.",
-    alt: "İki dilim mısır ekmeği, yanında küp tereyağı",
+    alt: "Ahşap tahtada bütün mısır ekmeği, yanında mısır yaprakları",
     odak: "50% 50%", yakin: 1,
     hazirlik: 10, pisirme: 35, kisi: 6, zorluk: "Kolay",
     malzemeler: [
@@ -3085,7 +3085,7 @@ const TARIFLER = [
       "On dakika bekletip dilimle."
     ],
     ipucu: "Tepsiyi önceden fırında ısıtırsan altı çıtır olur.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Corn_bread_and_butter.jpg" }
+    foto: { kisi: "Rafael Cisneros Méndez", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/brown-bread-on-brown-wooden-plate-qbplECHX4JU" }
   },
   {
     id: "kumpir",
@@ -3123,7 +3123,7 @@ const TARIFLER = [
     ad: "Gül böreği",
     kategori: "hamur-isi",
     ozet: "İnce rulo kendi çevresinde kıvrılır, tepside gül olur. Kişi başı bir tane, dilimleme derdi yok.",
-    alt: "Beyaz tabakta iki gül böreği, yanında domates",
+    alt: "Beyaz tabakta gül gibi sarılmış küçük börekler",
     odak: "50% 50%", yakin: 1,
     hazirlik: 30, pisirme: 35, kisi: 6, zorluk: "Kolay",
     malzemeler: [
@@ -3144,14 +3144,14 @@ const TARIFLER = [
       "Kalan yumurtayı sür, çörek otu serp. 190 derecede 30-35 dakika kızart."
     ],
     ipucu: "Yufka kuruysa kıvırırken çatlar. Sosu sürüp bir dakika beklet, yumuşar.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:G%C3%BCl_b%C3%B6re%C4%9Fi.jpg" }
+    foto: { kisi: "LeCoquin Foods", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/brown-bread-on-white-ceramic-plate-mRaTM_LSyI8" }
   },
   {
     id: "tepsi-boregi",
     ad: "Peynirli tepsi böreği",
     kategori: "hamur-isi",
     ozet: "Yufka, peynir ve yoğurtlu sos. Akşamdan hazırla, sabah fırına ver.",
-    alt: "Tepside sekize kesilmiş, üstü kızarmış börek",
+    alt: "Oymalı ahşap tahtada kare kesilmiş, üstü kızarmış börek dilimleri",
     odak: "50% 50%", yakin: 1,
     hazirlik: 20, pisirme: 40, kisi: 8, zorluk: "Kolay",
     malzemeler: [
@@ -3172,7 +3172,7 @@ const TARIFLER = [
       "Dilimle, ayırdığın sosu dök. 190 derecede 35-40 dakika kızart."
     ],
     ipucu: "Bir saat dolapta beklerse yufkalar sosu çeker, börek kabarır.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Peynirli_b%C3%B6rek.jpg" }
+    foto: { kisi: "Irina Vieru", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/brown-bread-on-brown-wooden-tray-EFKnvCI26Zo" }
   },
 
   /* ---------- MEZE VE SALATA ---------- */
@@ -3214,7 +3214,7 @@ const TARIFLER = [
     ad: "Çoban salata",
     kategori: "meze",
     ozet: "Domates, salatalık, biber, soğan, maydanoz. Her sofranın ortasındaki tabak.",
-    alt: "Beyaz kâsede çoban salata, üstünde maydanoz ve limon",
+    alt: "Kâsede domates, salatalık ve kırmızı soğanlı çoban salata",
     odak: "50% 50%", yakin: 1,
     hazirlik: 15, pisirme: 0, kisi: 4, zorluk: "Kolay",
     malzemeler: [
@@ -3235,7 +3235,7 @@ const TARIFLER = [
       "Zeytinyağı, limon ve tuzu ekle, hemen servis et."
     ],
     ipucu: "Tuzunu servisten hemen önce at, domates suyunu tabağa bırakmasın.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 3.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/3.0", sayfa: "https://commons.wikimedia.org/wiki/File:Choban_salata.jpg" }
+    foto: { kisi: "Murat Ts.", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-white-bowl-filled-with-vegetables-on-top-of-a-wooden-table-rEZhyCKHLYw" }
   },
   {
     id: "gavurdagi",
@@ -3355,7 +3355,7 @@ const TARIFLER = [
     ad: "Haydari",
     kategori: "meze",
     ozet: "Süzme yoğurt, beyaz peynir ve tereyağında açılmış nane. Koyu, ekmeğe sürülür.",
-    alt: "Beyaz tabakta dereotlu haydari",
+    alt: "Kâsede dereotlu yoğurt mezesi, içinde tahta kaşık",
     odak: "50% 50%", yakin: 1,
     hazirlik: 10, pisirme: 3, kisi: 4, zorluk: "Kolay",
     malzemeler: [
@@ -3375,7 +3375,7 @@ const TARIFLER = [
       "Buzdolabında bir saat dinlendir, zeytinyağı gezdirip servis et."
     ],
     ipucu: "Evdeki yoğurdu tülbentte 3 saat süzersen süzme yoğurt olur.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Haydari_(Turkish_meze).jpg" }
+    foto: { kisi: "Cosmin Ursea", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-bowl-of-mashed-potatoes-next-to-a-bowl-of-mashed-potatoes-NG2nlW0IfIU" }
   },
   {
     id: "acili-ezme",
@@ -3413,7 +3413,7 @@ const TARIFLER = [
     ad: "Humus",
     kategori: "meze",
     ozet: "Nohut, tahin, limon ve kimyon. Antakya'da tereyağlı pastırmayla da yenir.",
-    alt: "Beyaz tabakta humus, ortasında zeytinyağı, üstünde baharat",
+    alt: "Mavi kenarlı tabakta, üzerine zeytinyağı, pul biber ve badem serpilmiş humus",
     odak: "50% 50%", yakin: 1,
     hazirlik: 15, pisirme: 90, kisi: 6, zorluk: "Kolay",
     malzemeler: [
@@ -3434,14 +3434,14 @@ const TARIFLER = [
       "Tabağa yay, ortasını çukurlaştır. Zeytinyağı ve kırmızı biber gezdir."
     ],
     ipucu: "Kabukları ayıklamak on dakika sürer, humusun pürüzsüz olmasını o sağlar.",
-    foto: { kisi: "Mümtaz", lisans: "CC BY-SA 3.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/3.0", sayfa: "https://commons.wikimedia.org/wiki/File:Humus_(26351).jpg" }
+    foto: { kisi: "Imad 786", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-plate-of-hummus-pita-bread-and-a-bowl-of-olive-oil-n5I4Ix008-0" }
   },
   {
     id: "muhammara",
     ad: "Muhammara",
     kategori: "meze",
     ozet: "Közlenmiş kırmızı biber, ceviz ve nar ekşisi. Antakya'nın kahvaltılığı, mezesi, ekmek üstü.",
-    alt: "Geniş tabakta cevizli, naneli muhammara",
+    alt: "Kâsede cevizli kırmızı biber ezmesi, üzerinde fesleğen yaprakları",
     odak: "50% 50%", yakin: 1,
     hazirlik: 15, pisirme: 20, kisi: 6, zorluk: "Kolay",
     malzemeler: [
@@ -3464,7 +3464,7 @@ const TARIFLER = [
       "Tabağa yay, zeytinyağı ve ayırdığın cevizi serp."
     ],
     ipucu: "Biberleri soyduktan sonra yıkama, közün tadı suyla gider.",
-    foto: { kisi: "Bazel", lisans: "Kamu malı", lisansAdresi: "https://commons.wikimedia.org/wiki/File:Muhammara.jpg", sayfa: "https://commons.wikimedia.org/wiki/File:Muhammara.jpg" }
+    foto: { kisi: "Dextar Studio", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-bowl-of-red-sauce-with-nuts-on-top--1VeZhI2DPQ" }
   },
   {
     id: "mercimek-koftesi",
@@ -3502,7 +3502,7 @@ const TARIFLER = [
     ad: "Fava",
     kategori: "meze",
     ozet: "Kuru iç bakla ezmesi, dilim dilim kesilir. Dereotu ve zeytinyağıyla Ege mezesi.",
-    alt: "Beyaz tabakta dereotlu bir dilim fava",
+    alt: "Beyaz kâsede, üzerine zeytinyağı gezdirilmiş açık yeşil ezme",
     odak: "50% 50%", yakin: 1,
     hazirlik: 10, pisirme: 50, kisi: 6, zorluk: "Kolay",
     malzemeler: [
@@ -3524,7 +3524,7 @@ const TARIFLER = [
       "Dilimle, dereotu ve kalan zeytinyağıyla servis et."
     ],
     ipucu: "Soğuyunca koyulaşır. Ocaktan alırken muhallebiden biraz akıcı olsun.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Piece_of_fava.jpg" }
+    foto: { kisi: "mk. s", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-white-bowl-filled-with-a-yellow-substance-mp7pWDUxfh0" }
   },
   {
     id: "borani",
@@ -3614,7 +3614,7 @@ const TARIFLER = [
     kategori: "kahvalti",
     ozet: "Bakır sahanda kendi yağıyla ısınan kavurma, üzerine göz göz yumurta.",
     alt: "Metal sahanda kavurmalı yumurta",
-    odak: "50% 0%", yakin: 1.15,
+    odak: "50% 50%", yakin: 1,
     hazirlik: 5, pisirme: 10, kisi: 2, zorluk: "Kolay",
     malzemeler: [
       { miktar: 150, birim: "gram", ad: "dana kavurma" },
@@ -3636,7 +3636,7 @@ const TARIFLER = [
     ad: "Çılbır",
     kategori: "kahvalti",
     ozet: "Sarımsaklı yoğurdun üstünde suda pişmiş yumurta, biberli tereyağı.",
-    alt: "Yoğurt üstünde biberli çılbır, yanında kızarmış ekmek",
+    alt: "Yoğurtlu yumurtanın üzerine kızdırılmış biberli yağ gezdirilmiş çılbır, kenarında ekmek dilimleri",
     odak: "50% 50%", yakin: 1,
     hazirlik: 10, pisirme: 8, kisi: 2, zorluk: "Orta",
     malzemeler: [
@@ -3657,7 +3657,7 @@ const TARIFLER = [
       "Tereyağında pul biberi köpürt ve gezdir."
     ],
     ipucu: "Yumurta ne kadar tazeyse akı o kadar toplu durur.",
-    foto: { kisi: "Andy Li", lisans: "CC0", lisansAdresi: "https://creativecommons.org/publicdomain/zero/1.0/deed.en", sayfa: "https://commons.wikimedia.org/wiki/File:%C3%87%C4%B1lb%C4%B1r_-_Cafe_Rust_2025-03-31.jpg" }
+    foto: { kisi: "Alexandra Tran", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-plate-of-food-with-tortillas-and-cheese-XaUAGu245rk" }
   },
   {
     id: "mihlama",
@@ -3742,7 +3742,7 @@ const TARIFLER = [
     ad: "Kaygana",
     kategori: "kahvalti",
     ozet: "Krep ile omlet arası Karadeniz kahvaltılığı. Otlu, incecik.",
-    alt: "Beyaz tabakta kızarmış, otlu kaygana",
+    alt: "Beyaz tabakta bol yeşillikli kaygana, yanında çatal ve bıçak",
     odak: "50% 50%", yakin: 1,
     hazirlik: 10, pisirme: 10, kisi: 4, zorluk: "Kolay",
     malzemeler: [
@@ -3763,7 +3763,7 @@ const TARIFLER = [
       "Rulo yapıp ya da katlayıp sıcak servis et."
     ],
     ipucu: "Harcı 10 dakika dinlendirirsen kaygana yırtılmadan çevrilir.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Kaygana.jpg" }
+    foto: { kisi: "Melissia Ohol", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/pizza-with-green-vegetable-on-white-ceramic-plate-ll--JgIgKb8" }
   },
 
   /* ---------- TATLILAR ---------- */
@@ -3772,7 +3772,7 @@ const TARIFLER = [
     ad: "Ev baklavası",
     kategori: "tatli",
     ozet: "Hazır baklavalık yufkayla, cevizli ve çıtır. Şerbeti soğuk, tatlısı sıcak.",
-    alt: "Tepside kare kesilmiş, üzeri kızarmış cevizli baklava",
+    alt: "Üst üste dizilmiş fıstıklı baklava dilimleri",
     odak: "50% 50%", yakin: 1,
     hazirlik: 40, pisirme: 45, kisi: 12, zorluk: "Orta",
     malzemeler: [
@@ -3792,7 +3792,7 @@ const TARIFLER = [
       "Fırından çıkınca 5 dakika bekle, soğuk şerbeti sıcak baklavaya dök. En az 4 saat dinlendir."
     ],
     ipucu: "İkisi de sıcak olursa baklava hamurlaşır. Şerbeti önceden yapıp soğutman çıtırlığın sırrı.",
-    foto: { kisi: "Eylem Başak Ekinci", lisans: "CC BY-SA 2.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/2.0", sayfa: "https://commons.wikimedia.org/wiki/File:Baklavas.jpg" }
+    foto: { kisi: "Encal Media", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-close-up-of-a-tray-of-food-lzmJLQj75Dc" }
   },
   {
     id: "sutlac",
@@ -3827,7 +3827,7 @@ const TARIFLER = [
     ad: "Künefe",
     kategori: "tatli",
     ozet: "Tel kadayıf arasında uzayan peynir, üzerinde Antep fıstığı. Beklemeye gelmez.",
-    alt: "Yuvarlak metal tabakta, ortasına Antep fıstığı konmuş künefe",
+    alt: "Metal tabakta, üzerine Antep fıstığı ve kaymak konmuş künefe",
     odak: "50% 50%", yakin: 1, oneCikan: true,
     hazirlik: 20, pisirme: 20, kisi: 4, zorluk: "Orta",
     malzemeler: [
@@ -3848,7 +3848,7 @@ const TARIFLER = [
       "Ilık şerbeti sıcak künefeye dök, fıstığı serp ve bekletmeden servis et."
     ],
     ipucu: "Künefe peyniri bulamazsan dil peynirini bir saat suda beklet, tuzu gitsin.",
-    foto: { kisi: "Basak", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:K%C3%BCnefe_20230904.jpg" }
+    foto: { kisi: "Jean Carlo Emer", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/cooked-food-on-grey-stainless-steel-sauce-r9DznAVDmUs" }
   },
   {
     id: "asure",
@@ -3915,7 +3915,7 @@ const TARIFLER = [
     ad: "Keşkül",
     kategori: "tatli",
     ozet: "Bademli süt tatlısı. Üstüne hindistan cevizi, badem ya da fıstık.",
-    alt: "Cam kâsede keşkül, üstünde Antep fıstığı",
+    alt: "Ayaklı cam kâsede, üzeri Antep fıstıklı sütlü tatlı",
     odak: "50% 50%", yakin: 1,
     hazirlik: 15, pisirme: 25, kisi: 6, zorluk: "Kolay",
     malzemeler: [
@@ -3936,7 +3936,7 @@ const TARIFLER = [
       "Kâselere paylaştır, soğut ve fıstıkla süsle."
     ],
     ipucu: "Bademi çekerken bir kaşık şeker eklersen yağını salıp ezme olmaz.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Ke%C5%9Fk%C3%BCl_in_Ankara.jpg" }
+    foto: { kisi: "Srujan Shetty", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/white-ceramic-bowl-with-white-cream-and-strawberry-CvzDi8hrOVY" }
   },
   {
     id: "tavukgogsu",
@@ -3971,7 +3971,7 @@ const TARIFLER = [
     ad: "Sakızlı muhallebi",
     kategori: "tatli",
     ozet: "Süt, şeker, nişasta ve bir parça damla sakızı. Sade ve serin.",
-    alt: "Beyaz tabakta ters çevrilmiş muhallebi, üstünde Antep fıstığı",
+    alt: "Cam kavanozda, üzerine Antep fıstığı serpilmiş muhallebi",
     odak: "50% 50%", yakin: 1,
     hazirlik: 5, pisirme: 20, kisi: 6, zorluk: "Kolay",
     malzemeler: [
@@ -3992,14 +3992,14 @@ const TARIFLER = [
       "Kâselere paylaştır, soğutup tarçınla servis et."
     ],
     ipucu: "Üstü kabuk tutmasın dersen sıcakken yüzeyine değecek şekilde streç film ört.",
-    foto: { kisi: "Like tears in rain", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Mouhallabi%C3%A9.jpg" }
+    foto: { kisi: "Kouji Tsuru", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-spoon-and-a-jar-of-food-on-a-table-XdNnXWh2ipY" }
   },
   {
     id: "supangle",
     ad: "Supangle",
     kategori: "tatli",
     ozet: "Koyu çikolatalı puding, dibinde bir parça kek. Pastane buzdolabının klasiği.",
-    alt: "Beyaz kâsede supangle, kaşıkta içindeki kek",
+    alt: "Beyaz kâsede çikolatalı supangle, üzerinde krema ve bir ahududu",
     odak: "50% 50%", yakin: 1,
     hazirlik: 10, pisirme: 20, kisi: 6, zorluk: "Kolay",
     malzemeler: [
@@ -4022,7 +4022,7 @@ const TARIFLER = [
       "Kâselere dök, soğutup rendelenmiş çikolatayla servis et."
     ],
     ipucu: "Son sıcaklığıyla 2 dakika mikserle çırparsan ipek gibi olur.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Supangle_(cake_inside).jpg" }
+    foto: { kisi: "American Heritage Chocolate", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/two-bowls-of-chocolate-pudding-with-raspberries-on-the-side-YxjIO0LmDO0" }
   },
   {
     id: "trilece",
@@ -4088,7 +4088,7 @@ const TARIFLER = [
     ad: "Revani",
     kategori: "tatli",
     ozet: "İrmikli, yoğurtlu, şerbetli kek. Üstüne kaymak ya da hindistan cevizi.",
-    alt: "Beyaz tabakta hindistan cevizli bir dilim revani",
+    alt: "Uzun beyaz tabakta, üzerine badem serpilmiş irmik tatlısı dilimleri",
     odak: "50% 50%", yakin: 1,
     hazirlik: 20, pisirme: 35, kisi: 10, zorluk: "Kolay",
     malzemeler: [
@@ -4113,7 +4113,7 @@ const TARIFLER = [
       "Soğuk şerbeti sıcak tatlıya gezdir, 2 saat dinlendir."
     ],
     ipucu: "Kek sıcak, şerbet soğuk olsun. İkisi de sıcaksa revani dağılır.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Revani_from_Turkey.jpg" }
+    foto: { kisi: "Mohammad Fahim", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/rectangular-cake-with-nuts-on-top-on-a-white-plate-oyVe1GRV7K8" }
   },
   {
     id: "sekerpare",
@@ -4184,7 +4184,7 @@ const TARIFLER = [
     ad: "Lokma",
     kategori: "tatli",
     ozet: "Akışkan mayalı hamur avuçtan sıkılır, yağda top top kabarır. İzmir'de hayır için dökülür.",
-    alt: "Plastik kapta şerbetli lokmalar",
+    alt: "Mavi cam kâsede şerbetli lokmalar",
     odak: "50% 50%", yakin: 1,
     hazirlik: 60, pisirme: 20, kisi: 8, zorluk: "Orta",
     malzemeler: [
@@ -4208,7 +4208,7 @@ const TARIFLER = [
       "Sıcakken soğuk şerbete at, 2 dakika sonra süz. Tarçınla servis et."
     ],
     ipucu: "Kaşığı her seferinde yağa batır, hamur yapışmadan düşer.",
-    foto: { kisi: "Benreis", lisans: "CC BY 3.0", lisansAdresi: "https://creativecommons.org/licenses/by/3.0", sayfa: "https://commons.wikimedia.org/wiki/File:Lokma_Galata_Bridge.JPG" }
+    foto: { kisi: "Muhammad talha", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/brown-round-fruits-on-clear-glass-bowl-wJ818PxbMy0" }
   },
   {
     id: "kemalpasa",
@@ -4244,7 +4244,7 @@ const TARIFLER = [
     ad: "Kalburabastı",
     kategori: "tatli",
     ozet: "Cevizli hamur, kalburun üstünde bastırılıp desen alır. Şerbetli bayram kurabiyesi.",
-    alt: "Beyaz tabakta iki kalburabastı, yanında bir fincan kahve",
+    alt: "Beyaz tabakta cevizli iki kalburabastı, yanında çatal",
     odak: "50% 50%", yakin: 1,
     hazirlik: 35, pisirme: 35, kisi: 10, zorluk: "Orta",
     malzemeler: [
@@ -4330,8 +4330,8 @@ const TARIFLER = [
     ad: "Kabak tatlısı",
     kategori: "tatli",
     ozet: "Bal kabağı kendi suyunda, yalnızca şekerle pişer. Tahin ve cevizle biter.",
-    alt: "Cam tabakta cevizli kabak tatlısı",
-    odak: "50% 50%", yakin: 1,
+    alt: "Ahşap tabakta, üzerine ceviz serpilmiş kabak tatlısı",
+    odak: "52% 100%", yakin: 1.25,
     hazirlik: 15, pisirme: 50, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1500, birim: "gram", ad: "bal kabağı" },
@@ -4349,7 +4349,7 @@ const TARIFLER = [
       "Tahin gezdir, ceviz serp."
     ],
     ipucu: "Su ekleme. Şeker, kabağın suyunu gece boyunca çıkarır.",
-    foto: { kisi: "HakanIST", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Pumpkin_dessert.jpg" }
+    foto: { kisi: "Yana Gorbunova", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-wooden-plate-topped-with-a-donut-covered-in-nuts-lk9qhvfiyDA" }
   },
   {
     id: "ayva-tatlisi",
@@ -4526,7 +4526,7 @@ const TARIFLER = [
     ad: "Antep katmeri",
     kategori: "tatli",
     ozet: "Cam gibi açılan hamurun içinde kaymak ve fıstık. Antep'te sabah yenir.",
-    alt: "Dörde kesilmiş, kızarmış Antep katmeri",
+    alt: "Metal tabakta, üzeri Antep fıstıklı katmer",
     odak: "50% 50%", yakin: 1,
     hazirlik: 30, pisirme: 10, kisi: 4, zorluk: "Orta",
     malzemeler: [
@@ -4545,7 +4545,7 @@ const TARIFLER = [
       "Dörde böl, fıstık serpip sıcak servis et."
     ],
     ipucu: "Kaymağı soğuk kullan, pişerken dışarı akmaz.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Sweet_katmer.jpg" }
+    foto: { kisi: "Özer Güzel", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-plate-of-food-on-a-wooden-table-WY1J8SGmVZA" }
   },
   {
     id: "laz-boregi",
@@ -4696,7 +4696,7 @@ const TARIFLER = [
     ad: "Türk kahvesi",
     kategori: "icecek",
     ozet: "Cezvede, kısık ateşte, köpüğü kaçmadan. Yanında su ve bir lokum.",
-    alt: "Çini desenli fincanda Türk kahvesi",
+    alt: "Kilim desenli örtüde, desenli fincanlarda üç Türk kahvesi",
     odak: "50% 50%", yakin: 1,
     hazirlik: 2, pisirme: 5, kisi: 2, zorluk: "Orta",
     malzemeler: [
@@ -4713,14 +4713,14 @@ const TARIFLER = [
       "Telvesi çöksün diye iki dakika bekle."
     ],
     ipucu: "Kaynatırsan köpüğü söner. Kabardığı anda ocaktan al.",
-    foto: { kisi: "Valentyna Tarasova", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:2019-07-26_Turkish_Coffee.jpg" }
+    foto: { kisi: "svklimkin", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/three-multicolored-floral-ceramic-cups-and-saucers-k5noya9O1Ss" }
   },
   {
     id: "cay",
     ad: "Demleme çay",
     kategori: "icecek",
     ozet: "Çaydanlıkta demlenir, ince belli bardakta içilir. Rengi tavşan kanı olacak.",
-    alt: "Çini desenli zeminde ince belli bardakta çay",
+    alt: "İnce belli bardakta çay, içinde kaşık",
     odak: "50% 50%", yakin: 1,
     hazirlik: 5, pisirme: 20, kisi: 6, zorluk: "Kolay",
     malzemeler: [
@@ -4736,7 +4736,7 @@ const TARIFLER = [
       "Bardağın üçte birine demi, kalanına sıcak suyu koy."
     ],
     ipucu: "Çayı kaynar suya değil, kaynaması az önce durmuş suya kavuştur, acılaşmaz.",
-    foto: { kisi: "Bertilvidet", lisans: "CC BY 2.5", lisansAdresi: "https://creativecommons.org/licenses/by/2.5", sayfa: "https://commons.wikimedia.org/wiki/File:Turkish_tea.jpg" }
+    foto: { kisi: "Zeki Okur", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/a-cup-of-tea-sitting-on-top-of-a-table-_tLxpvQtrDE" }
   },
   {
     id: "salep",
@@ -4794,7 +4794,7 @@ const TARIFLER = [
     ad: "Ev limonatası",
     kategori: "icecek",
     ozet: "Limon kabuğu şekerle ovulur, bütün koku oradan gelir.",
-    alt: "Bardakta naneli limonata",
+    alt: "Bardakta naneli limonata, yanında limonlar",
     odak: "50% 50%", yakin: 1,
     hazirlik: 20, pisirme: 0, kisi: 6, zorluk: "Kolay",
     malzemeler: [
@@ -4812,6 +4812,6 @@ const TARIFLER = [
       "Buz ve taze naneyle servis et."
     ],
     ipucu: "Kabuğun beyaz kısmı acıdır, rendeye fazla bastırma.",
-    foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Limonata.jpg" }
+    foto: { kisi: "Francesca Hotchin", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/lime-juice-on-drinking-glass-beside-sliced-limes-p5EiqkBYIEE" }
   }
 ];
