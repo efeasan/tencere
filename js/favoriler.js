@@ -12,13 +12,9 @@ function durumuYaz() {
 
 // Kalbi kaldırılan kart listeden çıkar
 document.addEventListener("favori-degisti", () => {
-  const kartlar = [...liste.children];
-  yumusakDegistir(kartlar, () => {
-    const favoriler = favorileriOku();
-    kartlar.forEach((kart) => { kart.hidden = !favoriler.includes(kart.dataset.id); });
-    durumuYaz();
-  });
+  const favoriler = favorileriOku();
+  [...liste.children].forEach((kart) => { kart.hidden = !favoriler.includes(kart.dataset.id); });
+  durumuYaz();
 });
 
 durumuYaz();
-kaydirincaBelir("#liste .kart");

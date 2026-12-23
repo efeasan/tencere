@@ -9,9 +9,8 @@
   <link rel="stylesheet" href="css/style.css">
   <!-- Animasyon kütüphanesi (CDN) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
 </head>
-<body>
+<body class="ana">
   <a class="atla" href="#icerik">İçeriğe geç</a>
 
   <header class="ust">
@@ -26,47 +25,20 @@
   </header>
 
   <main id="icerik">
-    <!-- Giriş alanı: solda başlık, sağda üstten görünen sini -->
+    <!-- Giriş alanı: dönen sini. Tabakları ve yazıları js/sini.js doldurur -->
     <section class="giris">
       <div class="kap giris-ic">
-        <div class="giris-yazi">
-          <h1><span class="satir"><span>Sofrada yer</span></span> <span class="satir"><span>var, buyur.</span></span></h1>
-          <p>Evde pişen Türk yemekleri. Kaç kişi olduğunuzu söyle, ölçüler ona göre değişsin.</p>
-          <a class="dugme" href="tarifler.html">Tariflere bak</a>
-        </div>
-        <div class="sini">
-          <img class="sini-tepsi" src="img/sini.svg" alt="" width="400" height="400">
-          <div class="sini-tabak t1" data-hiz="-6">
-            <a class="tabak" href="tarif.html?id=biber-dolmasi" aria-label="Biber dolması tarifi" style="--odak:50% 50%;--yakin:1">
-              <span class="tabak-ic"><img src="img/biber-dolmasi.jpg" alt="" width="960" height="720"></span>
-              <span class="tabak-ad">Biber dolması</span>
-            </a>
-          </div>
-          <div class="sini-tabak t2" data-hiz="-22">
-            <a class="tabak" href="tarif.html?id=ezogelin" aria-label="Ezogelin tarifi" style="--odak:41% 0%;--yakin:1.3">
-              <span class="tabak-ic"><img src="img/ezogelin.jpg" alt="" width="960" height="720"></span>
-              <span class="tabak-ad">Ezogelin</span>
-            </a>
-          </div>
-          <div class="sini-tabak t3" data-hiz="-34">
-            <a class="tabak" href="tarif.html?id=lahmacun" aria-label="Lahmacun tarifi" style="--odak:50% 50%;--yakin:1.05">
-              <span class="tabak-ic"><img src="img/lahmacun.jpg" alt="" width="960" height="720"></span>
-              <span class="tabak-ad">Lahmacun</span>
-            </a>
-          </div>
-          <div class="sini-tabak t4" data-hiz="-16">
-            <a class="tabak" href="tarif.html?id=yaprak-sarma" aria-label="Yaprak sarma tarifi" style="--odak:50% 100%;--yakin:1.2">
-              <span class="tabak-ic"><img src="img/yaprak-sarma.jpg" alt="" width="960" height="720"></span>
-              <span class="tabak-ad">Yaprak sarma</span>
-            </a>
-          </div>
-          <div class="sini-tabak t5" data-hiz="-28">
-            <a class="tabak" href="tarif.html?id=baklava" aria-label="Baklava tarifi" style="--odak:50% 50%;--yakin:1">
-              <span class="tabak-ic"><img src="img/baklava.jpg" alt="" width="960" height="720"></span>
-              <span class="tabak-ad">Baklava</span>
-            </a>
+        <h1>Sofrada yer var, buyur.</h1>
+        <div class="sini" id="sini" role="group" aria-label="Dönen sini, sağ ve sol ok tuşlarıyla da döner">
+          <img class="sini-tepsi" src="img/sini.svg" alt="" width="400" height="400" draggable="false">
+          <div id="sini-tabaklar"></div>
+          <div class="sini-dugmeler">
+            <button type="button" id="sini-geri" aria-label="Önceki yemek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" id="sini-ileri" aria-label="Sonraki yemek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
           </div>
         </div>
+        <div class="sini-bilgi" id="sini-bilgi"></div>
+        <p class="gizli" id="sini-durum" role="status"></p>
       </div>
     </section>
 
@@ -75,15 +47,13 @@
         <h2>Öne çıkan tarifler</h2>
         <a href="tarifler.html">Bütün tarifleri gör</a>
       </div>
-      <div class="kartlar kartlar--genis" id="one-cikanlar"></div>
+      <div class="one-cikanlar" id="one-cikanlar"></div>
     </section>
 
-    <!-- Kategoriler: kareli masa örtüsü üzerinde dört tabak -->
-    <section class="ortu">
-      <div class="kap">
-        <h2 class="ortu-baslik">Canın ne çekiyor?</h2>
-        <div class="kategoriler" id="kategoriler"></div>
-      </div>
+    <!-- Kategoriler: üzerine gelinen alan genişler ve fotoğrafını gösterir -->
+    <section>
+      <h2 class="kap kategori-baslik">Canın ne çekiyor?</h2>
+      <div class="kategoriler" id="kategoriler"></div>
     </section>
 
     <!-- Günün tarifi: tarihe göre her gün değişir -->
@@ -102,6 +72,7 @@
   <script src="js/tarifler-veri.js"></script>
   <script src="js/ortak.js"></script>
   <script src="js/animasyon.js"></script>
+  <script src="js/sini.js"></script>
   <script src="js/anasayfa.js"></script>
 </body>
 </html>

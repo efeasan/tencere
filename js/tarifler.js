@@ -44,7 +44,7 @@ function dugmeleriBoya() {
 
 function yenile() {
   dugmeleriBoya();
-  yumusakDegistir(kartlar, filtrele);
+  filtrele();
   // Seçimi adrese yaz: tarife girip geri dönünce filtre korunur
   const yeni = new URLSearchParams();
   if (secilenKategori !== "hepsi") yeni.set("kategori", secilenKategori);
@@ -77,4 +77,3 @@ document.querySelector("#temizle").addEventListener("click", () => {
 
 dugmeleriBoya();
 filtrele();
-kaydirincaBelir("#liste .kart:not([hidden])");

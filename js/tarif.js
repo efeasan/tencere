@@ -42,7 +42,6 @@ function tarifiGoster() {
   porsiyonuKur();
   favoriyiKur();
   sec("tarif").hidden = false;
-  kaydirincaBelir("#benzerler .kart");
 }
 
 /* ---------- Porsiyon hesabı ---------- */

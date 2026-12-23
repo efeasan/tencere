@@ -57,27 +57,17 @@ function sureYaz(dakika) {
 const KALP_SVG =
   '<svg class="kalp-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.3 2.5 8.6 2.5 5.8 4.7 3.7 7.4 3.7c1.8 0 3.5 1 4.6 2.6 1.1-1.6 2.8-2.6 4.6-2.6 2.7 0 4.9 2.1 4.9 4.9 0 3.7-3 7-9.5 11.9z"/></svg>';
 
-// Yuvarlak tabak içinde fotoğraf
-function tabakHTML(tarif) {
-  return `
-    <span class="tabak" style="--odak:${tarif.odak};--yakin:${tarif.yakin}">
-      <span class="tabak-ic"><img src="img/${tarif.id}.jpg" alt="" width="960" height="720" loading="lazy"></span>
-    </span>`;
-}
-
 /* ---------- Tarif kartı ---------- */
 function kartHTML(tarif) {
   const favoride = favorileriOku().includes(tarif.id);
   return `
-    <article class="kart altlik-${tarif.kategori}" data-id="${tarif.id}">
-      <div class="kart-ic">
-        <a class="kart-bag" href="tarif.html?id=${tarif.id}">
-          ${tabakHTML(tarif)}
-          <h3>${tarif.ad}</h3>
-          <p class="kart-bilgi">${sureYaz(tarif.hazirlik + tarif.pisirme)}, ${tarif.zorluk.toLocaleLowerCase("tr")}</p>
-        </a>
-        <button class="kalp" type="button" aria-pressed="${favoride}" aria-label="${tarif.ad}, favorilere ekle">${KALP_SVG}</button>
-      </div>
+    <article class="kart" data-id="${tarif.id}">
+      <a class="kart-bag" href="tarif.html?id=${tarif.id}">
+        <span class="kart-foto"><img src="img/orta/${tarif.id}.jpg" alt="" width="1120" height="840" loading="lazy"></span>
+        <h3>${tarif.ad}</h3>
+        <p class="kart-bilgi">${sureYaz(tarif.hazirlik + tarif.pisirme)}, ${tarif.zorluk.toLocaleLowerCase("tr")}</p>
+      </a>
+      <button class="kalp" type="button" aria-pressed="${favoride}" aria-label="${tarif.ad}, favorilere ekle">${KALP_SVG}</button>
     </article>`;
 }
 

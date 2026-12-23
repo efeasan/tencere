@@ -2,9 +2,9 @@
    TARİF VERİLERİ
    Sitedeki bütün tarifler bu dosyadaki TARIFLER dizisinde durur.
    Yeni tarif eklemek için dizinin sonuna aynı yapıda bir nesne yaz
-   ve fotoğrafını img klasörüne "id.jpg" adıyla koy.
+   ve fotoğrafını "id.jpg" adıyla img ve img/orta klasörlerine koy.
 
-   yakin : yuvarlak tabakta fotoğraf kaç kat yakınlaştırılsın
+   yakin : sinideki yuvarlak tabakta fotoğraf kaç kat yakınlaştırılsın
    odak  : yakınlaştırma fotoğrafın hangi noktasına doğru olsun (yatay dikey)
 ------------------------------------------------------------------- */
 
