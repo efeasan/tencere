@@ -4,18 +4,19 @@
    kadar döndüğünü tabak sayısıyla tutar: 0 = ilk tabak seçili,
    1 = ikinci tabak, 1.5 = ikinci ile üçüncünün tam ortası.
    Yemek eklemek için bu listeye id, zemin rengi ve malzemelerini yaz.
+   acik: zemin açık renkse true yaz, üstündeki yazı ve düğmeler koyulaşır.
    sus: sininin çevresindeki süs fotoğrafları, [malzeme, yer, eğim].
    Yerler css/style.css içinde (.sus--...). En fazla 5 tane yaz;
    telefonda yalnızca ilk ikisi görünür.
 ------------------------------------------------------------------- */
 const SINIDEKILER = [
-  { id: "lahmacun",      zemin: "#FCE2D4", sus: [["domates", "sag-kenar", -12], ["maydanoz", "sol-alt", -38], ["limon", "sag-ust", 10], ["pul-biber", "sol-ust", 0], ["sogan", "sol-kenar", 14]] },
-  { id: "yaprak-sarma",  zemin: "#F3ECC4", sus: [["asma-yapragi", "sag-kenar", -24], ["limon", "sol-alt", 0], ["asma-yapragi", "sol-kenar", 58], ["sogan", "sag-ust", 20]] },
-  { id: "baklava",       zemin: "#FCE5AC", sus: [["limon", "sag-kenar", 0], ["limon", "sol-alt", 40]] },
-  { id: "ezogelin",      zemin: "#FEE2C4", sus: [["sogan", "sag-kenar", -8], ["pul-biber", "sol-alt", 20], ["sarimsak", "sag-ust", 0], ["limon", "sol-kenar", 0]] },
-  { id: "biber-dolmasi", zemin: "#F6E4B2", sus: [["yesil-biber", "sag-kenar", -62], ["domates", "sol-alt", 0], ["maydanoz", "sag-ust", 32], ["yesil-biber", "sol-kenar", 34], ["sogan", "sol-ust", -10]] },
-  { id: "sigara-boregi", zemin: "#F9E5C4", sus: [["maydanoz", "sag-kenar", -28], ["maydanoz", "sol-alt", 52]] },
-  { id: "imam-bayildi",  zemin: "#FBE0D6", sus: [["domates", "sag-kenar", 30], ["sarimsak", "sol-alt", 12], ["sogan", "sag-ust", 24], ["maydanoz", "sol-kenar", 24]] }
+  { id: "lahmacun",      zemin: "#B92D1A", sus: [["domates", "sag-kenar", -12], ["maydanoz", "sol-alt", -38], ["limon", "sag-ust", 10], ["pul-biber", "sol-ust", 0], ["sogan", "sol-kenar", 14]] },
+  { id: "yaprak-sarma",  zemin: "#5E6B25", sus: [["asma-yapragi", "sag-kenar", -24], ["limon", "sol-alt", 0], ["asma-yapragi", "sol-kenar", 58], ["sogan", "sag-ust", 20]] },
+  { id: "baklava",       zemin: "#F8C944", acik: true, sus: [["limon", "sag-kenar", 0], ["limon", "sol-alt", 40]] },
+  { id: "ezogelin",      zemin: "#EA8636", acik: true, sus: [["sogan", "sag-kenar", -8], ["pul-biber", "sol-alt", 20], ["sarimsak", "sag-ust", 0], ["limon", "sol-kenar", 0]] },
+  { id: "biber-dolmasi", zemin: "#35683A", sus: [["yesil-biber", "sag-kenar", -62], ["domates", "sol-alt", 0], ["maydanoz", "sag-ust", 32], ["yesil-biber", "sol-kenar", 34], ["sogan", "sol-ust", -10]] },
+  { id: "sigara-boregi", zemin: "#8F4E1F", sus: [["maydanoz", "sag-kenar", -28], ["maydanoz", "sol-alt", 52]] },
+  { id: "imam-bayildi",  zemin: "#6E2A4A", sus: [["domates", "sag-kenar", 30], ["sarimsak", "sol-alt", 12], ["sogan", "sag-ust", 24], ["maydanoz", "sol-kenar", 24]] }
 ];
 
 const ADET = SINIDEKILER.length;
@@ -23,9 +24,11 @@ const ADIM = 360 / ADET;       // İki tabak arasındaki açı
 const UZAKLIK = 36;            // Tabağın sini ortasına uzaklığı (sini eninin yüzdesi)
 const TABAK_ENI = 22.5;        // Tabağın eni (sini eninin yüzdesi, CSS'teki .sini-tabak ile aynı)
 const BUYUME = 0.6;            // Seçilen tabak bu oranda büyür
+const DESEN_PAYI = 0.12;       // Zemindeki desen sininin dönüşünün bu kadarını yapar
 
 const sini = document.querySelector("#sini");
 const tepsi = sini.querySelector(".sini-tepsi");
+const desen = document.querySelector("#giris-desen");
 const bilgi = document.querySelector("#sini-bilgi");
 const durumYazisi = document.querySelector("#sini-durum");
 const darEkran = matchMedia("(max-width: 860px)");
@@ -89,6 +92,7 @@ function suslariCiz() {
 function ciz() {
   suslariCiz();
   tepsi.style.transform = `rotate(${donus.konum * ADIM}deg)`;
+  desen.style.transform = `translate(-50%, -50%) rotate(${donus.konum * ADIM * DESEN_PAYI}deg)`;
 
   tabaklar.forEach((tabak, i) => {
     // Seçim noktasına kaç tabak uzakta? (-ADET/2 ile ADET/2 arası)
@@ -109,7 +113,8 @@ function sec(yeniHedef) {
   const secili = sira(hedef);
   tabaklar.forEach((tabak, i) => { tabak.tabIndex = i === secili ? 0 : -1; });
   yazilar.forEach((yazi, i) => yazi.classList.toggle("secili", i === secili));
-  document.documentElement.style.setProperty("--zemin", SINIDEKILER[secili].zemin);
+  document.body.style.setProperty("--zemin", SINIDEKILER[secili].zemin);
+  document.body.classList.toggle("zemin-acik", !!SINIDEKILER[secili].acik);
 }
 
 // Siniyi istenen tabağa götürür
@@ -130,6 +135,7 @@ document.querySelector("#sini-ileri").addEventListener("click", () => git(hedef 
 
 document.addEventListener("keydown", (olay) => {
   const yon = { ArrowRight: 1, ArrowLeft: -1 }[olay.key];
+  if (olay.target.closest("#giris-ara, dialog")) return; // Arama kutusunda oklar imleci oynatır
   const yer = sini.getBoundingClientRect();
   const ekranda = yer.bottom > 0 && yer.top < innerHeight;
   if (!yon || !ekranda || olay.altKey || olay.ctrlKey || olay.metaKey || olay.shiftKey) return;

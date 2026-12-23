@@ -45,3 +45,50 @@ document.querySelector("#baska-sofra").addEventListener("click", () => {
   document.querySelector("#gunun-durum").textContent = `Yeni öneri: ${sofra.map((t) => t.ad).join(", ")}`;
   if (HAREKET) gsap.from(".ogun", { y: 18, duration: 0.45, stagger: 0.05, ease: "power2.out", clearProps: "transform" });
 });
+
+/* ---------- Girişteki arama kutusu ---------- */
+const GIRIS_SONUC = 4;         // Kutunun altında en çok bu kadar tarif görünür
+const girisAra = document.querySelector("#giris-ara");
+const girisKutu = document.querySelector("#giris-kutu");
+const girisSonuc = document.querySelector("#giris-sonuc");
+const girisListe = girisSonuc.querySelector(".ara-sonuclar");
+const girisSik = girisAra.querySelector(".ara-sik");
+
+girisSik.innerHTML = SIK_ARANANLAR.slice(0, 4).map((ad) => `<button type="button">${ad}</button>`).join("");
+
+function girisAramasi() {
+  const yazi = girisKutu.value.trim();
+  girisSonuc.hidden = !yazi;
+  if (yazi) sonuclariYaz(yazi, GIRIS_SONUC, {
+    durum: girisSonuc.querySelector(".ara-durum"),
+    sonuclar: girisListe,
+    hepsi: girisSonuc.querySelector(".dugme")
+  });
+}
+
+girisKutu.addEventListener("input", girisAramasi);
+girisKutu.addEventListener("focus", girisAramasi); // Kapanan sonuçlar kutuya dönünce yine açılır
+girisSik.addEventListener("click", (olay) => {
+  if (!olay.target.matches("button")) return;
+  girisKutu.value = olay.target.textContent;
+  girisAramasi();
+});
+girisAra.querySelector("form").addEventListener("submit", (olay) => {
+  if (girisKutu.value.trim()) return;
+  olay.preventDefault();
+  girisKutu.focus();
+});
+oklarlaGez(girisAra, girisKutu, girisListe);
+
+// Esc, dışarıya tıklama ya da klavyeyle dışarı çıkma sonuçları kapatır
+girisAra.addEventListener("keydown", (olay) => {
+  if (olay.key !== "Escape" || girisSonuc.hidden) return;
+  olay.preventDefault();       // Yazılan silinmesin, yalnızca sonuçlar kapansın
+  girisKutu.focus();
+  girisSonuc.hidden = true;
+});
+for (const tur of ["pointerdown", "focusin"]) {
+  document.addEventListener(tur, (olay) => {
+    if (!girisAra.contains(olay.target)) girisSonuc.hidden = true;
+  });
+}

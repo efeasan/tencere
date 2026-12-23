@@ -28,8 +28,23 @@
   <main id="icerik">
     <!-- Giriş alanı: dönen sini. Tabakları ve yazıları js/sini.js doldurur -->
     <section class="giris">
+      <div class="giris-zemin" aria-hidden="true"><div class="giris-desen" id="giris-desen"></div></div>
       <div class="kap giris-ic">
         <h1>Sofrada yer var, buyur.</h1>
+        <!-- Arama kutusu: yazdıkça sonuçlar altında açılır (js/anasayfa.js) -->
+        <div class="giris-ara" id="giris-ara">
+          <form class="ara-form" action="tarifler.html" role="search">
+            <label class="gizli" for="giris-kutu">Yemek ya da malzeme ara</label>
+            <input id="giris-kutu" name="ara" type="search" placeholder="Yemek ya da malzeme yaz" autocomplete="off" enterkeyhint="search">
+            <button type="submit" aria-label="Ara"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+          </form>
+          <div class="giris-sonuc" id="giris-sonuc" hidden>
+            <p class="ara-durum" role="status"></p>
+            <div class="ara-sonuclar"></div>
+            <a class="dugme" href="tarifler.html" hidden></a>
+          </div>
+          <div class="ara-sik" role="group" aria-label="Sık aranan malzemeler"></div>
+        </div>
         <div class="sini" id="sini" role="group" aria-label="Dönen sini, sağ ve sol ok tuşlarıyla da döner">
           <div class="sini-suslar" id="sini-suslar" aria-hidden="true"></div>
           <img class="sini-tepsi" src="img/sini.svg" alt="" width="400" height="400" draggable="false">

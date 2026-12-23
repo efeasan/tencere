@@ -3,6 +3,7 @@
    Üst menüdeki "Yemek ara" düğmesiyle her sayfada açılır.
    <dialog> kullanıldığı için Esc ile kapanır ve klavye odağı dışarı kaçmaz.
    Aramanın kendisi (tarifAra) js/ortak.js dosyasında.
+   sonuclariYaz ve oklarlaGez'i ana sayfadaki arama kutusu da kullanır.
 ------------------------------------------------------------------- */
 
 const EN_COK_SONUC = 12;
@@ -51,19 +52,40 @@ function sonucHTML({ tarif, malzemeler }) {
     </a>`;
 }
 
+// Yazıyı arar; sayıyı durum'a, ilk enCok tarifi sonuclar'a, gerisinin bağlantısını hepsi'ne yazar
+function sonuclariYaz(yazi, enCok, { durum, sonuclar, hepsi }) {
+  const bulunan = tarifAra(yazi);
+  durum.textContent = bulunan.length
+    ? `${bulunan.length} tarif bulundu`
+    : `"${yazi}" için tarif bulunamadı. Daha kısa yaz ya da bir malzeme adı dene.`;
+  sonuclar.innerHTML = bulunan.slice(0, enCok).map(sonucHTML).join("");
+  hepsi.hidden = bulunan.length <= enCok;
+  hepsi.textContent = `${bulunan.length} tarifin hepsini gör`;
+  hepsi.href = `tarifler.html?ara=${encodeURIComponent(yazi)}`;
+}
+
+// Yukarı ve aşağı oklar kutu ile sonuçlar arasında gezdirir
+function oklarlaGez(alan, kutu, sonuclar) {
+  alan.addEventListener("keydown", (olay) => {
+    if (olay.key !== "ArrowDown" && olay.key !== "ArrowUp") return;
+    const duraklar = [kutu, ...sonuclar.children];
+    const simdiki = duraklar.indexOf(document.activeElement);
+    if (simdiki === -1) return;
+    olay.preventDefault();
+    duraklar[Math.min(Math.max(simdiki + (olay.key === "ArrowDown" ? 1 : -1), 0), duraklar.length - 1)].focus();
+  });
+}
+
 function aramayiGoster() {
   const yazi = araKutu.value.trim();
-  // Kutu boşken bugünün sofrası durur, ekran boş kalmaz
-  const bulunan = yazi ? tarifAra(yazi) : gununSofrasi().map((tarif) => ({ tarif, malzemeler: [] }));
-
-  if (!yazi) araDurum.textContent = "Karar veremediysen bugünün sofrası";
-  else if (bulunan.length) araDurum.textContent = `${bulunan.length} tarif bulundu`;
-  else araDurum.textContent = `"${yazi}" için tarif bulunamadı. Daha kısa yaz ya da yukarıdaki malzemelerden birini seç.`;
-
-  araSonuclar.innerHTML = bulunan.slice(0, EN_COK_SONUC).map(sonucHTML).join("");
-  araHepsi.hidden = bulunan.length <= EN_COK_SONUC;
-  araHepsi.textContent = `${bulunan.length} tarifin hepsini gör`;
-  araHepsi.href = `tarifler.html?ara=${encodeURIComponent(yazi)}`;
+  if (yazi) {
+    sonuclariYaz(yazi, EN_COK_SONUC, { durum: araDurum, sonuclar: araSonuclar, hepsi: araHepsi });
+  } else {
+    // Kutu boşken bugünün sofrası durur, ekran boş kalmaz
+    araDurum.textContent = "Karar veremediysen bugünün sofrası";
+    araSonuclar.innerHTML = gununSofrasi().map((tarif) => sonucHTML({ tarif, malzemeler: [] })).join("");
+    araHepsi.hidden = true;
+  }
   araEkran.scrollTop = 0;
 }
 
@@ -77,23 +99,15 @@ document.querySelector(".ara-kapat").addEventListener("click", () => araEkran.cl
 
 araKutu.addEventListener("input", aramayiGoster);
 
-document.querySelector(".ara-sik").addEventListener("click", (olay) => {
+araEkran.querySelector(".ara-sik").addEventListener("click", (olay) => {
   if (!olay.target.matches("button")) return;
   araKutu.value = olay.target.textContent;
   aramayiGoster();
 });
 
 // Enter: Tarifler sayfasında bütün sonuçları açar. Kutu boşsa bir şey yapma
-document.querySelector(".ara-form").addEventListener("submit", (olay) => {
+araEkran.querySelector(".ara-form").addEventListener("submit", (olay) => {
   if (!araKutu.value.trim()) olay.preventDefault();
 });
 
-// Yukarı ve aşağı oklar kutu ile sonuçlar arasında gezdirir
-araEkran.addEventListener("keydown", (olay) => {
-  if (olay.key !== "ArrowDown" && olay.key !== "ArrowUp") return;
-  const duraklar = [araKutu, ...araSonuclar.children];
-  const simdiki = duraklar.indexOf(document.activeElement);
-  if (simdiki === -1) return;
-  olay.preventDefault();
-  duraklar[Math.min(Math.max(simdiki + (olay.key === "ArrowDown" ? 1 : -1), 0), duraklar.length - 1)].focus();
-});
+oklarlaGez(araEkran, araKutu, araSonuclar);
