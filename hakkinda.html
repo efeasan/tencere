@@ -27,8 +27,9 @@
   <main id="icerik">
     <div class="kap sayfa hakkinda">
       <section class="hakkinda-bas">
+        <img class="sus-sabit sus-sabit--hakkinda" src="img/sus/domates.webp" alt="" width="689" height="720">
         <h1>Tarif kısa olsun, sofra kalabalık</h1>
-        <p class="tarif-ozet">Sofra, Türk mutfağından on altı tarifi bir araya getiren bir web tasarımı dersi ödevidir.</p>
+        <p class="tarif-ozet">Sofra, Türk mutfağından <span id="tarif-sayisi">163</span> tarifi bir araya getiren bir web tasarımı dersi ödevidir.</p>
       </section>
 
       <div class="iki-sutun">
@@ -47,8 +48,11 @@
 
       <section id="kaynaklar" class="kaynaklar">
         <h2>Fotoğraf kaynakları</h2>
-        <p>Fotoğraflar Wikimedia Commons ve Flickr'dan alındı. Boyutları küçültüldü, kenarları kırpıldı, bazılarının ışık ve renkleri hafifçe birbirine yaklaştırıldı.</p>
+        <p>Yemek fotoğrafları Wikimedia Commons ve Flickr'dan alındı. Boyutları küçültüldü, kenarları kırpıldı, bazılarının ışık ve renkleri hafifçe birbirine yaklaştırıldı.</p>
         <ul id="kaynak-listesi"></ul>
+        <h3>Süs fotoğrafları</h3>
+        <p>Sayfalardaki malzeme fotoğrafları Unsplash ve Wikimedia Commons'tan alındı, küçültülüp WebP biçimine çevrildi.</p>
+        <ul id="sus-listesi"></ul>
       </section>
     </div>
   </main>
@@ -63,6 +67,7 @@
   <script src="js/tarifler-veri.js"></script>
   <script src="js/ortak.js"></script>
   <script src="js/animasyon.js"></script>
+  <script src="js/sus-veri.js"></script>
   <script src="js/hakkinda.js"></script>
 </body>
 </html>

@@ -3,16 +3,19 @@
    Tabaklar sininin kenarına eşit açılarla dizilir. "konum" sininin ne
    kadar döndüğünü tabak sayısıyla tutar: 0 = ilk tabak seçili,
    1 = ikinci tabak, 1.5 = ikinci ile üçüncünün tam ortası.
-   Yemek eklemek için bu listeye id ve zemin rengi yazman yeterli.
+   Yemek eklemek için bu listeye id, zemin rengi ve malzemelerini yaz.
+   sus: sininin çevresindeki süs fotoğrafları, [malzeme, yer, eğim].
+   Yerler css/style.css içinde (.sus--...). En fazla 5 tane yaz;
+   telefonda yalnızca ilk ikisi görünür.
 ------------------------------------------------------------------- */
 const SINIDEKILER = [
-  { id: "lahmacun",      zemin: "#FCE2D4" },
-  { id: "yaprak-sarma",  zemin: "#F3ECC4" },
-  { id: "baklava",       zemin: "#FCE5AC" },
-  { id: "ezogelin",      zemin: "#FEE2C4" },
-  { id: "biber-dolmasi", zemin: "#F6E4B2" },
-  { id: "sigara-boregi", zemin: "#F9E5C4" },
-  { id: "imam-bayildi",  zemin: "#FBE0D6" }
+  { id: "lahmacun",      zemin: "#FCE2D4", sus: [["domates", "sag-kenar", -12], ["maydanoz", "sol-alt", -38], ["limon", "sag-ust", 10], ["pul-biber", "sol-ust", 0], ["sogan", "sol-kenar", 14]] },
+  { id: "yaprak-sarma",  zemin: "#F3ECC4", sus: [["asma-yapragi", "sag-kenar", -24], ["limon", "sol-alt", 0], ["asma-yapragi", "sol-kenar", 58], ["sogan", "sag-ust", 20]] },
+  { id: "baklava",       zemin: "#FCE5AC", sus: [["limon", "sag-kenar", 0], ["limon", "sol-alt", 40]] },
+  { id: "ezogelin",      zemin: "#FEE2C4", sus: [["sogan", "sag-kenar", -8], ["pul-biber", "sol-alt", 20], ["sarimsak", "sag-ust", 0], ["limon", "sol-kenar", 0]] },
+  { id: "biber-dolmasi", zemin: "#F6E4B2", sus: [["yesil-biber", "sag-kenar", -62], ["domates", "sol-alt", 0], ["maydanoz", "sag-ust", 32], ["yesil-biber", "sol-kenar", 34], ["sogan", "sol-ust", -10]] },
+  { id: "sigara-boregi", zemin: "#F9E5C4", sus: [["maydanoz", "sag-kenar", -28], ["maydanoz", "sol-alt", 52]] },
+  { id: "imam-bayildi",  zemin: "#FBE0D6", sus: [["domates", "sag-kenar", 30], ["sarimsak", "sol-alt", 12], ["sogan", "sag-ust", 24], ["maydanoz", "sol-kenar", 24]] }
 ];
 
 const ADET = SINIDEKILER.length;
@@ -52,6 +55,12 @@ bilgi.innerHTML = SINIDEKILER.map(({ id }) => {
     </div>`;
 }).join("");
 
+// Her yemeğin malzemeleri ayrı bir katmandadır, yalnızca seçilen yemeğinki görünür
+document.querySelector("#sini-suslar").innerHTML = SINIDEKILER.map(({ sus }) => `
+  <div class="sus-katman">${sus.map(([malzeme, yer, egim]) =>
+    `<img class="sus sus--${yer}" src="img/sus/${malzeme}.webp" alt="" width="720" height="720" draggable="false" data-egim="${egim}">`).join("")}</div>`).join("");
+
+const katmanlar = [...sini.querySelectorAll(".sus-katman")];
 const tabaklar = [...sini.querySelectorAll(".sini-tabak")];
 const yazilar = [...bilgi.children];
 
@@ -61,7 +70,24 @@ const sira = (n) => ((n % ADET) + ADET) % ADET;
 // Seçilen tabağın durduğu yer: geniş ekranda solda (yazının yanı), dar ekranda altta (yazının üstü)
 const secimAcisi = () => (darEkran.matches ? 90 : 180);
 
+// Malzemeler siniyle aynı yöne hafifçe kayıp döner. Sini durunca onlar da durur.
+function suslariCiz() {
+  katmanlar.forEach((katman, i) => {
+    const uzak = sira(i - donus.konum + ADET / 2) - ADET / 2;
+    const gorunurluk = Math.min(1, Math.max(0, 1.5 - 2 * Math.abs(uzak)));
+    katman.style.opacity = gorunurluk;
+    katman.style.visibility = gorunurluk ? "visible" : "hidden";
+    if (!gorunurluk) return;
+    for (const sus of katman.children) {
+      // Sini ortasına göre sağdakiler aşağı, soldakiler yukarı kayar (saat yönü)
+      const yon = sus.className.includes("--sag") ? 1 : -1;
+      sus.style.transform = `translateY(${-uzak * yon * 70}px) rotate(${sus.dataset.egim - uzak * 26}deg)`;
+    }
+  });
+}
+
 function ciz() {
+  suslariCiz();
   tepsi.style.transform = `rotate(${donus.konum * ADIM}deg)`;
 
   tabaklar.forEach((tabak, i) => {

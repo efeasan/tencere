@@ -20,7 +20,8 @@ function tarifiGoster() {
   sec("ad").textContent = tarif.ad;
   sec("ozet").textContent = tarif.ozet;
   sec("hazirlik").textContent = sureYaz(tarif.hazirlik);
-  sec("pisirme").textContent = sureYaz(tarif.pisirme);
+  // Cacık, kısır, ayran gibi ocağa girmeyenlerde süre yerine "Yok" yazar
+  sec("pisirme").textContent = tarif.pisirme ? sureYaz(tarif.pisirme) : "Yok";
   sec("zorluk").textContent = tarif.zorluk;
   sec("ipucu").textContent = tarif.ipucu;
 
@@ -31,12 +32,15 @@ function tarifiGoster() {
       <span class="adim-yazi">${adim}</span>
     </label></li>`).join("");
 
-  // Önce aynı kategoriden olmayanlar: çorbanın yanına çorba önermeyelim
+  // Aynı kategoriden olmayan üç tarif: çorbanın yanına çorba önermeyelim
   const sira = TARIFLER.indexOf(tarif);
-  const digerleri = [...TARIFLER.slice(sira + 1), ...TARIFLER.slice(0, sira)];
-  const oneriler = KATEGORILER
-    .filter((k) => k.id !== tarif.kategori)
-    .map((k) => digerleri.find((t) => t.kategori === k.id));
+  // Her tarifte farklı kategoriler gelsin diye listeyi tarifin sırası kadar kaydır
+  const baska = KATEGORILER.filter((k) => k.id !== tarif.kategori);
+  const oneriler = [0, 3, 6].map((ek) => {
+    const kategori = baska[(sira + ek) % baska.length];
+    const adaylar = TARIFLER.filter((t) => t.kategori === kategori.id);
+    return adaylar[sira % adaylar.length];
+  });
   sec("benzerler").innerHTML = oneriler.map(kartHTML).join("");
 
   porsiyonuKur();

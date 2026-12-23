@@ -30,6 +30,7 @@
       <div class="kap giris-ic">
         <h1>Sofrada yer var, buyur.</h1>
         <div class="sini" id="sini" role="group" aria-label="Dönen sini, sağ ve sol ok tuşlarıyla da döner">
+          <div class="sini-suslar" id="sini-suslar" aria-hidden="true"></div>
           <img class="sini-tepsi" src="img/sini.svg" alt="" width="400" height="400" draggable="false">
           <div id="sini-tabaklar"></div>
           <div class="sini-dugmeler">
@@ -51,13 +52,15 @@
     </section>
 
     <!-- Kategoriler: üzerine gelinen alan genişler ve fotoğrafını gösterir -->
-    <section>
+    <section class="kategori-bolumu">
+      <img class="sus-sabit sus-sabit--kategori" src="img/sus/pul-biber.webp" alt="" width="720" height="619" loading="lazy">
       <h2 class="kap kategori-baslik">Canın ne çekiyor?</h2>
       <div class="kategoriler" id="kategoriler"></div>
     </section>
 
     <!-- Günün tarifi: tarihe göre her gün değişir -->
     <section class="gunun">
+      <img class="sus-sabit sus-sabit--gunun" src="img/sus/sarimsak.webp" alt="" width="682" height="720" loading="lazy">
       <div class="kap gunun-ic" id="gunun-tarifi"></div>
     </section>
   </main>

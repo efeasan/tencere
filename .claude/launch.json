@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "sofra", "runtimeExecutable": "npx", "runtimeArgs": ["--no-install", "http-server", "-p", "8123", "-c-1"], "port": 8123 }
+  ]
+}

@@ -54,6 +54,12 @@
   --altlik-ana-yemek: #F5BFA9;
   --altlik-kahvalti: #D9DEA2;
   --altlik-tatli: #F1D3B4;
+  --altlik-kebap: #EFB49A;
+  --altlik-sebze: #CBD79B;
+  --altlik-pilav: #F6E3A6;
+  --altlik-hamur-isi: #EFCF9C;
+  --altlik-meze: #E3DDAE;
+  --altlik-icecek: #E6CDBB;
 
   --baslik: "Calistoga", Georgia, serif;
   --metin: "Onest", system-ui, sans-serif;
@@ -180,6 +186,12 @@ button { cursor: pointer; }
 .altlik-ana-yemek { --altlik: var(--altlik-ana-yemek); }
 .altlik-kahvalti { --altlik: var(--altlik-kahvalti); }
 .altlik-tatli { --altlik: var(--altlik-tatli); }
+.altlik-kebap { --altlik: var(--altlik-kebap); }
+.altlik-sebze { --altlik: var(--altlik-sebze); }
+.altlik-pilav { --altlik: var(--altlik-pilav); }
+.altlik-hamur-isi { --altlik: var(--altlik-hamur-isi); }
+.altlik-meze { --altlik: var(--altlik-meze); }
+.altlik-icecek { --altlik: var(--altlik-icecek); }
 
 .kalp-ikon { width: 24px; height: 24px; fill: transparent; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; overflow: visible; }
 [aria-pressed="true"] > .kalp-ikon { fill: currentColor; }
@@ -191,7 +203,7 @@ button { cursor: pointer; }
 .kalp:hover { background: var(--krem); }
 
 /* ---------- 5. Ana sayfa ---------- */
-.giris { overflow: clip; }
+.giris { overflow-x: clip; }  /* Süsler yandan kesilir, alttan kesilmez */
 .giris-ic {
   position: relative;
   display: grid; grid-template-columns: 1fr 1.2fr; grid-template-rows: 1fr auto auto 1fr;
@@ -207,6 +219,33 @@ button { cursor: pointer; }
 }
 .sini.surukleniyor { cursor: grabbing; }
 .sini-tepsi { width: 100%; }
+
+/* Süs malzemeleri: sininin arkasında durur. --boy sini eninin yüzdesidir */
+.sini { isolation: isolate; --bosluk: max(20px, (100vw - 1180px) / 2); }  /* Sininin sağı ile ekran kenarı arası */
+.sini-suslar { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.sus-katman { position: absolute; inset: 0; }
+.sus {
+  position: absolute; width: calc(var(--boy) * var(--olcek, 1)); height: auto; aspect-ratio: 1; object-fit: contain;
+  filter: drop-shadow(0 9px 9px rgb(58 33 24 / .22));
+}
+.sus[src*="maydanoz"] { --olcek: 1.5; }  /* İnce uzun olduğu için küçük kalıyor */
+.sus[src*="sarimsak"] { --olcek: .85; }
+.sus--sag-kenar { --boy: 36%; top: 56%; left: calc(100% + var(--bosluk) - 24%); }   /* Ekranın sağından taşar */
+.sus--sol-kenar { --boy: 25%; bottom: -7%; right: calc(100vw - var(--bosluk) - min(16vh, var(--bosluk) - 10px)); }  /* Ekranın solundan taşar, yazı sütununa girmez */
+.sus--sag-ust { --boy: 23%; top: -3%; right: -3%; }
+.sus--sol-alt { --boy: 21%; bottom: -3%; left: -2%; }
+.sus--sol-ust { --boy: 17%; top: -1%; left: 0; }
+
+/* Diğer bölümlerdeki tek ve hareketsiz süsler */
+.sus-sabit { position: absolute; z-index: -1; pointer-events: none; filter: drop-shadow(0 9px 9px rgb(58 33 24 / .22)); }
+.kategori-bolumu, .gunun, .hakkinda-bas { position: relative; isolation: isolate; }
+.gunun { overflow: clip; }
+.kategori-bolumu { overflow-x: clip; }
+.sus-sabit--kategori { width: 210px; right: -40px; top: -60px; }
+.sus-sabit--gunun { width: clamp(120px, 16vw, 230px); right: -70px; bottom: -80px; }
+.sus-sabit--hakkinda { width: clamp(150px, 20vw, 250px); right: 0; top: 0; }
+.kaynaklar img.sus-kucuk { object-fit: contain; }
+.kaynaklar h3 { margin: 56px 0 14px; }
 /* Tabaklar ortada durur, js/sini.js her birini kenardaki yerine taşır */
 .sini-tabak { position: absolute; left: 38.75%; top: 38.75%; width: 22.5%; padding: 1.2%; cursor: inherit; }
 .sini-tabak:focus-visible { border-radius: 50%; }
@@ -245,9 +284,9 @@ button { cursor: pointer; }
 .one-cikanlar .kart:nth-child(6n + 1) img, .one-cikanlar .kart:nth-child(6n) img { position: absolute; inset: 0; }
 .one-cikanlar .kart:nth-child(6n + 1) h3, .one-cikanlar .kart:nth-child(6n) h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
 
-/* Kategoriler: yan yana dört renkli alan */
+/* Kategoriler: iki sırada beşer renkli alan */
 .kategori-baslik { margin-bottom: 32px; }
-.kategoriler { display: flex; height: clamp(340px, 34vw, 500px); }
+.kategori-sira { display: flex; height: clamp(230px, 22vw, 330px); }
 .kategori {
   position: relative; flex: 1 1 0; min-width: 0; overflow: hidden;
   background: var(--renk); color: var(--yazi, var(--kahve)); text-decoration: none;
@@ -258,14 +297,20 @@ button { cursor: pointer; }
 .kategori--ana-yemek { --renk: #C0301C; --yazi: #FFFDF8; }
 .kategori--kahvalti { --renk: #B4BC5E; }
 .kategori--tatli { --renk: #E58F4E; }
+.kategori--kebap { --renk: #8F2A1B; --yazi: #FFFDF8; }
+.kategori--sebze { --renk: #6F7F35; --yazi: #FFFDF8; }
+.kategori--pilav { --renk: #F4CE6B; }
+.kategori--hamur-isi { --renk: #D98A2B; }
+.kategori--meze { --renk: #7B2E3B; --yazi: #FFFDF8; }
+.kategori--icecek { --renk: #5B3527; --yazi: #FFFDF8; }
 /* Fotoğrafın eni sabit: alan genişlerken fotoğraf büyümez, yalnızca önü açılır */
 .kategori img {
-  position: absolute; left: 50%; top: 0; width: max(100%, 43vw); max-width: none; height: 100%;
+  position: absolute; left: 50%; top: 0; width: max(100%, 38vw); max-width: none; height: 100%;
   object-fit: cover; translate: -50% 0; opacity: 0; transition: opacity .35s;
 }
 .kategori-ad {
   position: absolute; left: 0; bottom: 0; padding: .7em 1.1em .8em .95em;
-  background: var(--renk); font: 400 clamp(1.125rem, 2.2vw, 2.625rem)/1.1 var(--baslik); white-space: nowrap;
+  background: var(--renk); font: 400 clamp(1.0625rem, 1.75vw, 2rem)/1.1 var(--baslik); white-space: nowrap;
 }
 .kategori:focus-visible { outline-offset: -6px; outline-color: var(--kahve); border-radius: 0; flex-grow: 2.2; }
 .kategori:focus-visible img { opacity: 1; }
@@ -373,11 +418,21 @@ button { cursor: pointer; }
 .kaynaklar img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
 .kaynaklar strong { display: block; font: 400 1.0625rem/1.25 var(--baslik); }
 
+/* Kenar boşluğu dar olunca soldaki süse yer kalmaz */
+@media (max-width: 1299px) { .sus--sol-kenar { display: none; } }
+@media (max-width: 1040px) { .sus-sabit--hakkinda { display: none; } }
+
 /* ---------- Küçük ekranlar ---------- */
 @media (max-width: 860px) {
   .giris-ic { display: block; padding-block: 18px 12px; }
   .giris h1 { margin-bottom: 14px; text-align: center; }
   .sini { width: min(100%, 520px, max(290px, 100svh - 120px)); margin-inline: auto; }
+  /* Telefonda iki süs yeter: biri sağ üstte, biri sol altta */
+  .sus:nth-child(n + 3) { display: none; }
+  .sus:nth-child(1) { --boy: 27%; inset: 6% -13% auto auto; }
+  .sus:nth-child(2) { --boy: 24%; inset: auto auto 0 -9%; }
+  .sus-sabit--kategori { width: 120px; right: -46px; top: -34px; }
+  .sus-sabit--gunun { width: 120px; right: -46px; bottom: -46px; }
   .sini-bilgi { margin-top: calc(4% + 22px); }
   .sini-yazi { text-align: center; }
   .sini-yazi h2 { font-size: clamp(2.125rem, 9.6vw, 3.5rem); }
@@ -389,9 +444,9 @@ button { cursor: pointer; }
   .gunun-yazi { padding-top: 0; }
   .arac { grid-template-columns: minmax(0, 1fr); }
   .malzemeler { position: static; }
-  /* Alt alta dört şerit: solda ad, sağda fotoğraf */
-  .kategoriler { display: block; height: auto; }
-  .kategori { display: block; height: 148px; }
+  /* Alt alta şeritler: solda ad, sağda fotoğraf */
+  .kategori-sira { display: block; height: auto; }
+  .kategori { display: block; height: 104px; }
   .kategori img { left: auto; right: 0; width: 52%; translate: none; opacity: 1; }
   .kategori-ad { top: 0; display: flex; align-items: center; width: 48%; padding: 0 12px 4px 20px; font-size: 1.5rem; white-space: normal; }
 }
@@ -417,6 +472,7 @@ button { cursor: pointer; }
 @media (max-width: 350px) {
   .logo img { display: none; }
   .menu { gap: 11px; }
+  .sus-sabit--kategori { width: 96px; right: -52px; }
 }
 
 /* ---------- 9. Hareketi azalt ayarı ---------- */
