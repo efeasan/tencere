@@ -4,5 +4,6 @@ const HAREKET =
 
 function miktarlariCanlandir() {
   if (!HAREKET) return;
-  gsap.fromTo(".miktar", { y: -5, color: "#B3261E" }, { y: 0, color: "#1C1B1A", duration: 0.35, stagger: 0.015, ease: "power2.out", overwrite: true, clearProps: "all" });
+  const renkler = getComputedStyle(document.documentElement);
+  gsap.fromTo(".miktar", { y: -5, color: renkler.getPropertyValue("--kirmizi").trim() }, { y: 0, color: renkler.getPropertyValue("--yazi").trim(), duration: 0.35, stagger: 0.015, ease: "power2.out", overwrite: true, clearProps: "all" });
 }
