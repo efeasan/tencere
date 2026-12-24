@@ -3,54 +3,25 @@
    Tabaklar sininin kenarına eşit açılarla dizilir. "konum" sininin ne
    kadar döndüğünü tabak sayısıyla tutar: 0 = ilk tabak seçili,
    1 = ikinci tabak, 1.5 = ikinci ile üçüncünün tam ortası.
-   Sinideki yedi yemek her gün değişir. Hangileri olacağını ve zemin
-   renklerini js/ortak.js içindeki EV_YEMEKLERI listesi belirler.
+   Sinideki yedi yemek her gün değişir. Hangileri olacağını
+   js/ortak.js içindeki EV_YEMEKLERI listesi belirler.
 ------------------------------------------------------------------- */
-// acik: zemin açık renkse üstündeki yazı ve düğmeler koyulaşır
-const ZEMINLER = {
-  domates: { renk: "#B92D1A" },
-  kahve:   { renk: "#8F4E1F" },
-  zeytin:  { renk: "#5E6B25" },
-  yesil:   { renk: "#35683A" },
-  mor:     { renk: "#6E2A4A" },
-  safran:  { renk: "#F8C944", acik: true },
-  turuncu: { renk: "#EA8636", acik: true }
-};
-
 // Yazının üstündeki "Bugünün çorbası" satırı
 const GUNUN = {
   ana: "ana yemeği", corba: "çorbası", sebze: "sebze yemeği", kahvalti: "kahvaltısı",
   yan: "yan yemeği", hamur: "hamur işi", tatli: "tatlısı"
 };
 
-// Sininin çevresindeki süsler: yemeğin malzemelerinde hangileri geçiyorsa onlar, en çok 5 tane.
-// Sırayla şu yerlere konur (css/style.css, .sus--...). Telefonda yalnızca ilk ikisi görünür.
-const SUSLER = [
-  ["domates", /domates(?! salçası)/], ["yesil-biber", /yeşil biber/], ["limon", /limon/], ["sogan", /(kuru|kırmızı) soğan/],
-  ["maydanoz", /maydanoz/], ["sarimsak", /sarımsak/], ["pul-biber", /pul biber/]
-];
-const SUS_YERLERI = [["sag-kenar", -12], ["sol-alt", 24], ["sag-ust", 10], ["sol-kenar", 14], ["sol-ust", 0]]; // [yer, eğim]
-
-function suslerHTML(tarif) {
-  const malzemeler = tarif.malzemeler.map((m) => m.ad.toLocaleLowerCase("tr"));
-  return SUSLER.filter(([, desen]) => malzemeler.some((ad) => desen.test(ad))).slice(0, SUS_YERLERI.length).map(([ad], i) => {
-    const [yer, egim] = SUS_YERLERI[i];
-    return `<img class="sus sus--${yer}" src="img/sus/${ad}.webp" alt="" width="720" height="720" draggable="false" data-egim="${egim}">`;
-  }).join("");
-}
-
-const SINIDEKILER = gununSinisi(); // [{ grup, tarif, renk }, ...]
+const SINIDEKILER = gununSinisi(); // [{ grup, tarif }, ...]
 
 const ADET = SINIDEKILER.length;
 const ADIM = 360 / ADET;       // İki tabak arasındaki açı
 const UZAKLIK = 36;            // Tabağın sini ortasına uzaklığı (sini eninin yüzdesi)
 const TABAK_ENI = 22.5;        // Tabağın eni (sini eninin yüzdesi, CSS'teki .sini-tabak ile aynı)
 const BUYUME = 0.6;            // Seçilen tabak bu oranda büyür
-const DESEN_PAYI = 0.12;       // Zemindeki desen sininin dönüşünün bu kadarını yapar
 
 const sini = document.querySelector("#sini");
 const tepsi = sini.querySelector(".sini-tepsi");
-const desen = document.querySelector("#giris-desen");
 const bilgi = document.querySelector("#sini-bilgi");
 const durumYazisi = document.querySelector("#sini-durum");
 const darEkran = matchMedia("(max-width: 860px)");
@@ -75,11 +46,6 @@ bilgi.innerHTML = SINIDEKILER.map(({ grup, tarif: t }) => `
       <a class="dugme" href="tarif.html?id=${t.id}">Tarife git</a>
     </div>`).join("");
 
-// Her yemeğin malzemeleri ayrı bir katmandadır, yalnızca seçilen yemeğinki görünür
-document.querySelector("#sini-suslar").innerHTML = SINIDEKILER.map(({ tarif }) =>
-  `<div class="sus-katman">${suslerHTML(tarif)}</div>`).join("");
-
-const katmanlar = [...sini.querySelectorAll(".sus-katman")];
 const tabaklar = [...sini.querySelectorAll(".sini-tabak")];
 const yazilar = [...bilgi.children];
 
@@ -89,26 +55,8 @@ const sira = (n) => ((n % ADET) + ADET) % ADET;
 // Seçilen tabağın durduğu yer: geniş ekranda solda (yazının yanı), dar ekranda altta (yazının üstü)
 const secimAcisi = () => (darEkran.matches ? 90 : 180);
 
-// Malzemeler siniyle aynı yöne hafifçe kayıp döner. Sini durunca onlar da durur.
-function suslariCiz() {
-  katmanlar.forEach((katman, i) => {
-    const uzak = sira(i - donus.konum + ADET / 2) - ADET / 2;
-    const gorunurluk = Math.min(1, Math.max(0, 1.5 - 2 * Math.abs(uzak)));
-    katman.style.opacity = gorunurluk;
-    katman.style.visibility = gorunurluk ? "visible" : "hidden";
-    if (!gorunurluk) return;
-    for (const sus of katman.children) {
-      // Sini ortasına göre sağdakiler aşağı, soldakiler yukarı kayar (saat yönü)
-      const yon = sus.className.includes("--sag") ? 1 : -1;
-      sus.style.transform = `translateY(${-uzak * yon * 70}px) rotate(${sus.dataset.egim - uzak * 26}deg)`;
-    }
-  });
-}
-
 function ciz() {
-  suslariCiz();
   tepsi.style.transform = `rotate(${donus.konum * ADIM}deg)`;
-  desen.style.transform = `translate(-50%, -50%) rotate(${donus.konum * ADIM * DESEN_PAYI}deg)`;
 
   tabaklar.forEach((tabak, i) => {
     // Seçim noktasına kaç tabak uzakta? (-ADET/2 ile ADET/2 arası)
@@ -129,9 +77,6 @@ function sec(yeniHedef) {
   const secili = sira(hedef);
   tabaklar.forEach((tabak, i) => { tabak.tabIndex = i === secili ? 0 : -1; });
   yazilar.forEach((yazi, i) => yazi.classList.toggle("secili", i === secili));
-  const zemin = ZEMINLER[SINIDEKILER[secili].renk];
-  document.body.style.setProperty("--zemin", zemin.renk);
-  document.body.classList.toggle("zemin-acik", !!zemin.acik);
 }
 
 // Siniyi istenen tabağa götürür
@@ -232,5 +177,3 @@ sini.addEventListener("pointercancel", birak);
 darEkran.addEventListener("change", ciz);
 sec(0);
 ciz();
-// Günün ilk rengi çizildikten sonra renkler yumuşak değişmeye başlar
-requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("gecisli")));

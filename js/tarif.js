@@ -93,7 +93,6 @@ function favoriyiKur() {
   dugme.addEventListener("click", () => {
     const favoride = favoriDegistir(tarif.id);
     yaz(favoride);
-    kalbiCanlandir(dugme, favoride);
   });
   yaz(favorileriOku().includes(tarif.id));
 }

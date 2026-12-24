@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sofra: Türk mutfağından tarifler</title>
   <meta name="description" content="Malzemesi evde olan, ölçüsü kişi sayısına göre değişen Türk yemekleri.">
-  <link rel="icon" href="img/sini.svg" type="image/svg+xml">
+  <link rel="icon" href="img/ikon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <!-- Animasyon kütüphanesi (CDN) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
@@ -15,7 +15,7 @@
 
   <header class="ust">
     <div class="kap ust-ic">
-      <a class="logo" href="index.html" aria-current="page"><img src="img/sini.svg" alt="" width="30" height="30">Sofra</a>
+      <a class="logo" href="index.html" aria-current="page">Sofra</a>
       <nav class="menu" aria-label="Ana menü">
         <a href="tarifler.html">Tarifler</a>
         <a href="favoriler.html">Favoriler<span class="sayac" data-favori-sayisi hidden></span></a>
@@ -28,9 +28,8 @@
   <main id="icerik">
     <!-- Giriş alanı: dönen sini. Tabakları ve yazıları js/sini.js doldurur -->
     <section class="giris">
-      <div class="giris-zemin" aria-hidden="true"><div class="giris-desen" id="giris-desen"></div></div>
       <div class="kap giris-ic">
-        <h1>Sofrada yer var, buyur.</h1>
+        <h1>Türk mutfağından <span id="tarif-sayisi">163</span> tarif</h1>
         <!-- Arama kutusu: yazdıkça sonuçlar altında açılır (js/anasayfa.js) -->
         <div class="giris-ara" id="giris-ara">
           <form class="ara-form" action="tarifler.html" role="search">
@@ -46,7 +45,6 @@
           <div class="ara-sik" role="group" aria-label="Sık aranan malzemeler"></div>
         </div>
         <div class="sini" id="sini" role="group" aria-label="Dönen sini, sağ ve sol ok tuşlarıyla da döner">
-          <div class="sini-suslar" id="sini-suslar" aria-hidden="true"></div>
           <img class="sini-tepsi" src="img/sini.svg" alt="" width="400" height="400" draggable="false">
           <div id="sini-tabaklar"></div>
           <div class="sini-dugmeler">
@@ -67,23 +65,21 @@
       <div class="one-cikanlar" id="one-cikanlar"></div>
     </section>
 
-    <!-- Kategoriler: üzerine gelinen alan genişler ve fotoğrafını gösterir -->
-    <section class="kategori-bolumu">
-      <img class="sus-sabit sus-sabit--kategori" src="img/sus/pul-biber.webp" alt="" width="720" height="619" loading="lazy">
-      <h2 class="kap kategori-baslik">Canın ne çekiyor?</h2>
+    <!-- Kategoriler: fotoğraf ve altında adı -->
+    <section class="kategori-bolumu kap">
+      <h2 class="kategori-baslik">Kategoriler</h2>
       <div class="kategoriler" id="kategoriler"></div>
     </section>
 
     <!-- Günün sofrası: dört yemeklik öneri, tarihe göre her gün değişir -->
     <section class="gunun">
-      <img class="sus-sabit sus-sabit--gunun" src="img/sus/sarimsak.webp" alt="" width="682" height="720" loading="lazy">
       <div class="kap">
         <div class="gunun-bas">
           <div>
             <p class="gunun-tarih" id="gunun-tarih"></p>
-            <h2>Bugün ne pişirsem?</h2>
+            <h2>Günün menüsü</h2>
           </div>
-          <button class="dugme" type="button" id="baska-sofra">Başka öner</button>
+          <button class="dugme" type="button" id="baska-sofra">Menüyü değiştir</button>
         </div>
         <div class="gunun-sofra" id="gunun-sofra"></div>
         <p class="gizli" id="gunun-durum" role="status"></p>
@@ -93,8 +89,8 @@
 
   <footer class="alt">
     <div class="kap alt-ic">
-      <p class="alt-soz">Afiyet olsun.</p>
-      <p>Sofra, web tasarımı dersi ödevi olarak hazırlandı. Fotoğraflar ücretsiz lisanslıdır, <a href="hakkinda.html#kaynaklar">kaynakları burada</a>. <a href="hakkinda.html">Site hakkında</a></p>
+      <p>Sofra, web tasarımı dersi ödevidir.</p>
+      <p><a href="hakkinda.html">Site hakkında</a> <a href="hakkinda.html#kaynaklar">Fotoğraf kaynakları</a></p>
     </div>
   </footer>
 

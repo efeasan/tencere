@@ -85,37 +85,36 @@ function tarifAra(yazi) {
 
 /* ---------- Günlük öneriler ---------- */
 // Öneriler yalnızca bu listeden çıkar: evde kolayca yapılan, gündelik yemekler.
-// Yemek eklemek için tarifin id'sini ve sinideki zemin rengini yaz (renkler js/sini.js içinde).
-// Sinide art arda gelen iki yemek aynı renkte olmasın diye her sıranın renkleri komşularından farklıdır.
+// Yemek eklemek için tarifin id'sini yaz.
 const EV_YEMEKLERI = {
-  ana: {
-    "kuru-fasulye": "domates", "izgara-kofte": "kahve", "kapuska": "domates", "tavuk-haslama": "kahve",
-    "etli-nohut": "domates", "hamsi-tava": "kahve", "tas-kebabi": "kahve"
-  },
-  corba: {
-    "mercimek-corbasi": "turuncu", "sehriye-corbasi": "safran", "tarhana-corbasi": "turuncu", "tavuk-corbasi": "safran",
-    "domates-corbasi": "turuncu", "ayran-corbasi": "safran", "ezogelin": "turuncu"
-  },
-  sebze: {
-    "taze-fasulye": "yesil", "saksuka": "mor", "mucver": "zeytin", "bezelye": "yesil", "turlu": "mor", "pirasa": "zeytin",
-    "nohutlu-ispanak": "yesil", "karisik-kizartma": "mor", "kereviz": "zeytin", "pazi-kavurma": "yesil", "barbunya": "mor"
-  },
-  kahvalti: {
-    "menemen": "domates", "kaygana": "safran", "sucuklu-yumurta": "domates", "pisi": "safran", "kavurmali-yumurta": "domates"
-  },
-  yan: {
-    "bulgur-pilavi": "zeytin", "cacik": "yesil", "eriste": "mor", "coban-salata": "yesil", "sehriyeli-pilav": "mor",
-    "kisir": "yesil", "patlican-salatasi": "mor", "piyaz": "zeytin", "haydari": "yesil", "mercimek-koftesi": "zeytin"
-  },
-  hamur: {
-    "tepsi-boregi": "turuncu", "bazlama": "kahve", "sigara-boregi": "turuncu", "misir-ekmegi": "kahve", "pacanga": "turuncu"
-  },
-  tatli: {
-    "muhallebi": "mor", "sutlac": "safran", "supangle": "mor", "revani": "safran", "keskul": "mor", "kabak-tatlisi": "safran"
-  }
+  ana: [
+    "kuru-fasulye", "izgara-kofte", "kapuska", "tavuk-haslama",
+    "etli-nohut", "hamsi-tava", "tas-kebabi"
+  ],
+  corba: [
+    "mercimek-corbasi", "sehriye-corbasi", "tarhana-corbasi", "tavuk-corbasi",
+    "domates-corbasi", "ayran-corbasi", "ezogelin"
+  ],
+  sebze: [
+    "taze-fasulye", "saksuka", "mucver", "bezelye", "turlu", "pirasa",
+    "nohutlu-ispanak", "karisik-kizartma", "kereviz", "pazi-kavurma", "barbunya"
+  ],
+  kahvalti: [
+    "menemen", "kaygana", "sucuklu-yumurta", "pisi", "kavurmali-yumurta"
+  ],
+  yan: [
+    "bulgur-pilavi", "cacik", "eriste", "coban-salata", "sehriyeli-pilav",
+    "kisir", "patlican-salatasi", "piyaz", "haydari", "mercimek-koftesi"
+  ],
+  hamur: [
+    "tepsi-boregi", "bazlama", "sigara-boregi", "misir-ekmegi", "pacanga"
+  ],
+  tatli: [
+    "muhallebi", "sutlac", "supangle", "revani", "keskul", "kabak-tatlisi"
+  ]
 };
 
-const evYemekleri = (grup) => Object.keys(EV_YEMEKLERI[grup]).map(tarifBul);
+const evYemekleri = (grup) => EV_YEMEKLERI[grup].map(tarifBul);
 
 // Her güne bir sayı: gün boyu aynı kalır, gece yarısı bir artar
 function gunNo() {
@@ -127,7 +126,7 @@ function gunNo() {
 function gununSinisi() {
   return Object.keys(EV_YEMEKLERI).map((grup) => {
     const adaylar = evYemekleri(grup);
-    return { grup, tarif: adaylar[gunNo() % adaylar.length], renk: Object.values(EV_YEMEKLERI[grup])[gunNo() % adaylar.length] };
+    return { grup, tarif: adaylar[gunNo() % adaylar.length] };
   });
 }
 
@@ -166,7 +165,6 @@ document.addEventListener("click", (olay) => {
   const id = kalp.closest(".kart").dataset.id;
   const favoride = favoriDegistir(id);
   kalp.setAttribute("aria-pressed", favoride);
-  kalbiCanlandir(kalp, favoride);
   // Favoriler sayfası bu haberi dinleyip kartı listeden kaldırır
   document.dispatchEvent(new CustomEvent("favori-degisti"));
 });

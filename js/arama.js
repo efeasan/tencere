@@ -14,7 +14,7 @@ document.body.insertAdjacentHTML("beforeend", `
     <div class="ara-ust">
       <div class="kap">
         <div class="ara-bas">
-          <h2 id="ara-baslik">Canın ne istiyor?</h2>
+          <h2 id="ara-baslik">Tarif ara</h2>
           <button class="ara-kapat" type="button">Kapat</button>
         </div>
         <form class="ara-form" action="tarifler.html" role="search">
@@ -81,8 +81,8 @@ function aramayiGoster() {
   if (yazi) {
     sonuclariYaz(yazi, EN_COK_SONUC, { durum: araDurum, sonuclar: araSonuclar, hepsi: araHepsi });
   } else {
-    // Kutu boşken bugünün sofrası durur, ekran boş kalmaz
-    araDurum.textContent = "Karar veremediysen bugünün sofrası";
+    // Kutu boşken günün menüsü durur, ekran boş kalmaz
+    araDurum.textContent = "Günün menüsü";
     araSonuclar.innerHTML = gununSofrasi().map((tarif) => sonucHTML({ tarif, malzemeler: [] })).join("");
     araHepsi.hidden = true;
   }

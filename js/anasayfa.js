@@ -1,16 +1,15 @@
 /* ANA SAYFA: öne çıkanlar, kategoriler ve günün sofrası */
 
+document.querySelector("#tarif-sayisi").textContent = TARIFLER.length;
 document.querySelector("#one-cikanlar").innerHTML =
-  TARIFLER.filter((t) => t.oneCikan).map(kartHTML).join("");
+  TARIFLER.filter((t) => t.oneCikan).slice(0, 5).map(kartHTML).join("");
 
 const kategoriHTML = (k) => `
-  <a class="kategori kategori--${k.id}" href="tarifler.html?kategori=${k.id}">
+  <a class="kategori" href="tarifler.html?kategori=${k.id}">
     <img src="img/orta/${k.tarif}.jpg" alt="" width="1120" height="840" loading="lazy">
     <span class="kategori-ad">${k.ad}</span>
   </a>`;
-// İki sıra: üzerine gelinen alan yalnızca kendi sırasındakileri daraltır
-document.querySelector("#kategoriler").innerHTML = [KATEGORILER.slice(0, 5), KATEGORILER.slice(5)]
-  .map((sira) => `<div class="kategori-sira">${sira.map(kategoriHTML).join("")}</div>`).join("");
+document.querySelector("#kategoriler").innerHTML = KATEGORILER.map(kategoriHTML).join("");
 
 /* ---------- Günün sofrası ---------- */
 const gununSofraAlani = document.querySelector("#gunun-sofra");

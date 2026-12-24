@@ -66,4 +66,6 @@ document.querySelector("#temizle").addEventListener("click", () => {
 });
 
 dugmeleriBoya();
+// Telefonda kategoriler yana kayar: seçili olan görünür başlasın
+filtreler.scrollLeft = filtreler.querySelector("[aria-pressed=true]").offsetLeft - filtreler.offsetLeft - 20;
 filtrele();

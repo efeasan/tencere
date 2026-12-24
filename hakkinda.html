@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hakkında | Sofra</title>
   <meta name="description" content="Sofra sitesinin amacı, nasıl yapıldığı ve fotoğraf kaynakları.">
-  <link rel="icon" href="img/sini.svg" type="image/svg+xml">
+  <link rel="icon" href="img/ikon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
   <!-- Animasyon kütüphanesi (CDN) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
@@ -15,7 +15,7 @@
 
   <header class="ust">
     <div class="kap ust-ic">
-      <a class="logo" href="index.html"><img src="img/sini.svg" alt="" width="30" height="30">Sofra</a>
+      <a class="logo" href="index.html">Sofra</a>
       <nav class="menu" aria-label="Ana menü">
         <a href="tarifler.html">Tarifler</a>
         <a href="favoriler.html">Favoriler<span class="sayac" data-favori-sayisi hidden></span></a>
@@ -28,22 +28,21 @@
   <main id="icerik">
     <div class="kap sayfa hakkinda">
       <section class="hakkinda-bas">
-        <img class="sus-sabit sus-sabit--hakkinda" src="img/sus/domates.webp" alt="" width="689" height="720">
-        <h1>Tarif kısa olsun, sofra kalabalık</h1>
+        <h1>Sofra hakkında</h1>
         <p class="tarif-ozet">Sofra, Türk mutfağından <span id="tarif-sayisi">163</span> tarifi bir araya getiren bir web tasarımı dersi ödevidir.</p>
       </section>
 
       <div class="iki-sutun">
         <section>
-          <h2>Neden bu site?</h2>
+          <h2>Amacı</h2>
           <p>İnternetteki tariflerin çoğunda malzemeye ulaşmak için uzun bir yazıyı geçmek gerekiyor. Burada malzeme ve yapılış yan yana duruyor.</p>
-          <p>Tarif dört kişilik, sofra yedi kişilikse hesap yapman gerekmiyor. Kişi sayısını değiştirince ölçüler kendiliğinden değişiyor.</p>
+          <p>Kişi sayısını değiştirince malzeme ölçüleri yeniden hesaplanıyor.</p>
         </section>
         <section>
-          <h2>Nasıl yapıldı?</h2>
-          <p>Site yalnızca HTML, CSS ve JavaScript ile yazıldı. Hareketler için GSAP kullanıldı.</p>
+          <h2>Yapımı</h2>
+          <p>Site yalnızca HTML, CSS ve JavaScript ile yazıldı. Sininin dönüşü için GSAP kullanıldı.</p>
           <p>Favoriler sunucuya gönderilmez, kullandığın tarayıcıda saklanır. Tarayıcı verilerini silersen favorilerin de silinir.</p>
-          <p>Başlıklarda Calistoga, metinlerde Onest yazı tipi var. İkisi de açık lisanslıdır (SIL OFL).</p>
+          <p>Yazı tipi Onest, açık lisanslıdır (SIL OFL).</p>
         </section>
       </div>
 
@@ -51,17 +50,14 @@
         <h2>Fotoğraf kaynakları</h2>
         <p>Yemek fotoğrafları Unsplash, Wikimedia Commons ve Flickr'dan alındı. Hepsi küçültüldü ve kenarları kırpıldı. Commons ve Flickr fotoğraflarının ışığı, renkleri ve netliği de düzeltildi.</p>
         <ul id="kaynak-listesi"></ul>
-        <h3>Süs fotoğrafları</h3>
-        <p>Sayfalardaki malzeme fotoğrafları Unsplash ve Wikimedia Commons'tan alındı, küçültülüp WebP biçimine çevrildi.</p>
-        <ul id="sus-listesi"></ul>
       </section>
     </div>
   </main>
 
   <footer class="alt">
     <div class="kap alt-ic">
-      <p class="alt-soz">Afiyet olsun.</p>
-      <p>Sofra, web tasarımı dersi ödevi olarak hazırlandı. Fotoğraflar ücretsiz lisanslıdır, <a href="hakkinda.html#kaynaklar">kaynakları burada</a>. <a href="hakkinda.html">Site hakkında</a></p>
+      <p>Sofra, web tasarımı dersi ödevidir.</p>
+      <p><a href="hakkinda.html">Site hakkında</a> <a href="hakkinda.html#kaynaklar">Fotoğraf kaynakları</a></p>
     </div>
   </footer>
 
@@ -69,7 +65,6 @@
   <script src="js/ortak.js"></script>
   <script src="js/animasyon.js"></script>
   <script src="js/arama.js"></script>
-  <script src="js/sus-veri.js"></script>
   <script src="js/hakkinda.js"></script>
 </body>
 </html>
