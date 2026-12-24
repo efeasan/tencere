@@ -4,8 +4,7 @@
    Yeni tarif eklemek için kategorisinin altına aynı yapıda bir nesne yaz
    ve fotoğrafını "id.jpg" adıyla img ve img/orta klasörlerine koy.
 
-   yakin : sinideki yuvarlak tabakta fotoğraf kaç kat yakınlaştırılsın
-   odak  : yakınlaştırma fotoğrafın hangi noktasına doğru olsun (yatay dikey)
+   odak  : kırpılan fotoğrafta hangi nokta görünür kalsın (yatay dikey)
 ------------------------------------------------------------------- */
 
 const KATEGORILER = [
@@ -29,7 +28,7 @@ const TARIFLER = [
     kategori: "corba",
     ozet: "Mercimek, bulgur ve pirinçle pişen çorba. Üzerine naneli tereyağı gezdirilir.",
     alt: "Beyaz kâsede, üzerine maydanoz yaprakları konmuş turuncu ezogelin çorbası",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 10, pisirme: 35, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1, birim: "su bardağı", ad: "kırmızı mercimek" },
@@ -60,7 +59,7 @@ const TARIFLER = [
     kategori: "corba",
     ozet: "Yarma ve nohutla koyulaşan, naneli yoğurt çorbası. Tek başına öğün olur.",
     alt: "Nohutlu ve naneli, yoğurtlu toyga çorbası, içinde kaşık",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 50, kisi: 6, zorluk: "Orta",
     malzemeler: [
       { miktar: 1, birim: "su bardağı", ad: "yarma (aşurelik buğday), geceden ıslatılmış" },
@@ -90,7 +89,7 @@ const TARIFLER = [
     kategori: "corba",
     ozet: "Kırmızı mercimek, havuç ve patates. Süzülmüş kadar pürüzsüz, üzerinde kırmızı biberli tereyağı.",
     alt: "Beyaz kâsede mercimek çorbası, tabağın kenarında bir dilim limon",
-    odak: "50% 20%", yakin: 1.3,
+    odak: "50% 20%",
     hazirlik: 10, pisirme: 30, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1.5, birim: "su bardağı", ad: "kırmızı mercimek" },
@@ -120,7 +119,7 @@ const TARIFLER = [
     kategori: "corba",
     ozet: "Pirinçli, naneli yoğurt çorbası. Kesilmemesi için yoğurt önce ılıştırılır.",
     alt: "Beyaz kulplu kâsede, üzerine nane ve kızdırılmış yağ gezdirilmiş yoğurtlu çorba",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 10, pisirme: 30, kisi: 6, zorluk: "Orta",
     malzemeler: [
       { miktar: 0.5, birim: "su bardağı", ad: "pirinç" },
@@ -148,7 +147,7 @@ const TARIFLER = [
     kategori: "corba",
     ozet: "Yazdan kurutulan yoğurtlu, domatesli hamurun kış çorbası. On beş dakikada koyulaşır.",
     alt: "Geniş kenarlı beyaz tabakta, ortasına maydanoz konmuş turuncu çorba",
-    odak: "50% 45%", yakin: 1.35,
+    odak: "50% 45%",
     hazirlik: 5, pisirme: 20, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 5, birim: "yemek kaşığı", ad: "toz tarhana" },
@@ -176,7 +175,7 @@ const TARIFLER = [
     kategori: "corba",
     ozet: "Didiklenmiş kuzu eti, yumurtalı limonlu terbiye. Kalabalık sofraların çorbası.",
     alt: "Beyaz kâsede, üstünde kızarmış tereyağı olan düğün çorbası",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 100, kisi: 6, zorluk: "Orta",
     malzemeler: [
       { miktar: 500, birim: "gram", ad: "kemikli kuzu gerdan" },
@@ -207,7 +206,7 @@ const TARIFLER = [
     kategori: "corba",
     ozet: "Sarımsak ve sirkeyle içilen işkembe çorbası. Uzun pişer.",
     alt: "Beyaz kâsede işkembe çorbası, kaşıkta işkembe parçaları",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 150, kisi: 6, zorluk: "Zor",
     malzemeler: [
       { miktar: 750, birim: "gram", ad: "temizlenmiş dana işkembe" },
@@ -239,7 +238,7 @@ const TARIFLER = [
     kategori: "corba",
     ozet: "Antep'in sabah çorbası: didiklenmiş kuzu, pirinç, bol sarımsak ve acı.",
     alt: "Metal kapta kırmızı beyran, kaşıkta didiklenmiş et",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 180, kisi: 4, zorluk: "Zor",
     malzemeler: [
       { miktar: 750, birim: "gram", ad: "kemikli kuzu gerdan" },
@@ -268,7 +267,7 @@ const TARIFLER = [
     kategori: "corba",
     ozet: "Yozgat ve Konya kışlarının acılı tavuk çorbası. Kaşıkla kesilen un hamuruyla birlikte yutulur.",
     alt: "Beyaz kâsede turuncu renkli arabaşı çorbası",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 30, pisirme: 80, kisi: 6, zorluk: "Zor",
     malzemeler: [
       { miktar: 1, birim: "adet", ad: "bütün tavuk (yaklaşık 1,2 kilo)" },
@@ -298,7 +297,7 @@ const TARIFLER = [
     kategori: "corba",
     ozet: "Nohut iriliğinde pirinçli köfteler, kuzu eti ve süzme yoğurt. Antep'in bayram yemeği.",
     alt: "Yoğurtlu yuvalama, kaşıkta küçük köfteler, üstünde naneli yağ",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 60, pisirme: 90, kisi: 6, zorluk: "Zor",
     malzemeler: [
       { miktar: 1, birim: "su bardağı", ad: "pirinç unu" },
@@ -330,7 +329,7 @@ const TARIFLER = [
     kategori: "corba",
     ozet: "Yaz domatesinden yapılan, kaşar rendesiyle servis edilen çorba.",
     alt: "Desenli kâsede, ortasına fesleğen konmuş domates çorbası",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 10, pisirme: 25, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 6, birim: "adet", ad: "olgun domates" },
@@ -359,7 +358,7 @@ const TARIFLER = [
     kategori: "corba",
     ozet: "Domatesli, limonlu tel şehriye çorbası.",
     alt: "Beyaz kâsede salçalı tel şehriye çorbası",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 5, pisirme: 20, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1, birim: "çay bardağı", ad: "tel ya da arpa şehriye" },
@@ -386,7 +385,7 @@ const TARIFLER = [
     kategori: "corba",
     ozet: "Didiklenmiş tavuk, pirinç ve limonla yapılan çorba.",
     alt: "Beyaz kâsede pirinçli tavuk çorbası, içinde kaşık",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 10, pisirme: 55, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 2, birim: "adet", ad: "kemikli tavuk but" },
@@ -413,7 +412,7 @@ const TARIFLER = [
     kategori: "corba",
     ozet: "Beyaz etli balık, havuç, patates ve limonlu terbiye. Kılçığı baştan ayıklanır, kaşıkla yenir.",
     alt: "Havuçlu, biberli açık renk balık çorbası, içinde kaşık",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 35, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 600, birim: "gram", ad: "levrek ya da mezgit" },
@@ -445,7 +444,7 @@ const TARIFLER = [
     kategori: "corba",
     ozet: "Doğu'nun soğuk çorbası. Buğday, nohut ve taze otlar buz gibi yoğurdun içinde.",
     alt: "Beyaz kâsede kuru naneli, soğuk ayran aşı çorbası",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 10, pisirme: 45, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1, birim: "su bardağı", ad: "aşurelik buğday, geceden ıslatılmış" },
@@ -472,7 +471,7 @@ const TARIFLER = [
     kategori: "corba",
     ozet: "İri içli köfte ana, küçük bulgur topları kız. Çukurova ve Malatya'nın ekşili salçalı çorbası.",
     alt: "Sarı kâsede salçalı suda irili ufaklı bulgur köfteleri",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 60, pisirme: 70, kisi: 6, zorluk: "Zor",
     malzemeler: [
       { miktar: 2, birim: "su bardağı", ad: "köftelik ince bulgur" },
@@ -505,7 +504,7 @@ const TARIFLER = [
     kategori: "corba",
     ozet: "Barbunyalı, mısır unlu Karadeniz tenceresi. Yanında mısır ekmeği şart.",
     alt: "Beyaz kâsede barbunyalı kara lahana çorbası, içinde kaşık",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 60, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 2, birim: "demet", ad: "kara lahana" },
@@ -537,7 +536,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Kızarmış patlıcanın içi domatesli kıymayla dolar, fırında kendi sosunu bulur.",
     alt: "Tepside kıymalı, üzeri kırmızı biberli karnıyarıklar",
-    odak: "50% 50%", yakin: 1, oneCikan: true,
+    odak: "50% 50%", oneCikan: true,
     hazirlik: 30, pisirme: 50, kisi: 6, zorluk: "Orta",
     malzemeler: [
       { miktar: 6, birim: "adet", ad: "orta boy patlıcan" },
@@ -569,7 +568,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Ağır ateşte helmelenen fasulye. Yanına pilav ve turşu ister.",
     alt: "Domates soslu kuru fasulyenin yakından görünüşü, üzerinde kıyılmış yeşillik",
-    odak: "50% 50%", yakin: 1, oneCikan: true,
+    odak: "50% 50%", oneCikan: true,
     hazirlik: 15, pisirme: 90, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 500, birim: "gram", ad: "kuru fasulye, geceden ıslatılmış" },
@@ -599,7 +598,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Parmak köfte ve patates, domates sosunda birlikte fırınlanır.",
     alt: "Beyaz tabakta domates soslu köfte ve küp patates",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 30, pisirme: 45, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 500, birim: "gram", ad: "dana kıyma" },
@@ -631,7 +630,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Kendi suyunda ağır ağır pişen kuşbaşı et. Yanında tereyağlı pilav ister.",
     alt: "Beyaz kâsede, koyu salçalı suyunda kuşbaşı etli tas kebabı",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 90, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 750, birim: "gram", ad: "dana ya da kuzu kuşbaşı" },
@@ -659,7 +658,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Közlenmiş patlıcanlı beşamelin üstünde tas kebabı. Saray mutfağından.",
     alt: "Patlıcan beğendi üstünde kuşbaşı et, közlenmiş biber ve domates",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 25, pisirme: 90, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 600, birim: "gram", ad: "kuzu kuşbaşı" },
@@ -689,7 +688,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Kısık fırında dört saat pişen kuzu. Et kemikten kolayca ayrılır.",
     alt: "Kâsede sebzelerin üzerine konmuş, sosu gezdirilmiş kuzu incik",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 240, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 2000, birim: "gram", ad: "kemikli kuzu kol ya da but" },
@@ -718,7 +717,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Kendi yağında, yalnızca tuzla kavrulan et. Kurban Bayramı'nda yapılır.",
     alt: "Kuşbaşı kuzu kavurma, bulgur pilavı, domates ve sumaklı soğan",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 10, pisirme: 100, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1000, birim: "gram", ad: "yağlı kuzu ya da dana kuşbaşı" },
@@ -743,7 +742,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Patlıcan, kabak, biber ve et toprak kapta. Hepsi bir kerede girer, fırın halleder.",
     alt: "Toprak güveç kaplarında biberli, domatesli etli güveç",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 25, pisirme: 120, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 600, birim: "gram", ad: "kuzu ya da dana kuşbaşı" },
@@ -776,7 +775,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Pirinçli köfte, yumurtaya bulanıp kızarır. Dışı ince bir kabuk, içi yumuşacık.",
     alt: "İki kadınbudu köfte, patates püresi ve yeşil biber",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 35, pisirme: 20, kisi: 6, zorluk: "Orta",
     malzemeler: [
       { miktar: 600, birim: "gram", ad: "dana kıyma" },
@@ -805,7 +804,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Pirinçli minik köfteler, havuç ve patatesle limonlu terbiyede.",
     alt: "Beyaz kulplu kapta, suyunun içinde köfteler",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 30, pisirme: 35, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 500, birim: "gram", ad: "dana kıyma" },
@@ -838,7 +837,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Ortasında haşlanmış yumurta, havuç ve bezelye olan rulo köfte.",
     alt: "İçinde havuç ve bezelye olan dalyan köfte dilimi, pilav ve salata",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 30, pisirme: 50, kisi: 6, zorluk: "Orta",
     malzemeler: [
       { miktar: 800, birim: "gram", ad: "dana kıyma" },
@@ -869,7 +868,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Buğday ile et dövüle dövüle tek lokma olur. Düğünlerde kazanla pişer.",
     alt: "Beyaz tabakta keşkek, yanında et yemeği",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 180, kisi: 8, zorluk: "Orta",
     malzemeler: [
       { miktar: 3, birim: "su bardağı", ad: "aşurelik buğday, geceden ıslatılmış" },
@@ -896,7 +895,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Haşlanmış kuzu ve arpa şehriye aynı tepside. Et suyunu şehriye içer.",
     alt: "Beyaz tabakta etli arpa şehriyeli Ankara tava",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 100, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1000, birim: "gram", ad: "kemikli kuzu eti" },
@@ -926,7 +925,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Hatay'ın Belen ilçesinden güveçte kuşbaşı, biber, domates ve sarımsak.",
     alt: "Toprak kapta domatesli Belen tava, üstünde maydanoz",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 50, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 600, birim: "gram", ad: "dana ya da kuzu kuşbaşı" },
@@ -955,7 +954,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Lahananın en kolay hâli. Kıymalı, salçalı, bol karabiberli.",
     alt: "Beyaz tabakta etli kapuska",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 45, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1000, birim: "gram", ad: "beyaz lahana" },
@@ -985,7 +984,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Kemikli kuzu, patates, havuç ve limonlu berrak suyu.",
     alt: "Suyunda kuzu incik, patates ve havuç",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 100, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1000, birim: "gram", ad: "kemikli kuzu incik ya da gerdan" },
@@ -1014,7 +1013,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Bütün tavuk, birkaç sebze, bir tencere su. Hem yemek hem ertesi güne çorba.",
     alt: "Suyunda tavuk butları ve patates",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 10, pisirme: 50, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1, birim: "adet", ad: "bütün tavuk (yaklaşık 1,5 kilo)" },
@@ -1042,7 +1041,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Kebap denir ama tencerede pişer. Kuşbaşı et, patates, havuç, bezelye ve kekik.",
     alt: "Beyaz tabakta havuçlu, patatesli orman kebabı",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 90, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 600, birim: "gram", ad: "dana ya da kuzu kuşbaşı" },
@@ -1072,7 +1071,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Geceden ıslanan nohut, kuşbaşı et, salçalı suyu. Pilavla turşu bekler.",
     alt: "Beyaz tabakta salçalı nohut yemeği, içinde bir çatal",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 100, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 2.5, birim: "su bardağı", ad: "nohut, geceden ıslatılmış" },
@@ -1100,7 +1099,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Halka patlıcan, kıymalı domatesli harç. Bizdeki hâli beşamelsiz ve sulu.",
     alt: "Beyaz tabakta kıymalı, domatesli patlıcan musakka",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 30, pisirme: 40, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 4, birim: "adet", ad: "patlıcan" },
@@ -1131,7 +1130,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Mısır ununa bulanıp tavaya çiçek gibi dizilen Karadeniz hamsisi.",
     alt: "Koyu renkli tabakta üst üste konmuş kızarmış küçük balıklar",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 25, pisirme: 10, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1000, birim: "gram", ad: "hamsi, ayıklanmış" },
@@ -1159,7 +1158,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Çıtır hamurlu midye, yanında cevizli tarator. İskele kenarı atıştırmalığı.",
     alt: "Çöp şişte midye tava, tarator sos ve limon",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 25, pisirme: 10, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 40, birim: "adet", ad: "ayıklanmış midye içi" },
@@ -1191,7 +1190,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Kuş üzümlü, fıstıklı, tarçınlı pilav midyenin kabuğunda. Limon sıkılıp tek lokmada yenir.",
     alt: "Mavi tabakta halka halka dizilmiş midyeler",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 60, pisirme: 40, kisi: 6, zorluk: "Zor",
     malzemeler: [
       { miktar: 40, birim: "adet", ad: "iri kabuklu midye" },
@@ -1223,7 +1222,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Eminönü'nün klasiği. Izgara uskumru, soğan, marul ve bol limon yarım ekmekte.",
     alt: "Marullu, soğanlı balık ekmek",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 10, pisirme: 10, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 4, birim: "adet", ad: "uskumru filetosu" },
@@ -1252,7 +1251,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Küçük küp doğranmış ciğer, biberli unda çevrilip çok kısa kızartılır. Sumaklı soğanla.",
     alt: "Küp doğranmış Arnavut ciğeri, pilav, domates ve turşu",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 10, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 600, birim: "gram", ad: "kuzu ya da dana ciğeri" },
@@ -1281,7 +1280,7 @@ const TARIFLER = [
     kategori: "ana-yemek",
     ozet: "Çukur köftenin üstüne sıkılmış patates püresi, altında salçalı sos. Lokanta tepsisi klasiği.",
     alt: "Üstüne patates püresi sıkılmış köfteler, yanında şehriyeli pilav",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 35, pisirme: 45, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 500, birim: "gram", ad: "dana kıyma" },
@@ -1315,7 +1314,7 @@ const TARIFLER = [
     kategori: "kebap",
     ozet: "Zırhla çekilmiş kuzu eti, kuyruk yağı ve kapya biber. Yassı şişte, kömürde.",
     alt: "Beyaz tabakta lavaş üstünde kıyma kebabı, yanında közlenmiş biber ve bulgur",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 40, pisirme: 12, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 800, birim: "gram", ad: "kalın çekilmiş kuzu kıyma" },
@@ -1345,7 +1344,7 @@ const TARIFLER = [
     kategori: "kebap",
     ozet: "Kızarmış pide, ince et, domates sosu ve masada dökülen kızgın tereyağı.",
     alt: "Domates soslu iskender kebap, yanında yoğurt, domates ve biber",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 30, pisirme: 20, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 600, birim: "gram", ad: "ince dilimlenmiş dana bonfile ya da hazır döner" },
@@ -1375,7 +1374,7 @@ const TARIFLER = [
     kategori: "kebap",
     ozet: "Evde döner ocağı olmadan yapılır. Marine edilip dondurulan et ince kesilir, tavada pişer.",
     alt: "Tabakta ince kesilmiş döner eti, yanında soğan ve maydanoz",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 30, pisirme: 15, kisi: 6, zorluk: "Orta",
     malzemeler: [
       { miktar: 800, birim: "gram", ad: "dana but, sinirsiz" },
@@ -1404,7 +1403,7 @@ const TARIFLER = [
     kategori: "kebap",
     ozet: "Sarımsaklı kıyma şişi lavaşa sarılır, dilimlenir, yoğurt ve domates sosuyla gelir.",
     alt: "Halka dizilmiş domates soslu beyti dilimleri, ortasında yoğurt",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 35, pisirme: 25, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 700, birim: "gram", ad: "dana ve kuzu karışık kıyma" },
@@ -1436,7 +1435,7 @@ const TARIFLER = [
     kategori: "kebap",
     ozet: "Erzurum'un yatık döneri. Soğan suyunda bekleyen kuzu, ince şişe geçip kömürde kızarır.",
     alt: "Beyaz tabakta tek şiş cağ kebabı",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 40, pisirme: 25, kisi: 6, zorluk: "Zor",
     malzemeler: [
       { miktar: 1200, birim: "gram", ad: "kemiksiz kuzu but" },
@@ -1465,7 +1464,7 @@ const TARIFLER = [
     kategori: "kebap",
     ozet: "Kuşbaşından küçük kuzu ciğeri, arada kuyruk yağı. Urfa'da sabah kahvaltısıdır.",
     alt: "Yeşil yaprakların üzerinde ahşap şişlere dizilmiş ızgara küçük et parçaları",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 30, pisirme: 8, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 600, birim: "gram", ad: "kuzu karaciğeri" },
@@ -1495,7 +1494,7 @@ const TARIFLER = [
     kategori: "kebap",
     ozet: "Soğan suyunda dinlenmiş kuşbaşı et, aralarında biber ve domates.",
     alt: "Lavaş üstünde şişe dizilmiş etler ve közlenmiş domatesler",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 12, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 800, birim: "gram", ad: "kuzu but, kuşbaşı" },
@@ -1524,7 +1523,7 @@ const TARIFLER = [
     kategori: "kebap",
     ozet: "Bir dilim patlıcan, bir köfte. Şişte ya da tepside, közlenmiş domatesle.",
     alt: "Tabakta közlenmiş patlıcan, domates, biber ve soğan dizili şiş",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 30, pisirme: 40, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 5, birim: "adet", ad: "ince uzun patlıcan" },
@@ -1555,7 +1554,7 @@ const TARIFLER = [
     kategori: "kebap",
     ozet: "Közlenmiş patlıcanlı sarımsaklı yoğurdun üstünde tereyağlı et.",
     alt: "Yoğurtlu patlıcan yatağında maydanozlu kavrulmuş kıyma",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 40, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 4, birim: "adet", ad: "bostan patlıcanı" },
@@ -1585,7 +1584,7 @@ const TARIFLER = [
     kategori: "kebap",
     ozet: "Bodrum'dan kibrit patates, sarımsaklı yoğurt ve ince bonfile.",
     alt: "İnce patates üstünde soslu et dilimleri, yanında yeşil biber",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 25, pisirme: 25, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 5, birim: "adet", ad: "patates" },
@@ -1615,7 +1614,7 @@ const TARIFLER = [
     kategori: "kebap",
     ozet: "Kuzu, patlıcan, patates ve bir baş sarımsak aynı fırında, dikey şişte pişer.",
     alt: "Közlenmiş patlıcan, patates, domates ve biberle Tokat kebabı",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 40, pisirme: 60, kisi: 6, zorluk: "Orta",
     malzemeler: [
       { miktar: 1000, birim: "gram", ad: "kemikli kuzu but ya da kol, iri doğranmış" },
@@ -1645,7 +1644,7 @@ const TARIFLER = [
     kategori: "kebap",
     ozet: "Hatay'ın kasap işi yemeği. Biberli, sarımsaklı kıyma tepsiye yayılır, fırında kızarır.",
     alt: "Yuvarlak kapta tepsi kebabı, üstünde közlenmiş domates ve biber",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 25, pisirme: 35, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1000, birim: "gram", ad: "az yağlı kuzu ya da dana kıyma" },
@@ -1676,7 +1675,7 @@ const TARIFLER = [
     kategori: "kebap",
     ozet: "Patlıcan dilimlerine bohça gibi sarılmış yumuşak et, üstünde domates ve biber.",
     alt: "Patlıcan dilimlerine sarılı et, üstünde domates sosu",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 40, pisirme: 60, kisi: 4, zorluk: "Zor",
     malzemeler: [
       { miktar: 4, birim: "adet", ad: "uzun patlıcan" },
@@ -1707,7 +1706,7 @@ const TARIFLER = [
     kategori: "kebap",
     ozet: "Kuzu eti ve sebzeler kâğıtta, kendi suyunda. Tencere kirletmez.",
     alt: "Kâğıt içinde pişmiş sebzeli et, yanında şehriyeli pilav",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 90, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 800, birim: "gram", ad: "kuzu kuşbaşı" },
@@ -1737,7 +1736,7 @@ const TARIFLER = [
     kategori: "kebap",
     ozet: "Mersin'in dürümü. Kuşbaşından küçük et, pamuk yağı ve toz biberle sacda.",
     alt: "Ahşap tahtada ikiye kesilmiş, içi etli lavaş dürüm",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 50, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 600, birim: "gram", ad: "dana but, çok küçük doğranmış" },
@@ -1767,7 +1766,7 @@ const TARIFLER = [
     kategori: "kebap",
     ozet: "Kıyma, soğan ve bayat ekmekle yoğrulan köfte. Pişmeden önce dinlendirilir.",
     alt: "Patates kızartmasının üzerinde ızgara köfteler, yanında közlenmiş domates ve pilav",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 45, pisirme: 12, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 600, birim: "gram", ad: "orta yağlı dana kıyma" },
@@ -1796,7 +1795,7 @@ const TARIFLER = [
     kategori: "kebap",
     ozet: "İnce bulgur, isot ve salça uzun uzun yoğrulur. Marul yaprağında, limonla.",
     alt: "Marul yapraklarında çiğ köfte, yanında limon dilimi",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 50, pisirme: 0, kisi: 6, zorluk: "Orta",
     malzemeler: [
       { miktar: 2, birim: "su bardağı", ad: "köftelik ince bulgur" },
@@ -1830,7 +1829,7 @@ const TARIFLER = [
     kategori: "kebap",
     ozet: "İnce bulgur kabuğun içinde cevizli kıyma. Yapımı zaman alır.",
     alt: "Marul yaprakları üzerinde içli köfteler, yanında domates ve limon dilimleri",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 75, pisirme: 25, kisi: 6, zorluk: "Zor",
     malzemeler: [
       { miktar: 3, birim: "su bardağı", ad: "köftelik ince bulgur" },
@@ -1865,7 +1864,7 @@ const TARIFLER = [
     kategori: "sebze",
     ozet: "Bol soğanlı, zeytinyağlı patlıcan. Ilık ya da soğuk yenir.",
     alt: "Tabakta domatesli imam bayıldı, yanında pilav ve yoğurt",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 25, pisirme: 50, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 4, birim: "adet", ad: "orta boy patlıcan" },
@@ -1896,7 +1895,7 @@ const TARIFLER = [
     kategori: "sebze",
     ozet: "Kıymalı, pirinçli dolmalık biberler. Üstleri fırında hafifçe közlenir.",
     alt: "Yuvarlak tepside üzeri kızarmış biber dolmaları",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 30, pisirme: 55, kisi: 5, zorluk: "Orta",
     malzemeler: [
       { miktar: 15, birim: "adet", ad: "dolmalık biber" },
@@ -1928,7 +1927,7 @@ const TARIFLER = [
     kategori: "sebze",
     ozet: "Kuş üzümlü, dolmalık fıstıklı iç harç. Limonla, soğuk servis edilir.",
     alt: "Limon dilimleriyle servis edilen zeytinyağlı yaprak sarmalar",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 60, pisirme: 50, kisi: 6, zorluk: "Zor",
     malzemeler: [
       { miktar: 400, birim: "gram", ad: "salamura asma yaprağı" },
@@ -1961,7 +1960,7 @@ const TARIFLER = [
     kategori: "sebze",
     ozet: "Havuçlu, bir avuç pirinçli kış zeytinyağlısı. Ilık ya da soğuk, bol limonla.",
     alt: "Beyaz tabakta havuçlu, pirinçli zeytinyağlı pırasa",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 40, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1000, birim: "gram", ad: "pırasa" },
@@ -1991,7 +1990,7 @@ const TARIFLER = [
     kategori: "sebze",
     ozet: "Çanak enginarın içinde bezelye, havuç ve patates. Dereotuyla baharın yemeği.",
     alt: "Taze bakla üstünde dört zeytinyağlı enginar, bol dereotlu",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 25, pisirme: 35, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 6, birim: "adet", ad: "çanak enginar" },
@@ -2023,7 +2022,7 @@ const TARIFLER = [
     kategori: "sebze",
     ozet: "Domatesin suyunda pişen yaz fasulyesi. Ertesi gün daha güzel.",
     alt: "Beyaz tabakta domatesli zeytinyağlı taze fasulye",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 45, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1000, birim: "gram", ad: "taze fasulye" },
@@ -2052,7 +2051,7 @@ const TARIFLER = [
     kategori: "sebze",
     ozet: "Limonlu, domatesli. Doğru ayıklanınca salyalanmaz.",
     alt: "Beyaz tabakta salçalı bamya yemeği",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 25, pisirme: 60, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 500, birim: "gram", ad: "taze bamya" },
@@ -2081,7 +2080,7 @@ const TARIFLER = [
     kategori: "sebze",
     ozet: "Kızarmış patlıcan, biber ve patates; üstünde sarımsaklı domates sosu.",
     alt: "Koyu renkli kapta domatesli, biberli patlıcan, ortasında yeşil yapraklar",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 25, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 3, birim: "adet", ad: "patlıcan" },
@@ -2110,7 +2109,7 @@ const TARIFLER = [
     kategori: "sebze",
     ozet: "Rendelenmiş kabak, dereotu ve beyaz peynirle. Yanında sarımsaklı yoğurt.",
     alt: "Üst üste konmuş kabak mücverleri, yanında maydanoz",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 20, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 3, birim: "adet", ad: "kabak" },
@@ -2140,7 +2139,7 @@ const TARIFLER = [
     kategori: "sebze",
     ozet: "Portakal suyuyla pişen zeytinyağlı kereviz.",
     alt: "Beyaz tabakta havuçlu zeytinyağlı kereviz",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 35, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 3, birim: "adet", ad: "kereviz" },
@@ -2171,7 +2170,7 @@ const TARIFLER = [
     kategori: "sebze",
     ozet: "Taze barbunya, havuç ve domates. Zeytinyağlıların en doyurucusu.",
     alt: "Tencerede salçalı suyunda pişen fasulyeler",
-    odak: "50% 30%", yakin: 1.2,
+    odak: "50% 30%",
     hazirlik: 15, pisirme: 60, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1000, birim: "gram", ad: "taze barbunya (kabuklu)" },
@@ -2203,7 +2202,7 @@ const TARIFLER = [
     kategori: "sebze",
     ozet: "Parmak kalınlığında, kıymalı pirinçli kış sarması.",
     alt: "Domates soslu suyunda, cam kapta dizili lahana sarmaları",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 60, pisirme: 60, kisi: 6, zorluk: "Zor",
     malzemeler: [
       { miktar: 1, birim: "adet", ad: "orta boy sarmalık lahana" },
@@ -2233,7 +2232,7 @@ const TARIFLER = [
     kategori: "sebze",
     ozet: "Oyulmuş kabakta kıymalı pirinçli iç, üstünde yoğurt.",
     alt: "Tepside yan yana dizilmiş kabak dolmaları",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 35, pisirme: 45, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 8, birim: "adet", ad: "küçük kabak" },
@@ -2264,7 +2263,7 @@ const TARIFLER = [
     kategori: "sebze",
     ozet: "Patlıcan, kabak, fasulye, biber ve domates aynı tencerede pişer.",
     alt: "Beyaz tabakta kabak, patlıcan ve domatesle pişmiş sebze yemeği",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 25, pisirme: 60, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 2, birim: "adet", ad: "patlıcan" },
@@ -2297,7 +2296,7 @@ const TARIFLER = [
     kategori: "sebze",
     ozet: "Pazı yaprağı, soğan ve kırmızı biber. Çeyrek saatte biten Karadeniz tabağı.",
     alt: "Beyaz tabakta soğanlı, kırmızı biberli pazı kavurması",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 15, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 2, birim: "demet", ad: "pazı" },
@@ -2323,7 +2322,7 @@ const TARIFLER = [
     kategori: "sebze",
     ozet: "Patlıcan, kabak ve biber. Yaz akşamı, üstüne sarımsaklı yoğurt ya da domates sosu.",
     alt: "Beyaz kapta kızarmış patlıcan, kabak ve biberler",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 30, pisirme: 25, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 3, birim: "adet", ad: "patlıcan" },
@@ -2352,7 +2351,7 @@ const TARIFLER = [
     kategori: "sebze",
     ozet: "Havuçlu, patatesli bezelye. Pilav ve cacıkla yenir.",
     alt: "Toprak kâsede havuçlu bezelye yemeği",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 35, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 500, birim: "gram", ad: "ayıklanmış bezelye" },
@@ -2382,7 +2381,7 @@ const TARIFLER = [
     kategori: "sebze",
     ozet: "Ispanak, nohut ve salça. Yoğurtla servis edilir.",
     alt: "Desenli tabakta nohutlu ıspanak",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 25, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 750, birim: "gram", ad: "ıspanak" },
@@ -2414,7 +2413,7 @@ const TARIFLER = [
     kategori: "pilav",
     ozet: "Tereyağında kızaran tel şehriye ve salçalı bulgur. Yanında soğuk ayran.",
     alt: "Beyaz tabakta tel şehriyeli bulgur pilavı",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 5, pisirme: 25, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 2, birim: "su bardağı", ad: "pilavlık bulgur" },
@@ -2442,7 +2441,7 @@ const TARIFLER = [
     kategori: "pilav",
     ozet: "Kavrulmuş arpa şehriye pilava renk ve fındıksı bir tat verir.",
     alt: "Beyaz tabakta kalıptan çıkmış şehriyeli pilav",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 35, pisirme: 20, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 2, birim: "su bardağı", ad: "baldo pirinç" },
@@ -2467,7 +2466,7 @@ const TARIFLER = [
     kategori: "pilav",
     ozet: "Midye dolmanın tencere hâli. Kuş üzümü, fıstık, tarçın ve deniz kokusu.",
     alt: "Siyah tabakta, ortasına midyeler dizilmiş sarı pilav",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 30, pisirme: 30, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 2, birim: "su bardağı", ad: "baldo pirinç" },
@@ -2499,7 +2498,7 @@ const TARIFLER = [
     kategori: "pilav",
     ozet: "Hamsiden bir kabuk, içinde fıstıklı üzümlü pilav. Rize sofrasının gösterişlisi.",
     alt: "Yuvarlak tepside üstü hamsilerle kaplı pilav",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 45, pisirme: 45, kisi: 6, zorluk: "Zor",
     malzemeler: [
       { miktar: 1000, birim: "gram", ad: "hamsi, kılçığı ayıklanmış" },
@@ -2530,7 +2529,7 @@ const TARIFLER = [
     kategori: "pilav",
     ozet: "Siirt düğünlerinin pilavı. Bademli hamur örtünün içinde tavuklu, üzümlü pirinç.",
     alt: "Ortadan ikiye açılmış, üstü bademli küçük perde pilavı",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 60, pisirme: 60, kisi: 6, zorluk: "Zor",
     malzemeler: [
       { miktar: 2, birim: "su bardağı", ad: "baldo pirinç" },
@@ -2563,7 +2562,7 @@ const TARIFLER = [
     kategori: "pilav",
     ozet: "Ciğerli, fıstıklı, kuş üzümlü. Kuzu dolmanın içi, bayramın pilavı.",
     alt: "Beyaz tabakta kuş üzümlü iç pilav",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 35, pisirme: 30, kisi: 6, zorluk: "Orta",
     malzemeler: [
       { miktar: 2, birim: "su bardağı", ad: "baldo pirinç" },
@@ -2595,7 +2594,7 @@ const TARIFLER = [
     kategori: "pilav",
     ozet: "Ev makarnası ve bol tereyağı. İsteyen üstüne peynir ya da ceviz serpiyor.",
     alt: "Beyaz tabakta tereyağlı ev eriştesi",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 5, pisirme: 15, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 300, birim: "gram", ad: "ev eriştesi" },
@@ -2622,7 +2621,7 @@ const TARIFLER = [
     kategori: "hamur-isi",
     ozet: "Elde kapatılmış küçük hamurlar; sarımsaklı yoğurt, salçalı tereyağı ve cevizle.",
     alt: "Salçalı sos, yoğurt, ceviz ve nane ile servis edilen mantı",
-    odak: "50% 50%", yakin: 1, oneCikan: true,
+    odak: "50% 50%", oneCikan: true,
     hazirlik: 75, pisirme: 15, kisi: 4, zorluk: "Zor",
     malzemeler: [
       { miktar: 3, birim: "su bardağı", ad: "un" },
@@ -2654,7 +2653,7 @@ const TARIFLER = [
     kategori: "hamur-isi",
     ozet: "İncecik hamur, bol yeşillikli kıymalı harç. Ev fırınında en yüksek ısı.",
     alt: "Yakından lahmacun, yanında soğan, maydanoz ve limon",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 60, pisirme: 20, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 4, birim: "su bardağı", ad: "un" },
@@ -2686,7 +2685,7 @@ const TARIFLER = [
     kategori: "hamur-isi",
     ozet: "Peynirli, maydanozlu ince yufka ruloları.",
     alt: "Beyaz tabakta üst üste dizilmiş sigara börekleri",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 25, pisirme: 15, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 3, birim: "adet", ad: "yufka" },
@@ -2712,7 +2711,7 @@ const TARIFLER = [
     kategori: "hamur-isi",
     ozet: "Bayburt ve Gümüşhane'den kızarmış yufka ruloları, sarımsaklı yoğurt ve kızgın tereyağı.",
     alt: "Yoğurtlu siron, üstünde tereyağı ve ceviz",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 40, pisirme: 25, kisi: 6, zorluk: "Orta",
     malzemeler: [
       { miktar: 5, birim: "adet", ad: "sac yufkası" },
@@ -2741,7 +2740,7 @@ const TARIFLER = [
     kategori: "hamur-isi",
     ozet: "Haşlanan yufkalar, bol tereyağı, peynir ve maydanoz. Böreklerin en zahmetlisi.",
     alt: "Beyaz tabakta, ince yufka katları görünen bir dilim peynirli börek",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 90, pisirme: 50, kisi: 8, zorluk: "Zor",
     malzemeler: [
       { miktar: 6, birim: "su bardağı", ad: "un" },
@@ -2769,7 +2768,7 @@ const TARIFLER = [
     kategori: "hamur-isi",
     ozet: "Uzun rulolar tepside yan yana dizilir, dilim dilim kesilir. İçi ıspanaklı, üstü çıtır.",
     alt: "Siyah tepside uzun rulo sarılmış, susamlı börekler",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 40, pisirme: 40, kisi: 6, zorluk: "Orta",
     malzemeler: [
       { miktar: 5, birim: "adet", ad: "yufka" },
@@ -2798,7 +2797,7 @@ const TARIFLER = [
     kategori: "hamur-isi",
     ozet: "Pastırma, kaşar, domates ve biber ince yufkada. Meyhane sofrasının sıcağı.",
     alt: "Beyaz tabakta üç paçanga böreği ve domates dilimleri",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 10, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 3, birim: "adet", ad: "yufka" },
@@ -2826,7 +2825,7 @@ const TARIFLER = [
     kategori: "hamur-isi",
     ozet: "Eskişehir'in Tatar böreği. İncecik hamur, içinde sulu kıyma. İlk ısırıkta dikkat.",
     alt: "Tabakta kabarmış, kenarları kıvrılmış kızarmış çiğ börekler",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 40, pisirme: 15, kisi: 6, zorluk: "Orta",
     malzemeler: [
       { miktar: 4, birim: "su bardağı", ad: "un" },
@@ -2855,7 +2854,7 @@ const TARIFLER = [
     kategori: "hamur-isi",
     ozet: "Sacda pişen ince hamur, içinde ıspanak ve peynir. Üstüne tereyağı sürülür.",
     alt: "Beyaz tabakta üçgen katlanmış, üzerine sumak serpilmiş gözlemeler",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 45, pisirme: 20, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 4, birim: "su bardağı", ad: "un" },
@@ -2884,7 +2883,7 @@ const TARIFLER = [
     kategori: "hamur-isi",
     ozet: "Kayık gibi kapatılan mayalı hamur, küçük doğranmış et ve biber. En yüksek ısıda, çabucak.",
     alt: "Beyaz tabakta dilimlenmiş kuşbaşılı, biberli pideler",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 80, pisirme: 25, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 4, birim: "su bardağı", ad: "un" },
@@ -2916,7 +2915,7 @@ const TARIFLER = [
     kategori: "hamur-isi",
     ozet: "Pekmezli suya batırılıp susama bulanan halka. Dışı çıtır, içi yumuşak.",
     alt: "Üst üste yığılmış susamlı simitler",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 90, pisirme: 18, kisi: 6, zorluk: "Orta",
     malzemeler: [
       { miktar: 4, birim: "su bardağı", ad: "un" },
@@ -2946,7 +2945,7 @@ const TARIFLER = [
     kategori: "hamur-isi",
     ozet: "Yumuşacık mayalı hamur, içinde peynir ve maydanoz. Çayın yanına.",
     alt: "Tabakta çörek otlu poğaçalar, ikiye kesilenin içi görünüyor",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 75, pisirme: 25, kisi: 8, zorluk: "Kolay",
     malzemeler: [
       { miktar: 5, birim: "su bardağı", ad: "un" },
@@ -2978,7 +2977,7 @@ const TARIFLER = [
     kategori: "hamur-isi",
     ozet: "Kat kat, tereyağlı yumuşak halka. Susamsızdır.",
     alt: "Beyaz tabakta ikiye bölünmüş susamlı açma",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 100, pisirme: 20, kisi: 8, zorluk: "Orta",
     malzemeler: [
       { miktar: 5, birim: "su bardağı", ad: "un" },
@@ -3009,7 +3008,7 @@ const TARIFLER = [
     kategori: "hamur-isi",
     ozet: "İzmir'e Sefarad mutfağından kalan yağlı, kat kat çörek. Yanında haşlanmış yumurta.",
     alt: "Beş adet kızarmış boyoz",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 150, pisirme: 25, kisi: 6, zorluk: "Zor",
     malzemeler: [
       { miktar: 5, birim: "su bardağı", ad: "un" },
@@ -3036,7 +3035,7 @@ const TARIFLER = [
     kategori: "hamur-isi",
     ozet: "Fırın istemeyen köy ekmeği. Yoğurtlu mayalı hamur, kalın tavada kabarır.",
     alt: "Çizgili örtü üstünde kabarık bazlama",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 80, pisirme: 20, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 4, birim: "su bardağı", ad: "un" },
@@ -3064,7 +3063,7 @@ const TARIFLER = [
     kategori: "hamur-isi",
     ozet: "Karadeniz'in sarı ekmeği. Kara lahanayla, hamsiyle, ayranla.",
     alt: "Ahşap tahtada bütün mısır ekmeği, yanında mısır yaprakları",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 10, pisirme: 35, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 3, birim: "su bardağı", ad: "mısır unu" },
@@ -3093,7 +3092,7 @@ const TARIFLER = [
     kategori: "hamur-isi",
     ozet: "Tereyağı ve kaşarla ezilen iri patates, üstünde ne istersen. Ortaköy usulü.",
     alt: "Mısırlı, yoğurtlu ve ketçaplı kumpir, arkada salata",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 70, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 4, birim: "adet", ad: "iri fırınlık patates" },
@@ -3124,7 +3123,7 @@ const TARIFLER = [
     kategori: "hamur-isi",
     ozet: "Yufka rulosu kendi çevresinde kıvrılır, kişi başı bir tane pişirilir.",
     alt: "Beyaz tabakta gül gibi sarılmış küçük börekler",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 30, pisirme: 35, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 4, birim: "adet", ad: "yufka" },
@@ -3152,7 +3151,7 @@ const TARIFLER = [
     kategori: "hamur-isi",
     ozet: "Yufka, peynir ve yoğurtlu sos. Akşamdan hazırla, sabah fırına ver.",
     alt: "Oymalı ahşap tahtada kare kesilmiş, üstü kızarmış börek dilimleri",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 40, kisi: 8, zorluk: "Kolay",
     malzemeler: [
       { miktar: 5, birim: "adet", ad: "yufka" },
@@ -3182,7 +3181,7 @@ const TARIFLER = [
     kategori: "meze",
     ozet: "Sıcak suyla şişen ince bulgur, nar ekşisi, bol yeşillik. Altın günlerinin demirbaşı.",
     alt: "Beyaz tabakta yeşillikli kısır",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 30, pisirme: 0, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 2, birim: "su bardağı", ad: "köftelik ince bulgur" },
@@ -3215,7 +3214,7 @@ const TARIFLER = [
     kategori: "meze",
     ozet: "Domates, salatalık, biber, soğan ve maydanoz.",
     alt: "Kâsede domates, salatalık ve kırmızı soğanlı çoban salata",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 0, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 4, birim: "adet", ad: "domates" },
@@ -3243,7 +3242,7 @@ const TARIFLER = [
     kategori: "meze",
     ozet: "Çok ince kıyılmış domates, ceviz ve nar ekşisi. Kebabın yanına.",
     alt: "Beyaz kâsede cevizli Gavurdağı salatası, üstünde domates ve nar",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 0, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 4, birim: "adet", ad: "sert domates" },
@@ -3272,7 +3271,7 @@ const TARIFLER = [
     kategori: "meze",
     ozet: "Haşlanmış kuru fasulye, sumaklı soğan ve sirke. Köftenin yanından ayrılmaz.",
     alt: "Kırmızı örtü üstünde yumurtalı, biberli fasulye piyazı",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 60, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1.5, birim: "su bardağı", ad: "kuru fasulye, geceden ıslatılmış" },
@@ -3301,7 +3300,7 @@ const TARIFLER = [
     kategori: "meze",
     ozet: "Ateşte közlenmiş patlıcan, sarımsak, limon ve zeytinyağı.",
     alt: "Beyaz kapta közlenmiş patlıcan ve kırmızı biber salatası",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 25, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 4, birim: "adet", ad: "bostan patlıcanı" },
@@ -3329,7 +3328,7 @@ const TARIFLER = [
     kategori: "meze",
     ozet: "Yoğurt, salatalık, sarımsak ve nane. Yazın buzla içilir, pilavla yenir.",
     alt: "Beyaz kâsede cacık, üstünde nane ve dereotu",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 10, pisirme: 0, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 3, birim: "su bardağı", ad: "yoğurt" },
@@ -3356,7 +3355,7 @@ const TARIFLER = [
     kategori: "meze",
     ozet: "Süzme yoğurt, beyaz peynir ve tereyağında açılmış nane. Koyu, ekmeğe sürülür.",
     alt: "Kâsede dereotlu yoğurt mezesi, içinde tahta kaşık",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 10, pisirme: 3, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 2, birim: "su bardağı", ad: "süzme yoğurt" },
@@ -3383,7 +3382,7 @@ const TARIFLER = [
     kategori: "meze",
     ozet: "Bıçakla kıyılmış domates, biber ve soğan. Kebapçı masasının ilk tabağı.",
     alt: "Beyaz tabakta maydanozlu acılı ezme, yanında kaşık",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 25, pisirme: 0, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 4, birim: "adet", ad: "domates" },
@@ -3414,7 +3413,7 @@ const TARIFLER = [
     kategori: "meze",
     ozet: "Nohut, tahin, limon ve kimyon. Antakya'da tereyağlı pastırmayla da yenir.",
     alt: "Mavi kenarlı tabakta, üzerine zeytinyağı, pul biber ve badem serpilmiş humus",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 90, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1.5, birim: "su bardağı", ad: "nohut, geceden ıslatılmış" },
@@ -3442,7 +3441,7 @@ const TARIFLER = [
     kategori: "meze",
     ozet: "Közlenmiş kırmızı biber, ceviz ve nar ekşisi. Antakya'nın kahvaltılığı, mezesi, ekmek üstü.",
     alt: "Kâsede cevizli kırmızı biber ezmesi, üzerinde fesleğen yaprakları",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 20, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 5, birim: "adet", ad: "kapya biber" },
@@ -3472,7 +3471,7 @@ const TARIFLER = [
     kategori: "meze",
     ozet: "Kırmızı mercimek ve ince bulgur, avuç içinde şekillenir. Marulla, limonla.",
     alt: "İki mercimek köftesi, yanında yeşil salata",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 30, pisirme: 25, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1.5, birim: "su bardağı", ad: "kırmızı mercimek" },
@@ -3503,7 +3502,7 @@ const TARIFLER = [
     kategori: "meze",
     ozet: "Kuru iç bakla ezmesi, dilim dilim kesilir. Dereotu ve zeytinyağıyla Ege mezesi.",
     alt: "Beyaz kâsede, üzerine zeytinyağı gezdirilmiş açık yeşil ezme",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 10, pisirme: 50, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 2, birim: "su bardağı", ad: "kuru iç bakla, geceden ıslatılmış" },
@@ -3532,7 +3531,7 @@ const TARIFLER = [
     kategori: "meze",
     ozet: "Soğanla çevrilen ıspanak, üstünde sarımsaklı yoğurt ve biberli tereyağı.",
     alt: "Yuvarlak kapta ıspanak borani, üstünde ceviz ve biberli yağ",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 15, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 750, birim: "gram", ad: "ıspanak" },
@@ -3562,7 +3561,7 @@ const TARIFLER = [
     kategori: "meze",
     ozet: "Ege kıyısının tuzlu otu. Haşlanır, kılçığı sıyrılır, sarımsaklı zeytinyağına yatar.",
     alt: "Beyaz tabakta deniz börülcesi salatası, yanında domates",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 12, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 500, birim: "gram", ad: "deniz börülcesi" },
@@ -3588,7 +3587,7 @@ const TARIFLER = [
     kategori: "kahvalti",
     ozet: "Biber, domates ve yumurta. İsteyen soğan da ekler.",
     alt: "Peynir ve maydanoz serpilmiş menemen, yanında kızarmış ekmek",
-    odak: "50% 100%", yakin: 1.35, oneCikan: true,
+    odak: "50% 100%", oneCikan: true,
     hazirlik: 5, pisirme: 15, kisi: 2, zorluk: "Kolay",
     malzemeler: [
       { miktar: 4, birim: "adet", ad: "yumurta" },
@@ -3614,7 +3613,7 @@ const TARIFLER = [
     kategori: "kahvalti",
     ozet: "Bakır sahanda kendi yağıyla ısınan kavurma, üzerine göz göz yumurta.",
     alt: "Metal sahanda kavurmalı yumurta",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 5, pisirme: 10, kisi: 2, zorluk: "Kolay",
     malzemeler: [
       { miktar: 150, birim: "gram", ad: "dana kavurma" },
@@ -3637,7 +3636,7 @@ const TARIFLER = [
     kategori: "kahvalti",
     ozet: "Sarımsaklı yoğurdun üstünde suda pişmiş yumurta, biberli tereyağı.",
     alt: "Yoğurtlu yumurtanın üzerine kızdırılmış biberli yağ gezdirilmiş çılbır, kenarında ekmek dilimleri",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 10, pisirme: 8, kisi: 2, zorluk: "Orta",
     malzemeler: [
       { miktar: 4, birim: "adet", ad: "yumurta" },
@@ -3665,7 +3664,7 @@ const TARIFLER = [
     kategori: "kahvalti",
     ozet: "Tereyağında kavrulan mısır unu ve uzayan Karadeniz peyniri. Tavadan, ekmek banarak.",
     alt: "Kulplu bakır sahanda mıhlama ve tahta kaşık",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 5, pisirme: 15, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 4, birim: "yemek kaşığı", ad: "tereyağı" },
@@ -3691,7 +3690,7 @@ const TARIFLER = [
     kategori: "kahvalti",
     ozet: "Mayalı hamurun yağda kabaran hâli. Pazar sabahı peynirle, reçelle.",
     alt: "Beyaz tabakta üç pişi",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 60, pisirme: 15, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 4, birim: "su bardağı", ad: "un" },
@@ -3719,7 +3718,7 @@ const TARIFLER = [
     kategori: "kahvalti",
     ozet: "Sucuk kendi yağını bırakır, yumurta o yağda pişer. Tavadan yenir.",
     alt: "Tavada iki sarılı sucuklu yumurta",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 5, pisirme: 8, kisi: 2, zorluk: "Kolay",
     malzemeler: [
       { miktar: 150, birim: "gram", ad: "kangal sucuk" },
@@ -3743,7 +3742,7 @@ const TARIFLER = [
     kategori: "kahvalti",
     ozet: "Krep ile omlet arası Karadeniz kahvaltılığı. Otlu, incecik.",
     alt: "Beyaz tabakta bol yeşillikli kaygana, yanında çatal ve bıçak",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 10, pisirme: 10, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 4, birim: "adet", ad: "yumurta" },
@@ -3773,7 +3772,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Hazır baklavalık yufkayla, cevizli ve çıtır. Şerbeti soğuk, tatlısı sıcak.",
     alt: "Üst üste dizilmiş fıstıklı baklava dilimleri",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 40, pisirme: 45, kisi: 12, zorluk: "Orta",
     malzemeler: [
       { miktar: 500, birim: "gram", ad: "baklavalık yufka" },
@@ -3800,7 +3799,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Toprak kâsede, üstü benek benek yanmış. Buzdolabından çıkınca en güzeli.",
     alt: "Toprak kâsede üzeri kızarmış fırın sütlaç",
-    odak: "41% 0%", yakin: 1.3, oneCikan: true,
+    odak: "41% 0%", oneCikan: true,
     hazirlik: 10, pisirme: 50, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1, birim: "litre", ad: "süt" },
@@ -3828,7 +3827,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Tel kadayıf arasında uzayan peynir, üzerinde Antep fıstığı. Beklemeye gelmez.",
     alt: "Metal tabakta, üzerine Antep fıstığı ve kaymak konmuş künefe",
-    odak: "50% 50%", yakin: 1, oneCikan: true,
+    odak: "50% 50%", oneCikan: true,
     hazirlik: 20, pisirme: 20, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 300, birim: "gram", ad: "taze tel kadayıf" },
@@ -3856,7 +3855,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Buğday, nohut, fasulye ve kuru meyveler aynı kazanda. Pişer, komşuya dağıtılır.",
     alt: "Cam kâsede nar taneli, fındıklı aşure",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 40, pisirme: 90, kisi: 10, zorluk: "Orta",
     malzemeler: [
       { miktar: 2, birim: "su bardağı", ad: "aşurelik buğday, geceden ıslatılmış" },
@@ -3888,7 +3887,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Dibi bilerek yakılan muhallebi. Karamelli yüzü dışa gelecek şekilde sarılır.",
     alt: "Beyaz tabakta üstü karamelleşmiş kazandibi",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 40, kisi: 6, zorluk: "Orta",
     malzemeler: [
       { miktar: 5, birim: "su bardağı", ad: "süt" },
@@ -3916,7 +3915,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Bademli süt tatlısı. Üstüne hindistan cevizi, badem ya da fıstık.",
     alt: "Ayaklı cam kâsede, üzeri Antep fıstıklı sütlü tatlı",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 25, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1, birim: "su bardağı", ad: "soyulmuş çiğ badem" },
@@ -3944,7 +3943,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Lifleri kaybolana kadar dövülen tavuk, süt ve şekerle yapılan tatlı.",
     alt: "Beyaz tabakta tarçınlı tavukgöğsü",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 40, pisirme: 45, kisi: 8, zorluk: "Zor",
     malzemeler: [
       { miktar: 150, birim: "gram", ad: "taze tavuk göğsü" },
@@ -3972,7 +3971,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Süt, şeker, nişasta ve bir parça damla sakızı. Sade ve serin.",
     alt: "Cam kavanozda, üzerine Antep fıstığı serpilmiş muhallebi",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 5, pisirme: 20, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 5, birim: "su bardağı", ad: "süt" },
@@ -4000,7 +3999,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Koyu çikolatalı puding, dibinde bir parça kek. Pastane buzdolabının klasiği.",
     alt: "Beyaz kâsede çikolatalı supangle, üzerinde krema ve bir ahududu",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 10, pisirme: 20, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 4, birim: "su bardağı", ad: "süt" },
@@ -4030,7 +4029,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Üç çeşit sütle ıslatılan pandispanya, üstünde ince karamel. Balkanlardan geldi.",
     alt: "Bir dilim karamelli trileçe",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 25, pisirme: 35, kisi: 10, zorluk: "Orta",
     malzemeler: [
       { miktar: 5, birim: "adet", ad: "yumurta" },
@@ -4062,7 +4061,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Nişasta yaprakları, gül suyu ve ılık süt. Ramazanın tatlısı.",
     alt: "Beyaz tabakta bir dilim güllaç, üstünde çilek",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 10, kisi: 8, zorluk: "Kolay",
     malzemeler: [
       { miktar: 10, birim: "adet", ad: "güllaç yaprağı" },
@@ -4089,7 +4088,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "İrmikli, yoğurtlu, şerbetli kek. Üstüne kaymak ya da hindistan cevizi.",
     alt: "Uzun beyaz tabakta, üzerine badem serpilmiş irmik tatlısı dilimleri",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 35, kisi: 10, zorluk: "Kolay",
     malzemeler: [
       { miktar: 4, birim: "adet", ad: "yumurta" },
@@ -4121,7 +4120,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Ortasında bir fındık, altı üstü şerbet. İrmikli yumuşak kurabiye.",
     alt: "Siyah tepside fındıklı şekerpareler, kenarda kaşık",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 25, pisirme: 30, kisi: 8, zorluk: "Kolay",
     malzemeler: [
       { miktar: 250, birim: "gram", ad: "yumuşak tereyağı" },
@@ -4153,7 +4152,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Yıldız uçtan sıkılıp soğuk yağda pişmeye başlayan çıtır hamur, soğuk şerbette.",
     alt: "Şerbetli dört tulumba tatlısı",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 30, pisirme: 25, kisi: 8, zorluk: "Orta",
     malzemeler: [
       { miktar: 1.5, birim: "su bardağı", ad: "su" },
@@ -4185,7 +4184,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Akışkan mayalı hamur avuçtan sıkılır, yağda top top kabarır. İzmir'de hayır için dökülür.",
     alt: "Mavi cam kâsede şerbetli lokmalar",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 60, pisirme: 20, kisi: 8, zorluk: "Orta",
     malzemeler: [
       { miktar: 2, birim: "su bardağı", ad: "un" },
@@ -4216,7 +4215,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Tuzsuz peynirli küçük hamurlar şerbetin içinde kaynayarak şişer. Kaymakla.",
     alt: "Üç kemalpaşa tatlısı, ortasında kaymak",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 30, pisirme: 40, kisi: 8, zorluk: "Orta",
     malzemeler: [
       { miktar: 200, birim: "gram", ad: "tuzsuz taze peynir (lor)" },
@@ -4245,7 +4244,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Cevizli hamur, kalburun üstünde bastırılıp desen alır. Şerbetli bayram kurabiyesi.",
     alt: "Beyaz tabakta cevizli iki kalburabastı, yanında çatal",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 35, pisirme: 35, kisi: 10, zorluk: "Orta",
     malzemeler: [
       { miktar: 250, birim: "gram", ad: "yumuşak tereyağı" },
@@ -4276,7 +4275,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Tereyağında sabırla kavrulan irmik ve çam fıstığı. Ortasına dondurma koyan çok.",
     alt: "Beyaz tabakta iki top irmik helvası, yanında dondurma",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 5, pisirme: 30, kisi: 6, zorluk: "Orta",
     malzemeler: [
       { miktar: 2, birim: "su bardağı", ad: "irmik" },
@@ -4304,7 +4303,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Un, tereyağı, şeker. Kaşıkla şekil verilir, kavurması kol ister.",
     alt: "Beyaz tabakta kaşıkla şekil verilmiş un helvası",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 5, pisirme: 35, kisi: 8, zorluk: "Orta",
     malzemeler: [
       { miktar: 2, birim: "su bardağı", ad: "un" },
@@ -4331,7 +4330,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Bal kabağı kendi suyunda, yalnızca şekerle pişer. Tahin ve cevizle biter.",
     alt: "Ahşap tabakta, üzerine ceviz serpilmiş kabak tatlısı",
-    odak: "52% 100%", yakin: 1.25,
+    odak: "52% 100%",
     hazirlik: 15, pisirme: 50, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 1500, birim: "gram", ad: "bal kabağı" },
@@ -4357,7 +4356,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Çekirdeğiyle pişen ayva kendiliğinden kızarır. Üstüne kaymak.",
     alt: "Kırmızı şerbetinde dört yarım ayva",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 75, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 3, birim: "adet", ad: "iri ayva" },
@@ -4385,7 +4384,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Şerbeti sünger gibi çeken kuru kadayıf, üstünde kalın kaymak. Afyon işi.",
     alt: "Yuvarlak tepside kaymaklı ekmek kadayıfı",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 15, pisirme: 40, kisi: 8, zorluk: "Orta",
     malzemeler: [
       { miktar: 1, birim: "adet", ad: "kuru ekmek kadayıfı" },
@@ -4413,7 +4412,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Tel kadayıf fıstığın etrafına burulur, tereyağında kızarır. Diyarbakır usulü.",
     alt: "Yuvarlak tepside cevizli burma kadayıf",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 40, pisirme: 40, kisi: 8, zorluk: "Orta",
     malzemeler: [
       { miktar: 500, birim: "gram", ad: "taze tel kadayıf" },
@@ -4440,7 +4439,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Üçgen baklava hamuru, içinde irmikli kaymak ve fıstık.",
     alt: "Üstü Antep fıstıklı şöbiyetler",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 60, pisirme: 40, kisi: 8, zorluk: "Zor",
     malzemeler: [
       { miktar: 20, birim: "adet", ad: "baklavalık yufka" },
@@ -4470,7 +4469,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Tuzsuz taze peynir, irmik ve şeker. Balıkesir'in peynir tatlısı.",
     alt: "Kâseye dökülen sarı renkli höşmerim",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 5, pisirme: 35, kisi: 6, zorluk: "Orta",
     malzemeler: [
       { miktar: 500, birim: "gram", ad: "tuzsuz taze peynir (lor)" },
@@ -4498,7 +4497,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Safranla sararan sütsüz pirinç tatlısı. Eski düğünlerin son tabağı.",
     alt: "Cam kapta sarı zerde, üstünde kuş üzümü ve dolmalık fıstık",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 10, pisirme: 35, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 0.5, birim: "su bardağı", ad: "pirinç" },
@@ -4527,7 +4526,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Cam gibi açılan hamurun içinde kaymak ve fıstık. Antep'te sabah yenir.",
     alt: "Metal tabakta, üzeri Antep fıstıklı katmer",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 30, pisirme: 10, kisi: 4, zorluk: "Orta",
     malzemeler: [
       { miktar: 4, birim: "adet", ad: "hazır baklavalık ya da çok ince açılmış yufka" },
@@ -4553,7 +4552,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Baklavalık yufkaların arasında karabiberli muhallebi olan tatlı.",
     alt: "Beyaz tabakta bir dilim Laz böreği, arkada çay",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 60, pisirme: 45, kisi: 10, zorluk: "Zor",
     malzemeler: [
       { miktar: 25, birim: "adet", ad: "baklavalık yufka" },
@@ -4585,7 +4584,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Mersin'in havuç lokumu. Ceviz ya da fındıkla koyulaşır, hindistan cevizine bulanır.",
     alt: "Beyaz tabakta iki dilim cezerye",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 50, kisi: 10, zorluk: "Orta",
     malzemeler: [
       { miktar: 1000, birim: "gram", ad: "havuç" },
@@ -4614,7 +4613,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Urfa'dan cevizli ince krep ruloları, üstünde ılık şerbet ve tereyağı.",
     alt: "Metal tabakta Antep fıstıklı şıllık tatlısı",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 25, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 2, birim: "su bardağı", ad: "un" },
@@ -4644,7 +4643,7 @@ const TARIFLER = [
     kategori: "tatli",
     ozet: "Oklavada büzülüp halka yapılan yufka, ortasındaki çukurda Antep fıstığı.",
     alt: "Tepside ortası cevizli bülbül yuvaları",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 45, pisirme: 35, kisi: 8, zorluk: "Orta",
     malzemeler: [
       { miktar: 20, birim: "adet", ad: "baklavalık yufka" },
@@ -4674,7 +4673,7 @@ const TARIFLER = [
     kategori: "icecek",
     ozet: "Yoğurt, su ve tuz. Köpüğü çırpmanın süresine bağlı.",
     alt: "İki bakır maşrapada köpüklü ayran",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 5, pisirme: 0, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 2, birim: "su bardağı", ad: "tam yağlı yoğurt" },
@@ -4697,7 +4696,7 @@ const TARIFLER = [
     kategori: "icecek",
     ozet: "Cezvede, kısık ateşte, köpüğü kaçmadan. Yanında su ve bir lokum.",
     alt: "Kilim desenli örtüde, desenli fincanlarda üç Türk kahvesi",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 2, pisirme: 5, kisi: 2, zorluk: "Orta",
     malzemeler: [
       { miktar: 2, birim: "kahve fincanı", ad: "soğuk su" },
@@ -4721,7 +4720,7 @@ const TARIFLER = [
     kategori: "icecek",
     ozet: "Çaydanlıkta demlenir, ince belli bardakta içilir. Rengi tavşan kanı olacak.",
     alt: "İnce belli bardakta çay, içinde kaşık",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 5, pisirme: 20, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 5, birim: "tatlı kaşığı", ad: "siyah çay" },
@@ -4744,7 +4743,7 @@ const TARIFLER = [
     kategori: "icecek",
     ozet: "Koyu, sıcak ve tarçınlı kış içeceği.",
     alt: "Beyaz fincanda tarçınlı salep",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 5, pisirme: 15, kisi: 4, zorluk: "Kolay",
     malzemeler: [
       { miktar: 4, birim: "su bardağı", ad: "süt" },
@@ -4768,7 +4767,7 @@ const TARIFLER = [
     kategori: "icecek",
     ozet: "Mayalı bulgur içeceği. Leblebi ve tarçınla, kaşıkla.",
     alt: "Cam bardakta tarçınlı boza",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 60, kisi: 8, zorluk: "Orta",
     malzemeler: [
       { miktar: 2, birim: "su bardağı", ad: "pilavlık bulgur" },
@@ -4795,7 +4794,7 @@ const TARIFLER = [
     kategori: "icecek",
     ozet: "Limon kabuğu şekerle ovulur, bütün koku oradan gelir.",
     alt: "Bardakta naneli limonata, yanında limonlar",
-    odak: "50% 50%", yakin: 1,
+    odak: "50% 50%",
     hazirlik: 20, pisirme: 0, kisi: 6, zorluk: "Kolay",
     malzemeler: [
       { miktar: 6, birim: "adet", ad: "limon" },

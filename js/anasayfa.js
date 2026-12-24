@@ -1,4 +1,20 @@
-/* ANA SAYFA: öne çıkanlar, kategoriler ve günün sofrası */
+/* ANA SAYFA: girişteki fotoğraflar, öne çıkanlar, kategoriler ve günün sofrası */
+
+/* ---------- Girişteki rastgele yemekler ---------- */
+const VITRIN_ADEDI = 6;
+
+// Her açılışta farklı yemekler gelir. Hemen altta duran öne çıkanlar burada tekrarlanmaz
+function rastgeleTarifler(adet) {
+  const kalan = TARIFLER.filter((t) => !t.oneCikan);
+  return Array.from({ length: adet }, () => kalan.splice(Math.floor(Math.random() * kalan.length), 1)[0]);
+}
+
+document.querySelector("#vitrin").innerHTML = rastgeleTarifler(VITRIN_ADEDI).map((t) => `
+  <a class="vitrin-yemek" href="tarif.html?id=${t.id}">
+    <img src="img/orta/${t.id}.jpg" alt="" width="1120" height="840" style="object-position:${t.odak}">
+    <span>${t.ad}</span>
+  </a>`).join("");
+
 
 document.querySelector("#tarif-sayisi").textContent = TARIFLER.length;
 document.querySelector("#one-cikanlar").innerHTML =

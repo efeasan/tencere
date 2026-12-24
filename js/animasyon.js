@@ -1,6 +1,5 @@
 /* ------------------------------------------------------------------
    ANİMASYONLAR (GSAP)
-   Sininin dönüşü js/sini.js dosyasında, buradakiler küçük tepkiler.
    Hepsi kullanıcının bir hareketine karşılık verir; hiçbir içerik
    animasyon beklerken görünmez kalmaz.
    Kullanıcı "hareketi azalt" ayarını açtıysa ya da internet olmadığı

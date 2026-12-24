@@ -26,7 +26,7 @@
   </header>
 
   <main id="icerik">
-    <!-- Giriş alanı: dönen sini. Tabakları ve yazıları js/sini.js doldurur -->
+    <!-- Giriş alanı: arama ve her açılışta değişen yemek fotoğrafları (js/anasayfa.js) -->
     <section class="giris">
       <div class="kap giris-ic">
         <h1>Türk mutfağından <span id="tarif-sayisi">163</span> tarif</h1>
@@ -44,17 +44,8 @@
           </div>
           <div class="ara-sik" role="group" aria-label="Sık aranan malzemeler"></div>
         </div>
-        <div class="sini" id="sini" role="group" aria-label="Dönen sini, sağ ve sol ok tuşlarıyla da döner">
-          <img class="sini-tepsi" src="img/sini.svg" alt="" width="400" height="400" draggable="false">
-          <div id="sini-tabaklar"></div>
-          <div class="sini-dugmeler">
-            <button type="button" id="sini-geri" aria-label="Önceki yemek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button type="button" id="sini-ileri" aria-label="Sonraki yemek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-          </div>
-        </div>
-        <div class="sini-bilgi" id="sini-bilgi"></div>
-        <p class="gizli" id="sini-durum" role="status"></p>
       </div>
+      <div class="vitrin" id="vitrin"></div>
     </section>
 
     <section class="bolum kap">
@@ -98,7 +89,6 @@
   <script src="js/ortak.js"></script>
   <script src="js/animasyon.js"></script>
   <script src="js/arama.js"></script>
-  <script src="js/sini.js"></script>
   <script src="js/anasayfa.js"></script>
 </body>
 </html>

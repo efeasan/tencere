@@ -99,15 +99,9 @@ const EV_YEMEKLERI = {
     "taze-fasulye", "saksuka", "mucver", "bezelye", "turlu", "pirasa",
     "nohutlu-ispanak", "karisik-kizartma", "kereviz", "pazi-kavurma", "barbunya"
   ],
-  kahvalti: [
-    "menemen", "kaygana", "sucuklu-yumurta", "pisi", "kavurmali-yumurta"
-  ],
   yan: [
     "bulgur-pilavi", "cacik", "eriste", "coban-salata", "sehriyeli-pilav",
     "kisir", "patlican-salatasi", "piyaz", "haydari", "mercimek-koftesi"
-  ],
-  hamur: [
-    "tepsi-boregi", "bazlama", "sigara-boregi", "misir-ekmegi", "pacanga"
   ],
   tatli: [
     "muhallebi", "sutlac", "supangle", "revani", "keskul", "kabak-tatlisi"
@@ -122,22 +116,14 @@ function gunNo() {
   return Math.floor(Date.UTC(simdi.getFullYear(), simdi.getMonth(), simdi.getDate()) / 86400000);
 }
 
-// Ana sayfadaki sini: her gruptan günün bir yemeği. Her gün hepsi değişir.
-function gununSinisi() {
-  return Object.keys(EV_YEMEKLERI).map((grup) => {
-    const adaylar = evYemekleri(grup);
-    return { grup, tarif: adaylar[gunNo() % adaylar.length] };
-  });
-}
-
 // Dört yemeklik sofra: çorba, ana yemek (bir gün etli, bir gün sebze), yanına pilav ya da meze, tatlı
 const SOFRA_DUZENI = [["corba"], ["ana", "sebze"], ["yan"], ["tatli"]];
 
-// Listenin yarısı kadar ileriden seçer, böylece o gün sinide duran yemek burada çıkmaz
+// Her gün listeden bir sonraki yemeğe geçer
 function gununSofrasi() {
   return SOFRA_DUZENI.map((gruplar) => {
     const adaylar = evYemekleri(gruplar[gunNo() % gruplar.length]);
-    return adaylar[(gunNo() + Math.floor(adaylar.length / 2)) % adaylar.length];
+    return adaylar[gunNo() % adaylar.length];
   });
 }
 
