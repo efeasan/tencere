@@ -6,9 +6,9 @@
   <title>Sofra: Türk mutfağından tarifler</title>
   <meta name="description" content="Malzemesi evde olan, ölçüsü kişi sayısına göre değişen Türk yemekleri.">
   <link rel="icon" href="img/ikon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   <link rel="stylesheet" href="css/style.css">
-  <!-- Animasyon kütüphanesi (CDN) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 </head>
 <body class="ana">
   <a class="atla" href="#icerik">İçeriğe geç</a>
@@ -26,11 +26,9 @@
   </header>
 
   <main id="icerik">
-    <!-- Giriş alanı: arama ve her açılışta değişen yemek fotoğrafları (js/anasayfa.js) -->
     <section class="giris">
       <div class="kap giris-ic">
         <h1>Türk mutfağından <span id="tarif-sayisi">163</span> tarif</h1>
-        <!-- Arama kutusu: yazdıkça sonuçlar altında açılır (js/anasayfa.js) -->
         <div class="giris-ara" id="giris-ara">
           <form class="ara-form" action="tarifler.html" role="search">
             <label class="gizli" for="giris-kutu">Yemek ya da malzeme ara</label>
@@ -56,13 +54,11 @@
       <div class="one-cikanlar" id="one-cikanlar"></div>
     </section>
 
-    <!-- Kategoriler: fotoğraf ve altında adı -->
     <section class="kategori-bolumu kap">
       <h2 class="kategori-baslik">Kategoriler</h2>
       <div class="kategoriler" id="kategoriler"></div>
     </section>
 
-    <!-- Günün sofrası: dört yemeklik öneri, tarihe göre her gün değişir -->
     <section class="gunun">
       <div class="kap">
         <div class="gunun-bas">
@@ -85,6 +81,7 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
   <script src="js/tarifler-veri.js"></script>
   <script src="js/ortak.js"></script>
   <script src="js/animasyon.js"></script>

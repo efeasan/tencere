@@ -1,9 +1,5 @@
-/* ANA SAYFA: girişteki fotoğraflar, öne çıkanlar, kategoriler ve günün sofrası */
-
-/* ---------- Girişteki rastgele yemekler ---------- */
 const VITRIN_ADEDI = 6;
 
-// Her açılışta farklı yemekler gelir. Hemen altta duran öne çıkanlar burada tekrarlanmaz
 function rastgeleTarifler(adet) {
   const kalan = TARIFLER.filter((t) => !t.oneCikan);
   return Array.from({ length: adet }, () => kalan.splice(Math.floor(Math.random() * kalan.length), 1)[0]);
@@ -27,12 +23,10 @@ const kategoriHTML = (k) => `
   </a>`;
 document.querySelector("#kategoriler").innerHTML = KATEGORILER.map(kategoriHTML).join("");
 
-/* ---------- Günün sofrası ---------- */
 const gununSofraAlani = document.querySelector("#gunun-sofra");
 let sofra = gununSofrasi();
 
 function sofrayiYaz() {
-  // İlk sırada büyük fotoğrafıyla ana yemek, yanında ötekiler
   const [corba, ana, yan, tatli] = sofra;
   gununSofraAlani.innerHTML = [ana, corba, yan, tatli].map((t) => `
     <a class="ogun" href="tarif.html?id=${t.id}">
@@ -50,13 +44,11 @@ document.querySelector("#gunun-tarih").textContent =
   new Date().toLocaleDateString("tr", { day: "numeric", month: "long", weekday: "long" });
 sofrayiYaz();
 
-// Sayfa açık kaldıysa ertesi gün dönüldüğünde yeni günün yemekleri gelsin
 const acilisGunu = gunNo();
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && gunNo() !== acilisGunu) location.reload();
 });
 
-// Beğenmeyene rastgele yeni bir sofra: her yemek öncekinden farklı olur
 document.querySelector("#baska-sofra").addEventListener("click", () => {
   sofra = sofra.map((eski, i) => {
     const adaylar = SOFRA_DUZENI[i].flatMap(evYemekleri).filter((t) => t !== eski);
@@ -67,8 +59,7 @@ document.querySelector("#baska-sofra").addEventListener("click", () => {
   if (HAREKET) gsap.from(".ogun", { y: 18, duration: 0.45, stagger: 0.05, ease: "power2.out", clearProps: "transform" });
 });
 
-/* ---------- Girişteki arama kutusu ---------- */
-const GIRIS_SONUC = 4;         // Kutunun altında en çok bu kadar tarif görünür
+const GIRIS_SONUC = 4;
 const girisAra = document.querySelector("#giris-ara");
 const girisKutu = document.querySelector("#giris-kutu");
 const girisSonuc = document.querySelector("#giris-sonuc");
@@ -88,7 +79,7 @@ function girisAramasi() {
 }
 
 girisKutu.addEventListener("input", girisAramasi);
-girisKutu.addEventListener("focus", girisAramasi); // Kapanan sonuçlar kutuya dönünce yine açılır
+girisKutu.addEventListener("focus", girisAramasi);
 girisSik.addEventListener("click", (olay) => {
   if (!olay.target.matches("button")) return;
   girisKutu.value = olay.target.textContent;
@@ -101,10 +92,9 @@ girisAra.querySelector("form").addEventListener("submit", (olay) => {
 });
 oklarlaGez(girisAra, girisKutu, girisListe);
 
-// Esc, dışarıya tıklama ya da klavyeyle dışarı çıkma sonuçları kapatır
 girisAra.addEventListener("keydown", (olay) => {
   if (olay.key !== "Escape" || girisSonuc.hidden) return;
-  olay.preventDefault();       // Yazılan silinmesin, yalnızca sonuçlar kapansın
+  olay.preventDefault();
   girisKutu.focus();
   girisSonuc.hidden = true;
 });

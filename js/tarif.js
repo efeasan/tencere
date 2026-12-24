@@ -1,5 +1,3 @@
-/* TARİF DETAYI: adresteki id'ye göre sayfayı doldurur (tarif.html?id=menemen) */
-
 const sec = (id) => document.getElementById(id);
 const tarif = tarifBul(new URLSearchParams(location.search).get("id"));
 
@@ -20,7 +18,6 @@ function tarifiGoster() {
   sec("ad").textContent = tarif.ad;
   sec("ozet").textContent = tarif.ozet;
   sec("hazirlik").textContent = sureYaz(tarif.hazirlik);
-  // Cacık, kısır, ayran gibi ocağa girmeyenlerde süre yerine "Yok" yazar
   sec("pisirme").textContent = tarif.pisirme ? sureYaz(tarif.pisirme) : "Yok";
   sec("zorluk").textContent = tarif.zorluk;
   sec("ipucu").textContent = tarif.ipucu;
@@ -32,9 +29,7 @@ function tarifiGoster() {
       <span class="adim-yazi">${adim}</span>
     </label></li>`).join("");
 
-  // Aynı kategoriden olmayan üç tarif: çorbanın yanına çorba önermeyelim
   const sira = TARIFLER.indexOf(tarif);
-  // Her tarifte farklı kategoriler gelsin diye listeyi tarifin sırası kadar kaydır
   const baska = KATEGORILER.filter((k) => k.id !== tarif.kategori);
   const oneriler = [0, 3, 6].map((ek) => {
     const kategori = baska[(sira + ek) % baska.length];
@@ -48,7 +43,6 @@ function tarifiGoster() {
   sec("tarif").hidden = false;
 }
 
-/* ---------- Porsiyon hesabı ---------- */
 function porsiyonuKur() {
   let kisi = tarif.kisi;
 
@@ -58,7 +52,6 @@ function porsiyonuKur() {
     sec("artir").disabled = kisi === 20;
     sec("malzeme-listesi").innerHTML = tarif.malzemeler.map((m) => {
       if (!m.miktar) return `<li>${m.ad}</li>`;
-      // Yeni miktar = tarifteki miktar × (istenen kişi / tarifin kişi sayısı)
       const yeni = m.miktar * kisi / tarif.kisi;
       return `<li><span class="miktar">${miktarYaz(yeni, m.birim)}</span> ${m.birim} ${m.ad}</li>`;
     }).join("");
@@ -69,10 +62,8 @@ function porsiyonuKur() {
   yaz();
 }
 
-// Sayıyı mutfakta ölçülebilecek hâle getirir: 1.5 -> "1½", 187 gram -> "185"
 function miktarYaz(sayi, birim) {
   if (birim === "gram") return String(Math.max(5, Math.round(sayi / 5) * 5));
-  // Adet, diş ve paket yarıma; bardak ve kaşık çeyreğe yuvarlanır
   const adim = ["adet", "diş", "paket"].includes(birim) ? 0.5 : 0.25;
   const yuvarlak = Math.max(adim, Math.round(sayi / adim) * adim);
   const tam = Math.floor(yuvarlak);
@@ -80,7 +71,6 @@ function miktarYaz(sayi, birim) {
   return (tam || "") + kesir;
 }
 
-/* ---------- Favori düğmesi ---------- */
 function favoriyiKur() {
   const dugme = sec("favori");
   dugme.innerHTML = KALP_SVG + "<span></span>";

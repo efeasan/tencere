@@ -1,11 +1,3 @@
-/* ------------------------------------------------------------------
-   ARAMA EKRANI
-   Üst menüdeki "Yemek ara" düğmesiyle her sayfada açılır.
-   <dialog> kullanıldığı için Esc ile kapanır ve klavye odağı dışarı kaçmaz.
-   Aramanın kendisi (tarifAra) js/ortak.js dosyasında.
-   sonuclariYaz ve oklarlaGez'i ana sayfadaki arama kutusu da kullanır.
-------------------------------------------------------------------- */
-
 const EN_COK_SONUC = 12;
 const SIK_ARANANLAR = ["kıyma", "patlıcan", "tavuk", "mercimek", "yoğurt", "nohut", "ıspanak", "ceviz"];
 
@@ -52,7 +44,6 @@ function sonucHTML({ tarif, malzemeler }) {
     </a>`;
 }
 
-// Yazıyı arar; sayıyı durum'a, ilk enCok tarifi sonuclar'a, gerisinin bağlantısını hepsi'ne yazar
 function sonuclariYaz(yazi, enCok, { durum, sonuclar, hepsi }) {
   const bulunan = tarifAra(yazi);
   durum.textContent = bulunan.length
@@ -64,7 +55,6 @@ function sonuclariYaz(yazi, enCok, { durum, sonuclar, hepsi }) {
   hepsi.href = `tarifler.html?ara=${encodeURIComponent(yazi)}`;
 }
 
-// Yukarı ve aşağı oklar kutu ile sonuçlar arasında gezdirir
 function oklarlaGez(alan, kutu, sonuclar) {
   alan.addEventListener("keydown", (olay) => {
     if (olay.key !== "ArrowDown" && olay.key !== "ArrowUp") return;
@@ -81,7 +71,6 @@ function aramayiGoster() {
   if (yazi) {
     sonuclariYaz(yazi, EN_COK_SONUC, { durum: araDurum, sonuclar: araSonuclar, hepsi: araHepsi });
   } else {
-    // Kutu boşken günün menüsü durur, ekran boş kalmaz
     araDurum.textContent = "Günün menüsü";
     araSonuclar.innerHTML = gununSofrasi().map((tarif) => sonucHTML({ tarif, malzemeler: [] })).join("");
     araHepsi.hidden = true;
@@ -105,7 +94,6 @@ araEkran.querySelector(".ara-sik").addEventListener("click", (olay) => {
   aramayiGoster();
 });
 
-// Enter: Tarifler sayfasında bütün sonuçları açar. Kutu boşsa bir şey yapma
 araEkran.querySelector(".ara-form").addEventListener("submit", (olay) => {
   if (!araKutu.value.trim()) olay.preventDefault();
 });

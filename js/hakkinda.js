@@ -1,5 +1,3 @@
-/* HAKKINDA: fotoğraf kaynaklarını tarif verisinden listeler */
-
 document.querySelector("#tarif-sayisi").textContent = TARIFLER.length;
 
 document.querySelector("#kaynak-listesi").innerHTML = TARIFLER.map((t) => `

@@ -1,14 +1,3 @@
-/* ==========================================================
-   SOFRA
-   1. Yazı tipi ve renkler      5. Ana sayfa
-   2. Temel kurallar            6. Tarifler ve favoriler
-   3. Üst menü ve alt bölüm     7. Tarif detayı
-   4. Kart ve düğmeler          8. Hakkında
-                                9. Arama ekranı
-                               10. Küçük ekranlar
-   ========================================================== */
-
-/* ---------- 1. Yazı tipi ve renkler ---------- */
 @font-face {
   font-family: "Onest";
   src: url("../fonts/onest-latin.woff2") format("woff2");
@@ -16,7 +5,6 @@
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+2000-206F, U+2212;
 }
-/* ğ, ş, İ gibi Türkçe harfler bu dosyada */
 @font-face {
   font-family: "Onest";
   src: url("../fonts/onest-latin-ext.woff2") format("woff2");
@@ -36,7 +24,6 @@
   --kose: 4px;
 }
 
-/* ---------- 2. Temel kurallar ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
@@ -46,7 +33,6 @@ body {
   background: var(--zemin);
   color: var(--yazi);
   font: 400 1.0625rem/1.6 "Onest", system-ui, sans-serif;
-  /* Kısa sayfalarda da alt bölüm ekranın dibinde dursun */
   display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh;
 }
 main { flex: 1; }
@@ -62,7 +48,6 @@ a:hover { color: var(--kirmizi-koyu); }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
-/* Yalnızca ekran okuyucunun duyacağı yazı */
 .gizli { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 
 :focus-visible { outline: 3px solid var(--kirmizi); outline-offset: 2px; }
@@ -71,11 +56,9 @@ button { cursor: pointer; }
 .bolum { padding-block: clamp(40px, 5vw, 64px); }
 .sayfa { padding-block: clamp(28px, 4vw, 48px) clamp(56px, 7vw, 88px); }
 
-/* Klavyeyle gezenler menüyü atlayabilsin */
 .atla { position: absolute; left: 16px; top: -60px; z-index: 20; padding: 10px 16px; background: var(--yazi); color: #fff; }
 .atla:focus { top: 12px; color: #fff; }
 
-/* ---------- 3. Üst menü ve alt bölüm ---------- */
 .ust { position: sticky; top: 0; z-index: 10; background: var(--zemin); border-bottom: 1px solid var(--cizgi); }
 .ust-ic { display: flex; align-items: center; min-height: 64px; gap: 12px; }
 .logo { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em; color: var(--kirmizi); text-decoration: none; }
@@ -100,7 +83,6 @@ button { cursor: pointer; }
 .alt a { color: inherit; }
 .alt a + a { margin-left: 20px; }
 
-/* ---------- 4. Kart ve düğmeler ---------- */
 .dugme {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 46px; padding: 0 20px; border: 1px solid var(--kirmizi); border-radius: var(--kose);
@@ -129,11 +111,9 @@ button { cursor: pointer; }
 }
 .kalp:hover, .kalp[aria-pressed="true"] { color: var(--kirmizi); }
 
-/* ---------- 5. Ana sayfa ---------- */
 .giris-ic { padding-block: clamp(32px, 5vw, 60px) clamp(24px, 3vw, 36px); }
 .giris h1 { margin-bottom: 24px; font-size: clamp(2rem, 4.8vw, 3.75rem); line-height: 1.08; letter-spacing: -.03em; }
 
-/* Arama kutusu: sonuçlar altında açılır, sayfayı itmeden fotoğrafların üstünde durur */
 .giris-ara { position: relative; z-index: 5; }
 .giris-ara .ara-form { position: relative; }
 .giris-ara .ara-form input { height: 80px; padding: 0 104px 0 26px; border: 2px solid var(--yazi); font-size: 1.5rem; }
@@ -150,7 +130,6 @@ button { cursor: pointer; }
 .giris-sonuc .ara-durum { margin-bottom: 12px; }
 .giris-sonuc .dugme { margin-top: 16px; }
 
-/* Rastgele yemekler: ekranın bir kenarından öbürüne */
 .vitrin { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
 .vitrin-yemek { min-width: 0; color: inherit; text-decoration: none; }
 .vitrin-yemek:hover { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
@@ -160,7 +139,6 @@ button { cursor: pointer; }
 
 .bolum-bas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 22px; }
 
-/* Öne çıkanlar: solda bir büyük, sağda ikişerden dört küçük */
 .one-cikanlar { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 28px 24px; }
 .one-cikanlar .kart:first-child { grid-row: span 2; }
 .one-cikanlar .kart:first-child .kart-foto { flex: 1; aspect-ratio: auto; min-height: 0; position: relative; }
@@ -181,7 +159,6 @@ button { cursor: pointer; }
 .gunun-tarih { margin: 2px 0 0; color: var(--yazi-acik); }
 .gunun-bas .dugme, .dugme--kalp { border-color: var(--yazi); background: transparent; color: var(--yazi); }
 .gunun-bas .dugme:hover, .dugme--kalp:hover { border-color: var(--yazi); background: var(--yazi); color: #fff; }
-/* Solda büyük fotoğrafıyla ana yemek, sağda alt alta öteki üçü */
 .gunun-sofra { display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 20px clamp(24px, 4vw, 48px); }
 .ogun { display: grid; grid-template-columns: minmax(130px, 200px) 1fr; align-items: center; gap: 20px; color: inherit; text-decoration: none; }
 .ogun:hover { color: inherit; }
@@ -196,7 +173,6 @@ button { cursor: pointer; }
 .ogun:first-child h3 { font-size: 1.5rem; }
 .ogun:first-child .ogun-ozet { display: block; margin-bottom: 4px; font-size: 1.0625rem; color: var(--yazi); }
 
-/* ---------- 6. Tarifler ve favoriler ---------- */
 .arac { margin-top: 20px; }
 .arama { max-width: 440px; }
 .arama label { display: block; margin-bottom: 6px; font-size: .9375rem; }
@@ -214,7 +190,6 @@ button { cursor: pointer; }
 .bos { padding-block: 8px 40px; }
 .bos p { margin: 8px 0 20px; }
 
-/* ---------- 7. Tarif detayı ---------- */
 .tarif-bas { display: grid; grid-template-columns: 1.3fr 1fr; align-items: start; gap: clamp(28px, 4vw, 56px); }
 .tarif-foto { margin: 0; }
 .tarif-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--kose); }
@@ -252,7 +227,6 @@ button { cursor: pointer; }
 .yanina { margin-top: clamp(48px, 6vw, 72px); }
 .yanina h2 { margin-bottom: 22px; }
 
-/* ---------- 8. Hakkında ---------- */
 .iki-sutun { display: grid; grid-template-columns: 1fr 1fr; gap: 28px clamp(32px, 6vw, 80px); margin-block: 32px 48px; }
 .iki-sutun h2, .kaynaklar h2 { margin-bottom: 10px; font-size: 1.375rem; }
 .kaynaklar ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px 24px; margin: 24px 0 0; padding: 0; list-style: none; }
@@ -261,18 +235,16 @@ button { cursor: pointer; }
 .kaynaklar img { aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--kose); }
 .kaynaklar strong { display: block; font-size: .9375rem; font-weight: 600; }
 
-/* ---------- 9. Arama ekranı ---------- */
 .ara-ekran {
   width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0;
   background: var(--zemin); color: var(--yazi); overflow-y: auto; overscroll-behavior: contain;
 }
-html:has(.ara-ekran[open]) { overflow: hidden; }  /* Arkadaki sayfa kaymasın */
+html:has(.ara-ekran[open]) { overflow: hidden; }
 .ara-ust { position: sticky; top: 0; z-index: 1; padding-block: 18px; background: var(--zemin); border-bottom: 1px solid var(--cizgi); }
 .ara-bas { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 12px; }
 .ara-kapat { min-height: 44px; padding: 0 16px; border: 1px solid var(--cizgi); border-radius: var(--kose); background: none; }
 .ara-kapat:hover { border-color: var(--yazi); }
 .ara-form input { height: 54px; padding: 0 16px; font-size: 1.125rem; }
-/* Tarayıcının mavi çarpısı yerine sitenin renginde bir çarpı */
 .ara-form input::-webkit-search-cancel-button {
   appearance: none; width: 22px; height: 22px; cursor: pointer;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%231C1B1A' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -291,10 +263,8 @@ html:has(.ara-ekran[open]) { overflow: hidden; }  /* Arkadaki sayfa kaymasın */
 .ara-malzeme { color: var(--yazi-acik); }
 .ara-govde .dugme { margin-top: 28px; }
 
-/* Yan tutulan telefonda arama alanı ekranı kaplamasın */
 @media (max-height: 520px) { .ara-ust { position: static; } }
 
-/* ---------- 10. Küçük ekranlar ---------- */
 @media (max-width: 860px) {
   .vitrin { grid-template-columns: repeat(3, 1fr); gap: 14px 6px; }
   .vitrin-yemek img { height: auto; aspect-ratio: 1; }
@@ -304,15 +274,13 @@ html:has(.ara-ekran[open]) { overflow: hidden; }  /* Arkadaki sayfa kaymasın */
   .ogun:first-child .ogun-foto { flex: none; aspect-ratio: 4 / 3; }
   .malzemeler { position: static; }
   .kategoriler { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
-  /* Bir büyük, altında yan yana ikişer küçük */
   .one-cikanlar { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
   .one-cikanlar .kart:first-child { grid-column: 1 / -1; }
   .one-cikanlar .kart:first-child .kart-foto { flex: none; aspect-ratio: 4 / 3; }
 }
 @media (max-width: 700px) {
-  .ara-ac { width: 44px; padding: 0; }  /* Telefonda yalnızca büyüteç */
+  .ara-ac { width: 44px; padding: 0; }
   .ara-ac span { display: none; }
-  /* Kategoriler ve sık arananlar tek sırada, yana kaydırılır */
   .filtreler, .ara-sik { flex-wrap: nowrap; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scrollbar-width: none; }
   .filtre, .ara-sik button { flex: none; }
   .filtre { margin-bottom: 0; }
@@ -325,7 +293,7 @@ html:has(.ara-ekran[open]) { overflow: hidden; }  /* Arkadaki sayfa kaymasın */
   .ogun:not(:first-child) { grid-template-columns: 124px 1fr; gap: 16px; }
 }
 @media (max-width: 420px) {
-  .menu a[href="hakkinda.html"] { display: none; }  /* Yer kalmıyor, bağlantısı sayfanın altında var */
+  .menu a[href="hakkinda.html"] { display: none; }
   .kap { width: calc(100% - 32px); }
   .filtreler, .ara-sik { margin-inline: -16px; padding-inline: 16px; }
 }

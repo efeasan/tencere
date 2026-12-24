@@ -1,12 +1,3 @@
-/* ------------------------------------------------------------------
-   TARİF VERİLERİ
-   Sitedeki bütün tarifler bu dosyadaki TARIFLER dizisinde durur.
-   Yeni tarif eklemek için kategorisinin altına aynı yapıda bir nesne yaz
-   ve fotoğrafını "id.jpg" adıyla img ve img/orta klasörlerine koy.
-
-   odak  : kırpılan fotoğrafta hangi nokta görünür kalsın (yatay dikey)
-------------------------------------------------------------------- */
-
 const KATEGORILER = [
   { id: "corba", ad: "Çorbalar", tekil: "Çorba", tarif: "ezogelin" },
   { id: "ana-yemek", ad: "Ana yemekler", tekil: "Ana yemek", tarif: "izmir-kofte" },
@@ -21,7 +12,6 @@ const KATEGORILER = [
 ];
 
 const TARIFLER = [
-  /* ---------- ÇORBALAR ---------- */
   {
     id: "ezogelin",
     ad: "Ezogelin çorbası",
@@ -529,7 +519,6 @@ const TARIFLER = [
     foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Pancar_soup.jpg" }
   },
 
-  /* ---------- ANA YEMEKLER ---------- */
   {
     id: "karniyarik",
     ad: "Karnıyarık",
@@ -1307,7 +1296,6 @@ const TARIFLER = [
     foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Hasanpa%C5%9Fa_kofte.jpg" }
   },
 
-  /* ---------- KEBAP VE KÖFTE ---------- */
   {
     id: "adana-kebap",
     ad: "Adana kebap",
@@ -1857,7 +1845,6 @@ const TARIFLER = [
     foto: { kisi: "Chez Le Libanais", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/kibbeh-appetizer-with-tomato-and-lemon-Go_BsrnVId4" }
   },
 
-  /* ---------- SEBZE VE DOLMA ---------- */
   {
     id: "imam-bayildi",
     ad: "İmam bayıldı",
@@ -2406,7 +2393,6 @@ const TARIFLER = [
     foto: { kisi: "Miansari66", lisans: "CC0", lisansAdresi: "https://creativecommons.org/publicdomain/zero/1.0/deed.en", sayfa: "https://commons.wikimedia.org/wiki/File:Nohutlu_Ispanak.JPG" }
   },
 
-  /* ---------- PİLAVLAR ---------- */
   {
     id: "bulgur-pilavi",
     ad: "Şehriyeli bulgur pilavı",
@@ -2614,7 +2600,6 @@ const TARIFLER = [
     foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Kesme_ev_makarnas%C4%B1.jpg" }
   },
 
-  /* ---------- HAMUR İŞLERİ ---------- */
   {
     id: "manti",
     ad: "Mantı",
@@ -3174,7 +3159,6 @@ const TARIFLER = [
     foto: { kisi: "Irina Vieru", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/brown-bread-on-brown-wooden-tray-EFKnvCI26Zo" }
   },
 
-  /* ---------- MEZE VE SALATA ---------- */
   {
     id: "kisir",
     ad: "Kısır",
@@ -3580,7 +3564,6 @@ const TARIFLER = [
     foto: { kisi: "Benreis", lisans: "CC BY 3.0", lisansAdresi: "https://creativecommons.org/licenses/by/3.0", sayfa: "https://commons.wikimedia.org/wiki/File:Meze_Deniz_b%C3%B6r%C3%BClcesi.JPG" }
   },
 
-  /* ---------- KAHVALTI ---------- */
   {
     id: "menemen",
     ad: "Menemen",
@@ -3765,7 +3748,6 @@ const TARIFLER = [
     foto: { kisi: "Melissia Ohol", lisans: "Unsplash Lisansı", lisansAdresi: "https://unsplash.com/license", sayfa: "https://unsplash.com/photos/pizza-with-green-vegetable-on-white-ceramic-plate-ll--JgIgKb8" }
   },
 
-  /* ---------- TATLILAR ---------- */
   {
     id: "baklava",
     ad: "Ev baklavası",
@@ -4666,7 +4648,6 @@ const TARIFLER = [
     foto: { kisi: "E4024", lisans: "CC BY-SA 4.0", lisansAdresi: "https://creativecommons.org/licenses/by-sa/4.0", sayfa: "https://commons.wikimedia.org/wiki/File:Bulbulyuvasi,_Turkish_dessert.jpg" }
   },
 
-  /* ---------- İÇECEKLER ---------- */
   {
     id: "ayran",
     ad: "Ayran",

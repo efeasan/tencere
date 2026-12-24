@@ -1,12 +1,9 @@
-/* TARİFLER SAYFASI: arama ve kategori filtresi */
-
 const liste = document.querySelector("#liste");
 const arama = document.querySelector("#arama");
 const filtreler = document.querySelector("#filtreler");
 const sonuc = document.querySelector("#sonuc");
 const bos = document.querySelector("#bos");
 
-// Adresteki bilgiyi oku. Örnek: tarifler.html?kategori=tatli&ara=ceviz
 const adres = new URLSearchParams(location.search);
 let secilenKategori = kategoriBul(adres.get("kategori")) ? adres.get("kategori") : "hepsi";
 arama.value = adres.get("ara") || "";
@@ -27,7 +24,6 @@ function filtrele() {
   bos.hidden = uyanlar.length > 0;
 }
 
-// Seçili kategori düğmesini koyu göster
 function dugmeleriBoya() {
   filtreler.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.kategori === secilenKategori));
 }
@@ -35,13 +31,12 @@ function dugmeleriBoya() {
 function yenile() {
   dugmeleriBoya();
   filtrele();
-  // Seçimi adrese yaz: tarife girip geri dönünce filtre korunur
   const yeni = new URLSearchParams();
   if (secilenKategori !== "hepsi") yeni.set("kategori", secilenKategori);
   if (arama.value.trim()) yeni.set("ara", arama.value.trim());
   try {
     history.replaceState(null, "", yeni.size ? `?${yeni}` : location.pathname);
-  } catch { /* Bazı tarayıcılar dosyadan açınca izin vermez, sorun değil */ }
+  } catch {}
 }
 
 filtreler.addEventListener("click", (olay) => {
@@ -51,7 +46,6 @@ filtreler.addEventListener("click", (olay) => {
   yenile();
 });
 
-// Her harfte değil, yazmaya kısa bir ara verince ara
 let bekleme;
 arama.addEventListener("input", () => {
   clearTimeout(bekleme);
@@ -66,6 +60,5 @@ document.querySelector("#temizle").addEventListener("click", () => {
 });
 
 dugmeleriBoya();
-// Telefonda kategoriler yana kayar: seçili olan görünür başlasın
 filtreler.scrollLeft = filtreler.querySelector("[aria-pressed=true]").offsetLeft - filtreler.offsetLeft - 20;
 filtrele();

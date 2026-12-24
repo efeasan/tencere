@@ -1,9 +1,3 @@
-/* ------------------------------------------------------------------
-   ORTAK FONKSİYONLAR
-   Bütün sayfaların kullandığı işler: favoriler, tarif kartı, süre.
-------------------------------------------------------------------- */
-
-/* ---------- Favoriler (localStorage) ---------- */
 const FAVORI_ANAHTARI = "sofra-favoriler";
 
 function favorileriOku() {
@@ -11,11 +5,10 @@ function favorileriOku() {
     const liste = JSON.parse(localStorage.getItem(FAVORI_ANAHTARI));
     return Array.isArray(liste) ? liste.filter(tarifBul) : [];
   } catch {
-    return []; // Kayıt yoksa ya da bozuksa boş listeyle başla
+    return [];
   }
 }
 
-// Tarif favorideyse çıkarır, değilse ekler. Yeni durumu (true/false) döndürür.
 function favoriDegistir(id) {
   const liste = favorileriOku();
   const vardi = liste.includes(id);
@@ -23,13 +16,12 @@ function favoriDegistir(id) {
   try {
     localStorage.setItem(FAVORI_ANAHTARI, JSON.stringify(yeniListe));
   } catch {
-    return vardi; // Tarayıcı saklamaya izin vermiyorsa durum değişmez
+    return vardi;
   }
   sayaciGuncelle();
   return !vardi;
 }
 
-// Menüdeki "Favoriler" yazısının yanındaki sayı
 function sayaciGuncelle() {
   const sayi = favorileriOku().length;
   document.querySelectorAll("[data-favori-sayisi]").forEach((el) => {
@@ -38,7 +30,6 @@ function sayaciGuncelle() {
   });
 }
 
-/* ---------- Yardımcılar ---------- */
 function tarifBul(id) {
   return TARIFLER.find((t) => t.id === id);
 }
@@ -47,15 +38,12 @@ function kategoriBul(id) {
   return KATEGORILER.find((k) => k.id === id);
 }
 
-// 80 -> "1 sa 20 dk"
 function sureYaz(dakika) {
   const saat = Math.floor(dakika / 60);
   const kalan = dakika % 60;
   return [saat && `${saat} sa`, kalan && `${kalan} dk`].filter(Boolean).join(" ");
 }
 
-/* ---------- Arama ---------- */
-// "Köfte" ile "kofte" aynı sayılsın diye Türkçe harfleri sadeleştir, sonra kelimelere ayır
 function kelimelereAyir(yazi) {
   return yazi.toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .split(/[^a-z0-9]+/).filter(Boolean);
@@ -67,9 +55,6 @@ const ARAMA_DIZINI = TARIFLER.map((tarif) => ({
   malzemeler: tarif.malzemeler.map((m) => ({ ad: m.ad, kelimeler: kelimelereAyir(m.ad) }))
 }));
 
-// Yazılan her kelime, adda ya da malzemelerde bir kelimenin başında geçmeli.
-// Böylece "biber" yazınca karabiberli her yemek gelmez.
-// Adında geçenler önce sıralanır. malzemeler: yalnızca malzemede bulunan eşleşmeler.
 function tarifAra(yazi) {
   const aranan = kelimelereAyir(yazi);
   const sonuclar = [];
@@ -83,9 +68,6 @@ function tarifAra(yazi) {
   return sonuclar.sort((a, b) => b.addaGecen - a.addaGecen);
 }
 
-/* ---------- Günlük öneriler ---------- */
-// Öneriler yalnızca bu listeden çıkar: evde kolayca yapılan, gündelik yemekler.
-// Yemek eklemek için tarifin id'sini yaz.
 const EV_YEMEKLERI = {
   ana: [
     "kuru-fasulye", "izgara-kofte", "kapuska", "tavuk-haslama",
@@ -110,16 +92,13 @@ const EV_YEMEKLERI = {
 
 const evYemekleri = (grup) => EV_YEMEKLERI[grup].map(tarifBul);
 
-// Her güne bir sayı: gün boyu aynı kalır, gece yarısı bir artar
 function gunNo() {
   const simdi = new Date();
   return Math.floor(Date.UTC(simdi.getFullYear(), simdi.getMonth(), simdi.getDate()) / 86400000);
 }
 
-// Dört yemeklik sofra: çorba, ana yemek (bir gün etli, bir gün sebze), yanına pilav ya da meze, tatlı
 const SOFRA_DUZENI = [["corba"], ["ana", "sebze"], ["yan"], ["tatli"]];
 
-// Her gün listeden bir sonraki yemeğe geçer
 function gununSofrasi() {
   return SOFRA_DUZENI.map((gruplar) => {
     const adaylar = evYemekleri(gruplar[gunNo() % gruplar.length]);
@@ -130,7 +109,6 @@ function gununSofrasi() {
 const KALP_SVG =
   '<svg class="kalp-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.5 12.3 2.5 8.6 2.5 5.8 4.7 3.7 7.4 3.7c1.8 0 3.5 1 4.6 2.6 1.1-1.6 2.8-2.6 4.6-2.6 2.7 0 4.9 2.1 4.9 4.9 0 3.7-3 7-9.5 11.9z"/></svg>';
 
-/* ---------- Tarif kartı ---------- */
 function kartHTML(tarif) {
   const favoride = favorileriOku().includes(tarif.id);
   return `
@@ -144,14 +122,12 @@ function kartHTML(tarif) {
     </article>`;
 }
 
-// Kalp düğmeleri: tek dinleyici bütün kartlara yeter
 document.addEventListener("click", (olay) => {
   const kalp = olay.target.closest(".kalp");
   if (!kalp) return;
   const id = kalp.closest(".kart").dataset.id;
   const favoride = favoriDegistir(id);
   kalp.setAttribute("aria-pressed", favoride);
-  // Favoriler sayfası bu haberi dinleyip kartı listeden kaldırır
   document.dispatchEvent(new CustomEvent("favori-degisti"));
 });
 
